@@ -52,13 +52,18 @@ def check_zip(zip_path: Path):
                 errors.append("instance.cfg missing [General]")
             else:
                 max_mem = int(cp["General"].get("MaxMemAlloc", "0"))
+                min_mem = int(cp["General"].get("MinMemAlloc", "0"))
                 if max_mem > 2048:
                     errors.append(f"MaxMemAlloc {max_mem} > 2048")
+                if min_mem != 512:
+                    errors.append(f"MinMemAlloc {min_mem} != 512")
                 jvm = cp["General"].get("JvmArgs", "")
-                if f"-Xmx{max_mem}M" not in jvm:
-                    errors.append("JvmArgs -Xmx does not match MaxMemAlloc")
+                if "-Xmx" in jvm or "-Xms" in jvm:
+                    errors.append("JvmArgs contains -Xmx/-Xms (FreeSum rejects this)")
                 if "UseG1GC" not in jvm:
                     errors.append("JvmArgs missing G1GC")
+                if "G1NewSizePercent" in jvm and "UnlockExperimentalVMOptions" not in jvm:
+                    errors.append("experimental G1 flags without UnlockExperimentalVMOptions")
 
         pack = json.loads(z.read("mmc-pack.json"))
         uids = {c["uid"]: c["version"] for c in pack["components"]}
@@ -134,13 +139,16 @@ def main():
         d = inst_root / name
         built = b.BUILD / name / "minecraft/mods"
         dm = d / "minecraft/mods"
-        same = False
+        ok, extra = False, []
         if d.exists() and built.exists() and dm.exists():
             def digest(folder):
                 return {p.name: hashlib.sha1(p.read_bytes()).hexdigest()
                         for p in folder.glob("*.jar")}
-            same = digest(built) == digest(dm)
-        deployed.append((name, d.exists() and same, len(list(dm.glob("*.jar"))) if dm.exists() else 0))
+            bd, dd = digest(built), digest(dm)
+            # every built jar must be deployed with the same hash; user extras are fine
+            ok = all(dd.get(n) == h for n, h in bd.items())
+            extra = sorted(set(dd) - set(bd))
+        deployed.append((name, d.exists() and ok, len(list(dm.glob("*.jar"))) if dm.exists() else 0, extra))
 
     for r in results:
         print(f"\n{'PASS' if r['ok'] else 'FAIL'}  {r['zip']}  ({r['mods']} jars)")
@@ -149,10 +157,12 @@ def main():
         for w in r["warnings"]:
             print("   warn:", w)
     print("\nDeployed to FreeSum:")
-    for name, exists, n in deployed:
+    for name, exists, n, extra in deployed:
         print(f"  {'OK ' if exists else 'MISSING'} {name}: {n} jars in {inst_root/name}")
+        if extra:
+            print(f"       user-added extras kept: {', '.join(extra)}")
 
-    ok = all(r["ok"] for r in results) and all(e for _, e, _ in deployed)
+    ok = all(r["ok"] for r in results) and all(e for _, e, _, _ in deployed)
     print("\nOVERALL:", "PASS" if ok else "FAIL")
     return 0 if ok else 1
 

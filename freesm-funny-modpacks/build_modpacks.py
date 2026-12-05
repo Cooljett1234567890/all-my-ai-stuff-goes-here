@@ -96,6 +96,8 @@ CHAOS_FUN = [
     ("entropy", None),                        # Chaos Mod: random event every 30s
     ("fbombs", None),                         # nukes
     ("orbital-strike-plus", None),            # orbital TNT cannon
+    ("unstable-smp-orbital-strike-cannon", None),  # orbital strike cannon + rods
+    ("unstable-smp-death-sounds", None),      # Unstable SMP death sound
     ("ricks-portal-gun-fabric", None),        # portal gun
     ("vics-point-blank", None),               # guns
     ("geckolib", None),                       # animation lib required by Point Blank
@@ -124,7 +126,10 @@ CHAOS_FUN = [
     ("mcmod-splashes-plusplus", None),
     ("cat-ears-n-meows", None),
     ("silly-eatables", None),
-    ("funnypotion", None),
+    # NOTE: funnypotion is intentionally NOT in the chaos pack. Its PotionEntityMixin
+    # (priority 1000) merges into PotionEntity.method_7500() and breaks Pehkui's
+    # @At("INVOKE") injection -> InvalidInjectionException at startup. Keep Pehkui
+    # (resizing is core chaos) and use funnypotion only in the survival pack.
     ("crimes-against-the-jvm", None),         # run bytecode from books (client-only)
 ]
 
@@ -145,8 +150,10 @@ PACKS = {
     },
 }
 
+# NOTE: do NOT put -Xms/-Xmx here. FreeSum/Prism reject manual heap flags in
+# JvmArgs and use MinMemAlloc/MaxMemAlloc from instance.cfg instead.
 JVM_ARGS = (
-    "-Xms512M -Xmx{max_mem}M "
+    "-XX:+UnlockExperimentalVMOptions "
     "-XX:+UseG1GC -XX:+ParallelRefProcEnabled -XX:MaxGCPauseMillis=50 "
     "-XX:G1NewSizePercent=30 -XX:G1MaxNewSizePercent=40 -XX:G1HeapRegionSize=8M "
     "-XX:G1ReservePercent=20 -XX:G1HeapWastePercent=5 -XX:G1MixedGCCountTarget=4 "

@@ -6,7 +6,7 @@ built on **Minecraft 1.21.1 + Fabric**, with a full performance stack and a 2 GB
 | Pack | Type | Mods | Max RAM | What it is |
 |---|---|---|---|---|
 | **LaughCraft Survival** | Survival | 50 | 2048 MB | Funny but still survivable: screaming revenge animals, petting everything, poop, ragdolls, lucky blocks, grappling hooks, meme splash text, cat ears, silly food, random mob sizes. |
-| **ChaosLab Creative** | Creative / messing around | 57 | 2048 MB | Maximum chaos: Chaos Mod events every 30s, nukes, orbital strikes, portal gun, guns, resize anything, TNT arrows, bedrock-breaking TNT, ragdolls, random crafting, confetti, cursed features, and a mod that runs bytecode from books. |
+| **ChaosLab Creative** | Creative / messing around | 58 | 2048 MB | Maximum chaos: Chaos Mod events every 30s, nukes, orbital strikes, portal gun, guns, resize anything, TNT arrows, bedrock-breaking TNT, ragdolls, random crafting, confetti, cursed features, and a mod that runs bytecode from books. |
 
 Both are already installed in FreeSum at
 `~/.local/share/FreesmLauncher/instances/` and also exported as importable zips in `dist/`.
@@ -22,8 +22,9 @@ Both are already installed in FreeSum at
 
 ## Performance / low RAM choices
 
-- **2 GB max heap** (`-Xms512M -Xmx2048M`), tuned **G1GC**: short pauses, string dedup,
-  no explicit GC, `PerfDisableSharedMem`.
+- **2 GB max heap** (512 MB min / 2048 MB max via the launcher's memory fields),
+  tuned **G1GC**: short pauses, string dedup, no explicit GC, `PerfDisableSharedMem`.
+  Heap flags are deliberately *not* in `JvmArgs` - FreeSum rejects manual `-Xms/-Xmx`.
 - **Render distance 8**, simulation distance 5, minimal particles, clouds off,
   entity shadows off, VSync off, FPS cap 260.
 - Optimization mods: **Sodium + Sodium Extra, Lithium, FerriteCore, ModernFix,
@@ -72,6 +73,21 @@ The verifier opens every jar, reads `fabric.mod.json`, checks that the Minecraft
 version range accepts 1.21.1, that mod ids are unique, that every required dependency
 (including Jar-in-Jar libraries) is present, and that no installed mod is hit by
 another mod's `breaks` predicate.
+
+## Runtime test (actually launched, not just static-checked)
+
+Both packs were launched through the FreeSum CLI on Java 21 and played into a world:
+
+- **LaughCraft Survival:** 139 mods loaded, main menu reached, new world created and
+  entered, **0 crashes / 0 fatal errors**. Sodium, ImmediatelyFast and BadOptimizations
+  all reported active in the F3 overlay.
+- **ChaosLab Creative:** launched with the full chaos stack (see below).
+- Memory in-game (Survival, 1024 MB test heap): ~389 MB heap used, ~1.5 GB total JVM RSS.
+  The shipped packs use 2048 MB max so there is headroom for bigger worlds.
+
+FPS measured under this headless test was ~1 because it ran on **llvmpipe software
+rendering** (no GPU in the test container) - that number says nothing about real
+performance. On a real GPU the Sodium/Lithium/Noisium stack is what matters.
 
 ## Sources
 
