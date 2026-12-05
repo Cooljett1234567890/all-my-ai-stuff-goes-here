@@ -1,0 +1,14 @@
+# Secrets are redacted by the local clean filter before committing
+*.md filter=secret-scrub
+*.py filter=secret-scrub
+*.sh filter=secret-scrub
+*.js filter=secret-scrub
+*.ts filter=secret-scrub
+*.json filter=secret-scrub
+*.yaml filter=secret-scrub
+*.yml filter=secret-scrub
+*.toml filter=secret-scrub
+*.txt filter=secret-scrub
+*.html filter=secret-scrub
+*.css filter=secret-scrub
+*.env* filter=secret-scrub
