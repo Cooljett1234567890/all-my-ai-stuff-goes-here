@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>100K — Bedroom Anarchy Server Tycoon</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="app">
+    <!-- TOP BAR -->
+    <header id="top-bar">
+      <div class="brand">
+        <span class="brand-logo">100K</span>
+        <span id="prestige-badge" class="badge badge-prestige">Bedroom Server</span>
+        <span id="server-status-badge" class="badge badge-online">● ONLINE</span>
+        <span id="boldness-badge" class="badge badge-danger hidden">⚡ RAIDERS BOLD</span>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat-pill" title="Money">
+          <span class="stat-icon">💵</span>
+          <span id="stat-money">$120</span>
+        </div>
+        <div class="stat-pill" title="Total Loot / Capacity">
+          <span class="stat-icon">💎</span>
+          <span id="stat-loot">120 / 120</span>
+        </div>
+        <div class="stat-pill" title="Online Players / Max">
+          <span class="stat-icon">👥</span>
+          <span id="stat-players">2 / 15</span>
+        </div>
+        <div class="stat-pill" title="Day / Night Clock (5 min = 1 day)">
+          <span id="clock-icon" class="stat-icon">☀️</span>
+          <span id="stat-clock">Day 1 · 06:00</span>
+        </div>
+        <div class="stat-pill" title="Nights Survived">
+          <span class="stat-icon">🌙</span>
+          <span id="stat-night">Night 0</span>
+        </div>
+      </div>
+
+      <div class="controls-row">
+        <button id="btn-mode" class="btn btn-accent" title="Switch Base / Room (Tab)">🛏️ Room [Tab]</button>
+        <button id="btn-sleep" class="btn btn-warn" title="Skip to morning (raiders get bold!)">😴 Sleep</button>
+        <button id="btn-pause" class="btn" title="Pause / Resume (Space)">⏸ Pause</button>
+        <button id="btn-speed" class="btn" title="Toggle 1x / 2x speed (F)">⏩ 1x</button>
+        <button id="btn-reset" class="btn btn-danger" title="Reset Save">🗑 Reset</button>
+      </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main id="main-layout">
+      <!-- LEFT / CENTER STAGE -->
+      <section id="stage-wrap">
+        <div id="canvas-container">
+          <canvas id="game-canvas" width="960" height="672"></canvas>
+          <div id="toast-banner" class="toast hidden"></div>
+          <div id="room-hint" class="room-hint hidden">
+            WASD / Arrows to move · <b>E</b> or Click to interact · <b>Tab</b> to return to Base
+          </div>
+          <div id="pause-overlay" class="overlay-banner hidden">PAUSED — Press Space to Resume</div>
+        </div>
+
+        <!-- BOTTOM HOTBAR (visible in Base mode) -->
+        <div id="hotbar">
+          <div id="hotbar-slots"></div>
+          <div id="hotbar-meta">
+            <span id="ram-meter" class="meter">RAM: 0 / 120</span>
+            <span id="cpu-meter" class="meter">CPU: 0 / 2 turrets</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- RIGHT SIDEBAR -->
+      <aside id="sidebar">
+        <!-- HARDWARE & AMAZON -->
+        <div class="panel" id="panel-hardware">
+          <div class="panel-header">
+            <span>🖥️ Server Hardware</span>
+            <button id="btn-amazon" class="btn btn-amazon">📦 Amazon</button>
+          </div>
+          <div id="hardware-list" class="panel-body"></div>
+          <div id="orders-mini" class="orders-mini"></div>
+        </div>
+
+        <!-- BOT CREW -->
+        <div class="panel" id="panel-crew">
+          <div class="panel-header">
+            <span>🤖 Bot Crew</span>
+          </div>
+          <div id="crew-list" class="panel-body"></div>
+        </div>
+
+        <!-- EVENT FEED -->
+        <div class="panel panel-grow" id="panel-feed">
+          <div class="panel-header">
+            <span>📜 Server Log</span>
+          </div>
+          <div id="event-feed" class="event-feed"></div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- AMAZON STOREFRONT MODAL -->
+  <div id="modal-amazon" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card modal-wide">
+      <div class="modal-header">
+        <div class="amazon-brand">
+          <span class="amazon-title">amazon<span class="amazon-smile">.local</span></span>
+          <span id="prime-badge" class="badge badge-prime hidden">✓ PRIME</span>
+        </div>
+        <button id="btn-close-amazon" class="btn btn-small">✕</button>
+      </div>
+      <div class="amazon-bar">
+        <div class="amazon-tabs">
+          <button class="tab-btn active" data-tab="hardware">🔧 PC Parts</button>
+          <button class="tab-btn" data-tab="decor">🛋️ Room Stuff</button>
+          <button class="tab-btn" data-tab="orders">📦 Orders (<span id="orders-count">0</span>)</button>
+        </div>
+        <div class="amazon-prime-box">
+          <span id="prime-status-text">Prime: Off ($25/mo · Free 2-day)</span>
+          <button id="btn-toggle-prime" class="btn btn-small btn-amazon">Join Prime</button>
+        </div>
+      </div>
+      <div class="shipping-selector">
+        <span>Shipping speed:</span>
+        <label class="ship-opt">
+          <input type="radio" name="shipping" value="standard" checked>
+          <span id="ship-standard-label">Standard (5 days · Free)</span>
+        </label>
+        <label class="ship-opt">
+          <input type="radio" name="shipping" value="sameday">
+          <span id="ship-sameday-label">Same-Day ($16)</span>
+        </label>
+      </div>
+      <div id="amazon-content" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- PC INSTALL MINIGAME MODAL -->
+  <div id="modal-install" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card modal-install">
+      <div class="modal-header">
+        <span id="install-title">🔧 Install PC Hardware</span>
+        <button id="btn-abort-install" class="btn btn-small btn-danger">Abort</button>
+      </div>
+      <div id="install-warning" class="install-warning hidden">
+        ⚠️ SERVER OFFLINE — Turrets disabled! Raiders active: <span id="install-raider-count">0</span>
+      </div>
+      <div id="install-progress-wrap">
+        <div id="install-progress-bar"></div>
+      </div>
+      <div id="install-step-label" class="install-step-label"></div>
+      <div id="install-stage" class="install-stage"></div>
+      <div id="install-feedback" class="install-feedback"></div>
+    </div>
+  </div>
+
+  <!-- GAME OVER MODAL -->
+  <div id="modal-gameover" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card modal-gameover">
+      <div class="modal-header">
+        <span>💀 SERVER WIPED — GAME OVER</span>
+      </div>
+      <div class="modal-body">
+        <p class="gameover-sub">Raiders emptied your last barrel and your loot hit 0.</p>
+        <div id="gameover-stats" class="gameover-stats"></div>
+        <div class="gameover-actions">
+          <button id="btn-restart" class="btn btn-accent">🔄 Start New Server</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Classic script tags (no ES modules, works via file://) -->
+  <script src="js/constants.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/pathfinding.js"></script>
+  <script src="js/base.js"></script>
+  <script src="js/economy.js"></script>
+  <script src="js/room.js"></script>
+  <script src="js/install.js"></script>
+  <script src="js/crew.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
