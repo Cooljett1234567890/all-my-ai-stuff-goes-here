@@ -456,6 +456,7 @@
     dom.btnSleep = document.getElementById("btn-sleep");
     dom.btnPause = document.getElementById("btn-pause");
     dom.btnSpeed = document.getElementById("btn-speed");
+    dom.btnMusic = document.getElementById("btn-music");
     dom.btnReset = document.getElementById("btn-reset");
 
     dom.toastBanner = document.getElementById("toast-banner");
@@ -504,6 +505,22 @@
 
     if (uiInitialized) return;
     uiInitialized = true;
+
+    if (dom.btnMusic) {
+      var syncMusicBtn = function () {
+        var m = G.audio && typeof G.audio.isMuted === "function" && G.audio.isMuted();
+        dom.btnMusic.textContent = m ? "🔇" : "🔊";
+        dom.btnMusic.title = m ? "Unmute Background Music (M)" : "Mute Background Music (M)";
+      };
+      syncMusicBtn();
+      G.syncMusicButton = syncMusicBtn;
+      dom.btnMusic.addEventListener("click", function () {
+        if (G.audio && typeof G.audio.toggleMuted === "function") {
+          G.audio.toggleMuted();
+          syncMusicBtn();
+        }
+      });
+    }
 
     if (dom.btnMode) {
       dom.btnMode.addEventListener("click", function () {

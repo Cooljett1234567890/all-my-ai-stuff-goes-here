@@ -228,6 +228,14 @@
         return;
       }
 
+      if (lower === "m") {
+        if (G.audio && typeof G.audio.toggleMuted === "function") {
+          G.audio.toggleMuted();
+          if (typeof G.syncMusicButton === "function") G.syncMusicButton();
+        }
+        return;
+      }
+
       if (lower === "e" && state.mode === "room" && !state.paused) {
         if (typeof G.interactRoom === "function") {
           G.interactRoom(state);
@@ -262,6 +270,15 @@
       mouseButton = -1;
       lastDragTileKey = -1;
     });
+
+    // Unlock Web Audio ambient music on first user interaction
+    function unlockAudio() {
+      if (G.audio && typeof G.audio.resume === "function") {
+        G.audio.resume();
+      }
+    }
+    window.addEventListener("pointerdown", unlockAudio, { once: true });
+    window.addEventListener("keydown", unlockAudio, { once: true });
 
     window.addEventListener("beforeunload", function () {
       if (G.state && !G.state.gameOver) {
