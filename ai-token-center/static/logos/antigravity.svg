@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none">
+  <title>Antigravity</title>
+  <defs>
+    <linearGradient id="ag-portal-main" x1="8" y1="56" x2="56" y2="8" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#22D3EE"/>
+      <stop offset="46%" stop-color="#38BDF8"/>
+      <stop offset="76%" stop-color="#818CF8"/>
+      <stop offset="100%" stop-color="#A855F7"/>
+    </linearGradient>
+    <linearGradient id="ag-portal-right" x1="32" y1="6" x2="56" y2="56" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#67E8F9"/>
+      <stop offset="48%" stop-color="#8B5CF6"/>
+      <stop offset="100%" stop-color="#C084FC"/>
+    </linearGradient>
+    <linearGradient id="ag-horizon" x1="17" y1="44" x2="47" y2="44" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#22D3EE"/>
+      <stop offset="50%" stop-color="#F0F9FF"/>
+      <stop offset="100%" stop-color="#C084FC"/>
+    </linearGradient>
+  </defs>
+  <!-- Sweeping Delta-A Portal Arch with True Transparent Portal Cutout (evenodd) -->
+  <path fill-rule="evenodd" d="M32 5.5L56.5 54.8C57.2 56.2 56.1 58 54.4 58H44.8C43.7 58 42.7 57.3 42.2 56.3L36 42.5C34.8 41.8 33.4 41.4 32 41.4C30.6 41.4 29.2 41.8 28 42.5L21.8 56.3C21.3 57.3 20.3 58 19.2 58H9.6C7.9 58 6.8 56.2 7.5 54.8L32 5.5ZM32 19.2L23.5 39.2C26.1 37.8 29 37 32 37C35 37 37.9 37.8 40.5 39.2L32 19.2Z" fill="url(#ag-portal-main)"/>
+  <!-- Right Prismatic Facet Highlight (respects transparent portal cutout) -->
+  <path d="M32 5.5L56.5 54.8C57.2 56.2 56.1 58 54.4 58H44.8C43.7 58 42.7 57.3 42.2 56.3L36 42.5C37.6 41.6 39.2 40.5 40.5 39.2L32 19.2V5.5Z" fill="url(#ag-portal-right)" opacity="0.58"/>
+  <!-- Levitating Anti-Gravity Horizon Arc -->
+  <path d="M19 45.2C23.1 41.8 27.4 40.1 32 40.1C36.6 40.1 40.9 41.8 45 45.2" stroke="url(#ag-horizon)" stroke-width="3.6" stroke-linecap="round"/>
+  <!-- Floating Star-Diamond Core inside Portal -->
+  <path d="M32 23.8L34.2 29L39.4 31.2L34.2 33.4L32 38.6L29.8 33.4L24.6 31.2L29.8 29L32 23.8Z" fill="#F0F9FF"/>
+</svg>
