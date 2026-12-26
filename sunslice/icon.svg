@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <rect width="256" height="256" rx="56" fill="#141620"/>
+  <!-- Split golden eclipse sun severed by a crisp katana slash -->
+  <path d="M 192 78 A 74 74 0 0 0 74 172 Z" fill="#e63956"/>
+  <path d="M 198 92 A 74 74 0 0 1 88 186 Z" fill="#f5b942"/>
+  <!-- Bold gleaming katana cut diagonally across the tile -->
+  <polygon points="34,206 210,36 224,50 48,220" fill="#fff4d6"/>
+</svg>
