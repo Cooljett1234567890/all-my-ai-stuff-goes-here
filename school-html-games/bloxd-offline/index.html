@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bloxd.io Offline — Voxel Sandbox &amp; Mini-Games</title>
+<meta name="description" content="Offline voxel sandbox and mini-game collection. Bedwars, BloxdHop parkour, creative sandbox. Runs from a double-click.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ============================ 3D VIEWPORT ============================ -->
+<canvas id="game" aria-label="Voxel game viewport"></canvas>
+
+<!-- ================================ HUD ================================= -->
+<div id="hud" class="hidden">
+  <div id="vignette"></div>
+  <div id="hurtflash"></div>
+  <div id="crosshair" aria-hidden="true"></div>
+
+  <div id="vitals">
+    <div id="hearts" class="vital-row" aria-label="Health"></div>
+    <div id="armor" class="vital-row" aria-label="Armor"></div>
+  </div>
+
+  <div id="topbar">
+    <span id="mode-name">Bedwars</span>
+    <span id="timer">00:00</span>
+    <span id="bed-status"></span>
+    <button id="shop-hint" class="chip" title="Open shop (B or E)">SHOP <kbd>B</kbd></button>
+  </div>
+
+  <div id="scoreboard"></div>
+  <div id="objective"></div>
+
+  <div id="hotbar-wrap">
+    <div id="hotbar"></div>
+    <div id="hotbar-label"></div>
+  </div>
+
+  <div id="toast-stack"></div>
+  <div id="hitmarker"></div>
+  <canvas id="minimap" width="150" height="150" class="hidden"></canvas>
+  <div id="debug" class="hidden"></div>
+  <div id="announce"></div>
+</div>
+
+<!-- ========================== BOOT / MODE SELECT ========================= -->
+<div id="boot" class="overlay boot-overlay">
+  <div class="boot-bg" aria-hidden="true">
+    <div class="sky"></div>
+    <div class="cloud c1"></div>
+    <div class="cloud c2"></div>
+    <div class="cloud c3"></div>
+    <div class="island island-a"><div class="grass"></div><div class="dirt"></div></div>
+    <div class="island island-b"><div class="grass"></div><div class="dirt"></div></div>
+    <div class="island island-c"><div class="grass"></div><div class="dirt"></div></div>
+    <div class="sun"></div>
+  </div>
+
+  <div class="boot-card">
+    <h1 class="logo">BLOXD<span>.IO</span><em>OFFLINE</em></h1>
+    <p class="tagline">Voxel sandbox &amp; mini-games. No internet, no install.</p>
+
+    <div class="boot-actions">
+      <button id="btn-offline" class="btn primary big">
+        <span class="btn-main">OFFLINE</span><small>VS BOTS</small>
+      </button>
+      <button id="btn-online" class="btn big">
+        <span class="btn-main">ONLINE</span><small>P2P LAN ROOMS</small>
+      </button>
+    </div>
+
+    <div class="boot-footer">
+      <button id="btn-settings" class="link">Settings</button>
+      <span id="stats-line">Wins 0 · Kills 0 · Beds 0</span>
+      <button id="btn-help" class="link">Controls</button>
+    </div>
+  </div>
+
+  <div class="boot-corner">
+    <span class="tag">v1.0</span>
+    <span class="tag dim">100% offline</span>
+  </div>
+</div>
+
+<!-- ============================ OFFLINE SETUP ============================ -->
+<div id="offline-setup" class="overlay hidden">
+  <div class="panel">
+    <h2>Offline Match</h2>
+    <div class="field">
+      <label>Game mode</label>
+      <div id="mode-picker" class="segmented three"></div>
+    </div>
+    <p id="mode-blurb" class="blurb"></p>
+
+    <div class="field" id="team-field">
+      <label>Your team</label>
+      <div id="team-picker" class="segmented four"></div>
+    </div>
+
+    <div class="field">
+      <label>Bot difficulty</label>
+      <div id="difficulty-picker" class="segmented four"></div>
+    </div>
+
+    <div class="field">
+      <label>Bots <output id="botcount-out">3</output></label>
+      <input id="botcount" type="range" min="0" max="7" step="1" value="3">
+    </div>
+
+    <div class="row-end">
+      <button id="btn-back-boot" class="btn ghost">Back</button>
+      <button id="btn-start-offline" class="btn primary">START MATCH</button>
+    </div>
+  </div>
+</div>
+
+<!-- ========================= MULTIPLAYER BROWSER ========================= -->
+<div id="online-browser" class="overlay hidden">
+  <div class="panel wide">
+    <h2>Online — P2P Rooms</h2>
+    <p class="blurb">Same Wi-Fi or the same Chromebook? Rooms appear instantly below.</p>
+
+    <div class="two-col">
+      <div>
+        <div class="subhead">Local rooms <span id="room-count" class="dim"></span></div>
+        <div id="room-list" class="room-list"><div class="empty">Looking for rooms…</div></div>
+        <input id="player-name" class="text" placeholder="Your name" maxlength="16" autocomplete="off">
+        <button id="btn-create-room" class="btn primary block">CREATE ROOM</button>
+      </div>
+
+      <div>
+        <div class="subhead">Join with a code</div>
+        <textarea id="join-invite" class="text" rows="3" placeholder="Paste the host's invite code here" spellcheck="false"></textarea>
+        <button id="btn-join-code" class="btn block">JOIN BY CODE</button>
+
+        <div id="join-ticket-wrap" class="hidden">
+          <div class="subhead">Send this ticket back to the host</div>
+          <textarea id="join-ticket" class="text" rows="3" readonly spellcheck="false"></textarea>
+          <button id="btn-copy-ticket" class="btn block">COPY TICKET</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="row-end">
+      <span id="net-note" class="dim small"></span>
+      <button id="btn-back-boot2" class="btn ghost">Back</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============================== ROOM LOBBY ============================= -->
+<div id="room-lobby" class="overlay hidden">
+  <div class="panel wide">
+    <h2>Room <span id="room-code-label" class="code">----</span></h2>
+
+    <div class="two-col lobby-cols">
+      <div>
+        <div class="subhead">Players <span id="player-count">1/8</span></div>
+        <div id="player-list" class="player-list"></div>
+      </div>
+
+      <div>
+        <div class="subhead">Match setup</div>
+        <div class="field">
+          <label>Game mode</label>
+          <div id="lobby-mode-picker" class="segmented three"></div>
+        </div>
+        <div class="field">
+          <label>Fill empty slots with bots</label>
+          <div id="lobby-fill-picker" class="segmented"></div>
+        </div>
+        <div class="field">
+          <label>Bot difficulty</label>
+          <div id="lobby-difficulty-picker" class="segmented four"></div>
+        </div>
+
+        <div id="host-code-box">
+          <div class="subhead">Invite code — share it</div>
+          <textarea id="host-invite" class="text" rows="3" readonly spellcheck="false"></textarea>
+          <button id="btn-copy-invite" class="btn block">COPY ROOM CODE</button>
+          <div class="subhead">Add joining player</div>
+          <textarea id="paste-ticket" class="text" rows="2" placeholder="Paste a joining player's ticket" spellcheck="false"></textarea>
+          <button id="btn-apply-ticket" class="btn block">ADD PLAYER</button>
+        </div>
+
+        <div id="guest-wait-note" class="blurb hidden">Waiting for the host to start…</div>
+
+        <button id="btn-start-round" class="btn primary block host-only">START ROUND</button>
+        <button id="btn-leave-room" class="btn ghost block">LEAVE ROOM</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========================== END OF ROUND / PODIUM ====================== -->
+<div id="round-end" class="overlay hidden">
+  <div class="panel">
+    <h2 id="round-title">Victory</h2>
+    <div id="podium"></div>
+    <div id="round-kills" class="killboard"></div>
+
+    <div class="host-controls host-only">
+      <button id="btn-continue" class="btn primary">CONTINUE</button>
+      <button id="btn-pause-room" class="btn">PAUSE — BACK TO ROOM</button>
+      <button id="btn-stop-room" class="btn danger">STOP — DELETE ROOM</button>
+    </div>
+    <div class="row-end guest-only">
+      <button id="btn-back-lobby" class="btn">BACK TO ROOM</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============================= PAUSE / SHOP ============================ -->
+<div id="pause" class="overlay hidden">
+  <div class="panel">
+    <h2>Paused</h2>
+
+    <div class="field">
+      <label>FOV <output id="fov-out">80</output></label>
+      <input id="fov" type="range" min="70" max="110" value="80">
+    </div>
+    <div class="field">
+      <label>Mouse sensitivity <output id="sens-out">1.0</output></label>
+      <input id="sens" type="range" min="20" max="300" value="100">
+    </div>
+    <div class="field">
+      <label>Render distance</label>
+      <div id="render-picker" class="segmented three"></div>
+    </div>
+    <div class="field">
+      <label>Volume <output id="vol-out">70</output></label>
+      <input id="vol" type="range" min="0" max="100" value="70">
+    </div>
+
+    <div id="keybinds" class="keybinds"></div>
+
+    <div class="row-end">
+      <button id="btn-quit" class="btn danger">Quit to menu</button>
+      <button id="btn-resume" class="btn primary">Resume</button>
+    </div>
+  </div>
+</div>
+
+<!-- ================================ SHOP ================================ -->
+<div id="shop" class="overlay hidden">
+  <div class="panel wide">
+    <h2>Item Shop <span id="shop-wallet" class="code"></span></h2>
+    <div id="shop-grid" class="shop-grid"></div>
+    <div class="row-end">
+      <span class="dim small">Right-click the shop pad or press <kbd>B</kbd> / <kbd>E</kbd></span>
+      <button id="btn-close-shop" class="btn">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============================== BOSS KEY ============================== -->
+<div id="boss" class="hidden">
+  <div class="boss-doc">
+    <header>
+      <h1>Earth Science — Unit 4 Study Sheet</h1>
+      <p class="boss-sub">Name: ___________________  Period: 3  Date: 03 / 14</p>
+    </header>
+
+    <section>
+      <h2>1. Plate Tectonics</h2>
+      <p>Earth's lithosphere is broken into large plates that float on the
+      asthenosphere. Convection currents in the mantle move these plates a few
+      centimetres per year.</p>
+      <table>
+        <tr><th>Boundary</th><th>Motion</th><th>Landform</th></tr>
+        <tr><td>Divergent</td><td>Plates move apart</td><td>Mid-ocean ridge, rift valley</td></tr>
+        <tr><td>Convergent</td><td>Plates collide</td><td>Mountains, trenches, volcanoes</td></tr>
+        <tr><td>Transform</td><td>Plates slide past</td><td>Fault lines, earthquakes</td></tr>
+      </table>
+      <ol class="boss-q">
+        <li>Describe two pieces of evidence that support continental drift.</li>
+        <li>Why do most earthquakes and volcanoes occur near plate boundaries?</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>2. The Rock Cycle</h2>
+      <p>Igneous rock forms from cooling magma or lava. Sedimentary rock forms
+      from compacted sediments. Metamorphic rock forms when heat and pressure
+      change an existing rock.</p>
+      <ol class="boss-q" start="3">
+        <li>Label the processes that turn sedimentary rock into magma.</li>
+        <li>Give one example each of igneous, sedimentary and metamorphic rock.</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>3. Vocabulary</h2>
+      <ul class="boss-vocab">
+        <li><b>Weathering</b> — breaking down of rock in place</li>
+        <li><b>Erosion</b> — transport of weathered material</li>
+        <li><b>Deposition</b> — laying down of sediment</li>
+        <li><b>Subduction</b> — one plate sinking beneath another</li>
+      </ul>
+    </section>
+
+    <footer>Turn this in at the end of the period.  (Press <kbd>~</kbd> to return)</footer>
+  </div>
+</div>
+
+<div id="rotate-hint" class="hidden">Best played in landscape</div>
+
+<!-- ============================ SCRIPTS ============================ -->
+<script src="libs/three.min.js"></script>
+<script src="js/textures.js"></script>
+<script src="js/voxel.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/bots.js"></script>
+<script src="js/modes.js"></script>
+<script src="js/lobby.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

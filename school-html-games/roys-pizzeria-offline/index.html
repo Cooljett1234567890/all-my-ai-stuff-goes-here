@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roy's Pizzeria Offline</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ======================= BOSS KEY COVER ============================ -->
+<div id="bossScreen" class="boss hidden">
+  <div class="worksheet">
+    <h1>Nutrition &amp; Wellness — Unit 4 Worksheet</h1>
+    <p class="sub">Name: <span class="blank"></span> &nbsp;&nbsp; Date: <span class="blank"></span> &nbsp;&nbsp; Period: <span class="blank"></span></p>
+    <h2>Part A — Reading Comprehension</h2>
+    <p class="q">1. According to the passage, which three food groups supply the body with
+      the most energy? Explain in two to three complete sentences.</p>
+    <div class="lines"><i></i><i></i><i></i><i></i></div>
+    <p class="q">2. A serving of whole-grain pasta contains 7 grams of protein and 32 grams
+      of carbohydrates. If a student eats two servings, what is the total carbohydrate
+      intake? Show your work.</p>
+    <div class="lines"><i></i><i></i><i></i></div>
+    <p class="q">3. Define <em>caloric balance</em> and describe one healthy habit that
+      supports it over the course of a week.</p>
+    <div class="lines"><i></i><i></i><i></i><i></i></div>
+    <h2>Part B — Vocabulary</h2>
+    <table class="vocab">
+      <tr><th>Term</th><th>Definition</th></tr>
+      <tr><td>macronutrient</td><td><span class="blank w"></span></td></tr>
+      <tr><td>metabolism</td><td><span class="blank w"></span></td></tr>
+      <tr><td>dietary fiber</td><td><span class="blank w"></span></td></tr>
+    </table>
+    <p class="fine">Answer all questions in complete sentences. Hand in at the end of class.</p>
+  </div>
+</div>
+
+<!-- ========================== TITLE SCREEN =========================== -->
+<div id="titleScreen" class="overlay">
+  <div class="titleCard">
+    <div class="titleGlow"></div>
+    <h1>Roy's Pizzeria</h1>
+    <div class="offlineTag">OFFLINE EDITION</div>
+    <p class="tagline">Take orders. Build pizzas. Feed the neighborhood.</p>
+    <div class="titleBtns">
+      <button id="btnStart" class="big green">Continue Shift</button>
+      <button id="btnNew" class="big ghost">New Game</button>
+    </div>
+    <p class="hint">Tip: press <kbd>~</kbd> any time to hide the game.</p>
+  </div>
+</div>
+
+<!-- ============================== GAME =============================== -->
+<div id="game" class="page hidden">
+
+  <!-- ---------------------------- HUD ---------------------------- -->
+  <header class="hud">
+    <div class="hudLeft">
+      <div class="badge day">
+        <span class="lbl">DAY</span>
+        <span class="val" id="hudDay">1</span>
+      </div>
+      <div class="badge rank">
+        <span class="lbl">RANK</span>
+        <span class="val small" id="hudRank">Trainee</span>
+        <div class="xpbar"><i id="hudXp"></i></div>
+      </div>
+      <div class="badge cash">
+        <span class="lbl">TIP JAR</span>
+        <span class="val money" id="hudTips">$0.00</span>
+      </div>
+      <div class="badge stars">
+        <span class="lbl">STARS</span>
+        <span class="val" id="hudStars">0</span>
+      </div>
+    </div>
+    <div class="hudRight">
+      <span class="clock" id="hudClock">12:00</span>
+      <button id="btnShop" class="mini">SHOP</button>
+      <button id="btnMute" class="mini" title="Mute">🔊</button>
+      <button id="btnPause" class="mini" title="Pause">❚❚</button>
+    </div>
+  </header>
+
+  <!-- ----------------------- TICKET RAIL (top) -------------------- -->
+  <div class="rail" id="ticketRail">
+    <div class="railLabel">TICKETS</div>
+    <div class="railTrack" id="railTrack"></div>
+    <div class="railHint" id="railHint">No tickets yet — take an order</div>
+  </div>
+
+  <main class="stage">
+
+    <!-- ================= STATION: ORDER ================= -->
+    <section class="station station-order active" id="stOrder">
+      <div class="kitchen">
+        <div class="wallArt">
+          <div class="poster p1">HOT<br>PIZZA</div>
+          <div class="poster p2">$2<br>SLICE</div>
+          <div class="shelf"><i></i><i></i><i></i></div>
+        </div>
+        <div class="frontDoor" id="frontDoor">
+          <div class="doorSign">OPEN</div>
+        </div>
+        <div class="counterTop"></div>
+        <div class="floor"></div>
+        <div class="lobby" id="lobbyArea"></div>
+        <div class="orderPanel">
+          <div class="panelHead">Counter</div>
+          <div id="lobbyList" class="lobbyList"></div>
+          <div class="panelFoot">
+            <button id="btnTakeOrder" class="big green wide" disabled>Take Order</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= STATION: TOPPING ================ -->
+    <section class="station station-topping" id="stTopping">
+      <div class="toppingWrap">
+        <div class="bowlRack" id="bowlRack"></div>
+        <div class="doughStage">
+          <div class="doughPlinth">
+            <canvas id="toppingCanvas" width="620" height="620"></canvas>
+          </div>
+          <div class="ticketEcho" id="toppingTicket"></div>
+        </div>
+        <div class="toppingSide">
+          <div class="sideHead">Ticket</div>
+          <div id="toppingTicketMini" class="miniTicket"></div>
+          <div class="sideActions">
+            <button id="btnToppingClear" class="mini">CLEAR</button>
+            <button id="btnSendOven" class="big orange wide">Send to Oven ▸</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= STATION: BAKING ================= -->
+    <section class="station station-baking" id="stBaking">
+      <div class="ovenWrap">
+        <div class="ovenFace" id="ovenFace">
+          <div class="ovenGrid" id="ovenGrid"></div>
+        </div>
+        <div class="bakeSide">
+          <div class="sideHead">Oven</div>
+          <p class="sideNote">Pizzas keep cooking while you work elsewhere. Pull each one when its dial reaches the ticket's bake mark.</p>
+          <div class="bakeLegend">
+            <span><i class="sw green"></i>Ready</span>
+            <span><i class="sw yellow"></i>Almost</span>
+            <span><i class="sw red"></i>Burnt</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= STATION: CUTTING ================ -->
+    <section class="station station-cutting" id="stCutting">
+      <div class="cutWrap">
+        <div class="cutStage">
+          <canvas id="cutCanvas" width="620" height="620"></canvas>
+          <div class="cutGuides" id="cutGuides"></div>
+        </div>
+        <div class="cutSide">
+          <div class="sideHead">Cutting Board</div>
+          <div id="cutTicketMini" class="miniTicket"></div>
+          <div class="sideActions">
+            <button id="btnCutReset" class="mini">RESET CUTS</button>
+            <button id="btnServe" class="big purple wide" disabled>Serve ▸</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== RIGHT TICKET HOLDER =========== -->
+    <aside class="holder" id="ticketHolder">
+      <div class="holderHead">TICKET HOLDER</div>
+      <div class="holderBody" id="holderBody"></div>
+    </aside>
+  </main>
+
+  <!-- ------------------------ STATION BAR ------------------------- -->
+  <nav class="stationBar" id="stationBar">
+    <button class="stab green" data-station="order">
+      <span class="ico">◉</span><span class="txt">ORDER</span><span class="badgeCount" id="badgeOrder"></span>
+    </button>
+    <button class="stab blue" data-station="topping">
+      <span class="ico">◍</span><span class="txt">TOPPING</span><span class="badgeCount" id="badgeTopping"></span>
+    </button>
+    <button class="stab orange" data-station="baking">
+      <span class="ico">◐</span><span class="txt">BAKING</span><span class="badgeCount" id="badgeBaking"></span>
+    </button>
+    <button class="stab purple" data-station="cutting">
+      <span class="ico">✂</span><span class="txt">CUTTING</span><span class="badgeCount" id="badgeCutting"></span>
+    </button>
+  </nav>
+
+  <!-- ------------------------ TOASTS / POPUPS ---------------------- -->
+  <div id="toastLayer" class="toastLayer"></div>
+  <div id="reactionLayer" class="reactionLayer"></div>
+</div>
+
+<!-- ========================== MODALS ================================= -->
+<div id="modalReport" class="overlay hidden">
+  <div class="modalCard">
+    <h2 id="reportTitle">Day 1 Complete</h2>
+    <div class="reportBody" id="reportBody"></div>
+    <div class="modalBtns">
+      <button id="btnReportNext" class="big orange">Open Shop ▸</button>
+    </div>
+  </div>
+</div>
+
+<div id="modalShop" class="overlay hidden">
+  <div class="modalCard wide">
+    <h2>Upgrade Shop</h2>
+    <p class="shopSub">Spend your tip jar on gear that makes tomorrow easier.</p>
+    <div class="shopGrid" id="shopGrid"></div>
+    <div class="modalBtns">
+      <span class="shopCash" id="shopCash">$0.00</span>
+      <button id="btnShopClose" class="big green">Start Next Day ▸</button>
+    </div>
+  </div>
+</div>
+
+<div id="modalServe" class="overlay hidden">
+  <div class="modalCard serveCard">
+    <h3 id="serveName">Customer</h3>
+    <div class="serveAvatar" id="serveAvatar"></div>
+    <div class="speech" id="serveSpeech">Let's see that pizza…</div>
+    <div class="scoreGrid" id="serveScores"></div>
+    <div class="servePayout" id="servePayout"></div>
+    <div class="modalBtns"><button id="btnServeClose" class="big green">Next</button></div>
+  </div>
+</div>
+
+<div id="modalPause" class="overlay hidden">
+  <div class="modalCard narrow">
+    <h2>Paused</h2>
+    <p class="shopSub">All timers are frozen.</p>
+    <div class="modalBtns col">
+      <button id="btnResume" class="big green">Resume</button>
+      <button id="btnQuitToTitle" class="big ghost">Save &amp; Quit</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/stations.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

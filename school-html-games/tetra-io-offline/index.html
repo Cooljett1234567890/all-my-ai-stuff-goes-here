@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>TETRA.IO OFFLINE</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app" data-screen="menu">
+
+  <!-- ============================ MAIN MENU ============================ -->
+  <section id="screen-menu" class="screen is-active" aria-label="Main menu">
+    <div class="menu-glow" aria-hidden="true"></div>
+
+    <header class="brand">
+      <h1 class="logo">TETRA<span class="logo-dot">.IO</span></h1>
+      <p class="tagline">OFFLINE <span class="sep">/</span> <span id="menu-version">v1.0</span> <span class="sep">/</span> 100% LOCAL</p>
+    </header>
+
+    <div class="mode-cards">
+      <button class="mode-card" data-mode="40l">
+        <span class="mode-key">A</span>
+        <span class="mode-title">40 LINES</span>
+        <span class="mode-sub">Sprint &middot; clear 40 as fast as you can</span>
+        <span class="mode-best" id="best-40l">&mdash;</span>
+      </button>
+      <button class="mode-card" data-mode="blitz">
+        <span class="mode-key">B</span>
+        <span class="mode-title">BLITZ</span>
+        <span class="mode-sub">Score attack &middot; 2 minutes</span>
+        <span class="mode-best" id="best-blitz">&mdash;</span>
+      </button>
+      <button class="mode-card" data-mode="zen">
+        <span class="mode-key">C</span>
+        <span class="mode-title">ZEN</span>
+        <span class="mode-sub">Endless practice &middot; undo &amp; redo</span>
+        <span class="mode-best" id="best-zen">&mdash;</span>
+      </button>
+    </div>
+
+    <div class="menu-foot">
+      <button id="btn-config" class="btn ghost" type="button">CONFIG</button>
+      <button id="btn-help" class="btn ghost" type="button">HOW TO PLAY</button>
+      <span class="menu-note">Press <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> to start &middot; <kbd>~</kbd> boss key</span>
+    </div>
+  </section>
+
+  <!-- ============================ GAME ============================ -->
+  <section id="screen-game" class="screen" aria-label="Game">
+    <div class="game-top">
+      <span class="game-mode" id="game-mode-label">40 LINES</span>
+      <div class="game-top-actions">
+        <button id="btn-undo" class="icon-btn" type="button" title="Undo (Ctrl+Z)" aria-label="Undo">&#8630;</button>
+        <button id="btn-redo" class="icon-btn" type="button" title="Redo (Ctrl+Y)" aria-label="Redo">&#8631;</button>
+        <button id="btn-pause" class="icon-btn" type="button" title="Pause (Esc)" aria-label="Pause">&#10073;&#10073;</button>
+        <button id="btn-restart" class="icon-btn" type="button" title="Restart (R)" aria-label="Restart">&#8635;</button>
+      </div>
+    </div>
+
+    <div class="game-layout">
+      <!-- LEFT SIDEBAR -->
+      <aside class="sidebar sidebar-left">
+        <div class="panel panel-hold">
+          <div class="panel-label">HOLD</div>
+          <canvas id="hold-canvas" class="hold-canvas" width="160" height="160" aria-label="Hold piece"></canvas>
+        </div>
+
+        <div class="stats">
+          <div class="stat stat-time">
+            <span class="stat-label">TIME</span>
+            <span class="stat-value" id="stat-time">0:00.000</span>
+          </div>
+          <div class="stat stat-score">
+            <span class="stat-label">SCORE</span>
+            <span class="stat-value" id="stat-score">0</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">LINES</span>
+            <span class="stat-value"><span id="stat-lines">0</span><span class="stat-goal" id="stat-lines-goal">/40</span></span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">PIECES</span>
+            <span class="stat-value" id="stat-pieces">0</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">PPS</span>
+            <span class="stat-value" id="stat-pps">0.00</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">FINESSE</span>
+            <span class="stat-value" id="stat-finesse">100.0%</span>
+          </div>
+        </div>
+
+        <div class="callouts" aria-live="polite">
+          <div class="callout" id="callout"></div>
+          <div class="callout-sub" id="callout-sub"></div>
+        </div>
+      </aside>
+
+      <!-- BOARD -->
+      <div class="board-column">
+        <div class="board-frame" id="board-frame">
+          <canvas id="board-canvas" class="board-canvas" width="300" height="600" aria-label="Playfield"></canvas>
+          <div class="danger-zone" id="danger-zone" aria-hidden="true"></div>
+          <div class="overlay overlay-countdown is-hidden" id="countdown">
+            <span class="countdown-text" id="countdown-text">3</span>
+          </div>
+          <div class="overlay overlay-pause is-hidden" id="overlay-pause">
+            <div class="pause-card">
+              <div class="pause-title">PAUSED</div>
+              <div class="pause-actions">
+                <button id="btn-resume" class="btn primary" type="button">RESUME</button>
+                <button id="btn-quit" class="btn ghost" type="button">QUIT</button>
+              </div>
+              <div class="pause-hint"><kbd>Esc</kbd> resume &middot; <kbd>R</kbd> restart &middot; <kbd>~</kbd> boss key</div>
+            </div>
+          </div>
+          <div class="flash-layer" id="flash-layer" aria-hidden="true"></div>
+        </div>
+        <div class="board-foot">
+          <span id="board-mode-name">40 LINES</span>
+          <span class="dot">&middot;</span>
+          <span id="board-target">GOAL 40 LINES</span>
+        </div>
+      </div>
+
+      <!-- RIGHT SIDEBAR -->
+      <aside class="sidebar sidebar-right">
+        <div class="panel panel-next">
+          <div class="panel-label">NEXT</div>
+          <canvas id="next-canvas" class="next-canvas" width="160" height="520" aria-label="Next queue"></canvas>
+        </div>
+        <div class="panel panel-info">
+          <div class="mini-stat"><span>B2B</span><b id="stat-b2b">0</b></div>
+          <div class="mini-stat"><span>COMBO</span><b id="stat-combo">0</b></div>
+          <div class="mini-stat"><span>LEVEL</span><b id="stat-level">1</b></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ============================ RESULTS ============================ -->
+  <section id="screen-results" class="screen" aria-label="Results">
+    <div class="results-card">
+      <div class="results-head">
+        <h2 id="results-title">RUN COMPLETE</h2>
+        <p id="results-sub" class="results-sub">40 LINES</p>
+      </div>
+      <div class="results-badge is-hidden" id="results-pb">PERSONAL BEST</div>
+
+      <div class="results-grid">
+        <div class="res-item res-hero">
+          <span class="res-label" id="res-hero-label">TIME</span>
+          <span class="res-value" id="res-hero-value">0:00.000</span>
+        </div>
+        <div class="res-item"><span class="res-label">SCORE</span><span class="res-value" id="res-score">0</span></div>
+        <div class="res-item"><span class="res-label">PPS</span><span class="res-value" id="res-pps">0.00</span></div>
+        <div class="res-item"><span class="res-label">PIECES</span><span class="res-value" id="res-pieces">0</span></div>
+        <div class="res-item"><span class="res-label">LINES</span><span class="res-value" id="res-lines">0</span></div>
+        <div class="res-item"><span class="res-label">FINESSE</span><span class="res-value" id="res-finesse">100.0%</span></div>
+        <div class="res-item"><span class="res-label">MAX COMBO</span><span class="res-value" id="res-combo">0</span></div>
+        <div class="res-item"><span class="res-label">BEST PREV</span><span class="res-value" id="res-prev">—</span></div>
+      </div>
+
+      <div class="results-actions">
+        <button id="btn-again" class="btn primary big" type="button">AGAIN (R)</button>
+        <button id="btn-results-menu" class="btn ghost" type="button">MAIN MENU</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ CONFIG MODAL ============================ -->
+  <div id="modal-config" class="modal is-hidden" role="dialog" aria-modal="true" aria-labelledby="config-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="config-title">CONFIG</h2>
+        <button id="btn-config-close" class="icon-btn" type="button" aria-label="Close">&times;</button>
+      </div>
+
+      <div class="modal-body">
+        <section class="config-section">
+          <h3>HANDLING</h3>
+          <div class="slider-row">
+            <label for="set-das">DAS <span class="hint-inline">delayed auto shift</span></label>
+            <input id="set-das" type="range" min="1" max="20" step="1" value="10">
+            <output id="out-das">10F</output>
+          </div>
+          <div class="slider-row">
+            <label for="set-arr">ARR <span class="hint-inline">auto repeat rate (0 = instant)</span></label>
+            <input id="set-arr" type="range" min="0" max="5" step="1" value="2">
+            <output id="out-arr">2F</output>
+          </div>
+          <div class="slider-row">
+            <label for="set-dcd">DCD <span class="hint-inline">DAS cut delay</span></label>
+            <input id="set-dcd" type="range" min="0" max="5" step="1" value="0">
+            <output id="out-dcd">0F</output>
+          </div>
+          <div class="slider-row">
+            <label for="set-sdf">SDF <span class="hint-inline">soft drop factor (5x &ndash; &infin;)</span></label>
+            <input id="set-sdf" type="range" min="0" max="12" step="1" value="8">
+            <output id="out-sdf">20x</output>
+          </div>
+        </section>
+
+        <section class="config-section">
+          <h3>VIDEO &amp; AUDIO</h3>
+          <div class="slider-row">
+            <label for="set-grid">GRID OPACITY</label>
+            <input id="set-grid" type="range" min="0" max="100" step="1" value="28">
+            <output id="out-grid">28%</output>
+          </div>
+          <div class="slider-row">
+            <label for="set-bounce">BOARD BOUNCE</label>
+            <input id="set-bounce" type="range" min="0" max="100" step="1" value="60">
+            <output id="out-bounce">60%</output>
+          </div>
+          <div class="slider-row">
+            <label for="set-volume">VOLUME</label>
+            <input id="set-volume" type="range" min="0" max="100" step="1" value="70">
+            <output id="out-volume">70%</output>
+          </div>
+        </section>
+
+        <section class="config-section">
+          <h3>KEYBINDS <span class="hint-inline">click a binding, then press a key</span></h3>
+          <div id="keybind-list" class="keybind-list"></div>
+        </section>
+      </div>
+
+      <div class="modal-actions">
+        <button id="btn-config-reset" class="btn ghost" type="button">DEFAULTS</button>
+        <button id="btn-config-save" class="btn primary" type="button">SAVE &amp; CLOSE</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================ HOW TO PLAY ============================ -->
+  <div id="modal-help" class="modal is-hidden" role="dialog" aria-modal="true" aria-labelledby="help-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="help-title">HOW TO PLAY</h2>
+        <button id="btn-help-close" class="icon-btn" type="button" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body help-body">
+        <ul class="help-list">
+          <li><b>Move</b><kbd>&larr;</kbd><kbd>&rarr;</kbd></li>
+          <li><b>Soft drop</b><kbd>&darr;</kbd></li>
+          <li><b>Hard drop</b><kbd>Space</kbd></li>
+          <li><b>Rotate CW</b><kbd>&uarr;</kbd><kbd>X</kbd></li>
+          <li><b>Rotate CCW</b><kbd>Z</kbd><kbd>Ctrl</kbd></li>
+          <li><b>Rotate 180</b><kbd>A</kbd></li>
+          <li><b>Hold</b><kbd>Shift</kbd><kbd>C</kbd></li>
+          <li><b>Pause</b><kbd>Esc</kbd></li>
+          <li><b>Restart</b><kbd>R</kbd></li>
+          <li><b>Boss key</b><kbd>~</kbd></li>
+          <li><b>Undo / Redo (Zen)</b><kbd>Ctrl+Z</kbd><kbd>Ctrl+Y</kbd></li>
+        </ul>
+        <p class="help-note">Everything runs locally from <code>index.html</code>. No network, no server, no installs.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================ BOSS KEY ============================ -->
+  <section id="screen-boss" class="screen" aria-label="Notes">
+    <div class="notes-wrap">
+      <div class="calc">
+        <div class="calc-display" id="calc-display">0</div>
+        <div class="calc-keys" id="calc-keys">
+          <button type="button" data-calc="SQRT" class="calc-fn">&radic;</button>
+          <button type="button" data-calc="SQR" class="calc-fn">x&sup2;</button>
+          <button type="button" data-calc="PCT" class="calc-fn">%</button>
+          <button type="button" data-calc="NEG" class="calc-fn">&plusmn;</button>
+          <button type="button" data-calc="C">C</button>
+          <button type="button" data-calc="(">(</button>
+          <button type="button" data-calc=")">)</button>
+          <button type="button" data-calc="/">&divide;</button>
+          <button type="button" data-calc="7">7</button>
+          <button type="button" data-calc="8">8</button>
+          <button type="button" data-calc="9">9</button>
+          <button type="button" data-calc="*">&times;</button>
+          <button type="button" data-calc="4">4</button>
+          <button type="button" data-calc="5">5</button>
+          <button type="button" data-calc="6">6</button>
+          <button type="button" data-calc="-">&minus;</button>
+          <button type="button" data-calc="1">1</button>
+          <button type="button" data-calc="2">2</button>
+          <button type="button" data-calc="3">3</button>
+          <button type="button" data-calc="+">+</button>
+          <button type="button" data-calc="0">0</button>
+          <button type="button" data-calc=".">.</button>
+          <button type="button" data-calc="BACK">&larr;</button>
+          <button type="button" data-calc="=" class="calc-eq">=</button>
+        </div>
+      </div>
+      <div class="notes">
+        <h2>Periodic Table &mdash; Notes</h2>
+        <textarea id="boss-notes" placeholder="Notes..."></textarea>
+        <p class="notes-foot">Press <kbd>~</kbd> to return.</p>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- Sequential classic scripts: works over file:// with no server, no CORS -->
+<script src="js/audio.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/input.js"></script>
+<script src="js/renderer.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

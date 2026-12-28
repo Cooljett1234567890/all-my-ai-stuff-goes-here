@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="GeoExplorer Offline — a zero-dependency, fully offline geography discovery game.">
+  <title>GeoExplorer Offline</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="app">
+    <!-- Full-screen 360° procedural panorama -->
+    <canvas id="panorama-canvas" aria-label="360 degree panorama of an unknown location"></canvas>
+
+    <!-- Top HUD -->
+    <header id="hud" class="hud hidden">
+      <div class="hud-group">
+        <div class="glass brand">
+          <svg class="brand-logo" viewBox="0 0 32 32" aria-hidden="true">
+            <defs>
+              <linearGradient id="brandGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#7c5cff"/><stop offset="1" stop-color="#ff5ca8"/>
+              </linearGradient>
+            </defs>
+            <circle cx="16" cy="16" r="13" fill="url(#brandGrad)"/>
+            <ellipse cx="16" cy="16" rx="6" ry="13" fill="none" stroke="rgba(255,255,255,0.85)" stroke-width="1.6"/>
+            <path d="M3 16h26M5.5 9.5h21M5.5 22.5h21" fill="none" stroke="rgba(255,255,255,0.85)" stroke-width="1.6"/>
+          </svg>
+          <span class="brand-name">GeoExplorer</span>
+          <span class="brand-tag">Offline</span>
+        </div>
+        <div id="hud-round" class="glass pill">
+          <span class="pill-dot"></span>
+          <span id="hud-round-text">Round 1 / 5</span>
+          <span id="hud-mode-text" class="pill-sub">Classic</span>
+          <span id="hud-timer" class="pill-timer hidden">1:00</span>
+        </div>
+      </div>
+
+      <div id="compass" class="glass compass" aria-label="Compass">
+        <canvas id="compass-canvas"></canvas>
+        <div id="compass-heading">0° N</div>
+      </div>
+
+      <div class="hud-group hud-group-right">
+        <div id="hud-score" class="glass pill score-pill">
+          <span class="score-label">SCORE</span>
+          <span id="score-value">0</span>
+        </div>
+        <button id="btn-sound" class="glass icon-btn" title="Toggle sound (M)" aria-label="Toggle sound">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path class="wave" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path class="mute-x" d="M16 9l5 6M21 9l-5 6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+        </button>
+        <button id="btn-fullscreen" class="glass icon-btn" title="Fullscreen (F)" aria-label="Toggle fullscreen">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button id="btn-menu" class="glass icon-btn" title="Back to menu (Esc)" aria-label="Back to menu">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Blitz timer bar -->
+    <div id="timer-bar" class="timer-bar hidden"><div id="timer-fill" class="timer-fill"></div></div>
+
+    <!-- Left-side view controls -->
+    <div id="hud-controls" class="hud-controls hidden">
+      <button id="btn-zoom-in" class="glass ctrl-btn" title="Zoom in (+)" aria-label="Zoom in">+</button>
+      <button id="btn-zoom-out" class="glass ctrl-btn" title="Zoom out (−)" aria-label="Zoom out">−</button>
+      <button id="btn-reset-view" class="glass ctrl-btn" title="Return to start view (R)" aria-label="Return to start view">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9M4 4v4.5h4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button id="btn-upload" class="glass ctrl-btn" title="Load your own panorama (lat_lng_title.jpg)" aria-label="Load custom panorama">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div id="zoom-readout" class="glass zoom-readout" title="Zoom level">1.0×</div>
+    </div>
+
+    <div id="hud-hint" class="hud-hint hidden">Drag to look around · Scroll to zoom · Arrow keys to pan · <kbd>~</kbd> study sheet</div>
+
+    <!-- Hover-expanding minimap -->
+    <aside id="minimap-panel" class="glass minimap-panel hidden" aria-label="World map">
+      <div class="minimap-head">
+        <div class="minimap-title-wrap">
+          <span class="minimap-title">WORLD MAP</span>
+          <span id="minimap-coords" class="minimap-coords">Click to drop your pin</span>
+        </div>
+        <div class="minimap-tools">
+          <button id="btn-map-zoom-in" class="map-btn" title="Zoom map in" aria-label="Zoom map in">+</button>
+          <button id="btn-map-zoom-out" class="map-btn" title="Zoom map out" aria-label="Zoom map out">−</button>
+          <button id="btn-map-reset" class="map-btn" title="Reset map view" aria-label="Reset map view">⟲</button>
+        </div>
+      </div>
+      <div id="minimap-wrap" class="minimap-wrap">
+        <canvas id="minimap-canvas"></canvas>
+        <div id="minimap-hint" class="minimap-hint">Click the map to place your pin</div>
+      </div>
+      <div class="minimap-foot">
+        <button id="btn-guess" class="btn-guess" disabled>
+          <span class="btn-guess-label">GUESS</span>
+          <span class="btn-guess-sub">Place a pin first</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Start screen -->
+    <section id="start-screen" class="overlay start-screen">
+      <div class="start-card glass-strong">
+        <div class="start-head">
+          <div class="start-eyebrow">ZERO-DEPENDENCY · 100% OFFLINE · 91 LOCATIONS</div>
+          <h1 class="start-title">GeoExplorer <span>Offline</span></h1>
+          <p class="start-tagline">Read the road. Read the signs. Find your place on Earth — with no internet at all.</p>
+        </div>
+
+        <div class="mode-list" role="radiogroup" aria-label="Game mode">
+          <button class="mode-card selected" data-mode="classic" role="radio" aria-checked="true">
+            <span class="mode-icon mode-icon-classic">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18M3.5 12h17M5 7.5h14M5 16.5h14" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </span>
+            <span class="mode-body">
+              <span class="mode-title">Classic <em>5 rounds · World tour</em></span>
+              <span class="mode-desc">Five curated locations across all continents. Clue-hunt your way to 25,000 points.</span>
+            </span>
+            <span class="mode-best">Best <b id="best-classic">0</b></span>
+          </button>
+
+          <button class="mode-card" data-mode="streak" role="radio" aria-checked="false">
+            <span class="mode-icon mode-icon-streak">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z" fill="currentColor"/></svg>
+            </span>
+            <span class="mode-body">
+              <span class="mode-title">Streak <em>Endless · Stay close</em></span>
+              <span class="mode-desc">Pick a continent or country. Miss the radius and the run is over.</span>
+            </span>
+            <span class="mode-best">Best <b id="best-streak">0 rounds</b></span>
+          </button>
+
+          <button class="mode-card" data-mode="blitz" role="radio" aria-checked="false">
+            <span class="mode-icon mode-icon-blitz">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 9v4l2.6 2.6M9 2h6M12 2v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </span>
+            <span class="mode-body">
+              <span class="mode-title">Blitz <em>60 seconds · Go fast</em></span>
+              <span class="mode-desc">Pin as many locations as you can before the clock runs out.</span>
+            </span>
+            <span class="mode-best">Best <b id="best-blitz">0</b></span>
+          </button>
+        </div>
+
+        <div id="streak-options" class="streak-options hidden">
+          <label for="streak-pool">Streak pool</label>
+          <select id="streak-pool"></select>
+          <p id="streak-rule" class="streak-rule">Stay within 1,000 km to keep your streak alive.</p>
+        </div>
+
+        <button id="btn-start" class="btn-primary btn-start">START EXPLORING</button>
+
+        <div class="start-secondary">
+          <button id="btn-custom-pick" class="btn-ghost">Load your own panorama…</button>
+          <button id="btn-custom-start" class="btn-ghost hidden">Play custom set</button>
+        </div>
+
+        <p id="stats-line" class="stats-line">0 games played · 0 locations pinned</p>
+
+        <details class="how-to">
+          <summary>How to read a place (clue sheet)</summary>
+          <ul>
+            <li><b>Road:</b> which side is the centre line on? Drive side, line colour, bollards, guardrails.</li>
+            <li><b>Signs:</b> script and language, speed units (mph vs km/h), warning-sign shape.</li>
+            <li><b>Domains:</b> shop and billboard web addresses end in a country code (.fr, .co.uk, .jp…).</li>
+            <li><b>Poles &amp; wires:</b> wooden vs concrete poles, snow poles, tangled cables.</li>
+            <li><b>Sky &amp; land:</b> sun in the north or south, mountains, desert, savanna, fjords, snow.</li>
+            <li><b>Architecture &amp; flora:</b> old towns, skyscrapers, palms, pines, baobabs, cypress.</li>
+          </ul>
+        </details>
+
+        <div class="start-foot">No accounts · no network calls · works straight from <code>file://</code></div>
+      </div>
+    </section>
+
+    <!-- Round summary -->
+    <section id="summary-overlay" class="overlay hidden">
+      <div class="summary-card glass-strong">
+        <div class="summary-top">
+          <span id="summary-round" class="eyebrow">ROUND 1 OF 5</span>
+          <span id="summary-verdict" class="verdict">Pinpoint!</span>
+        </div>
+        <h2 id="summary-place" class="summary-place">Location</h2>
+        <p id="summary-country" class="summary-country">Country</p>
+        <div class="summary-stats">
+          <div class="stat">
+            <span class="stat-label">DISTANCE</span>
+            <span id="summary-distance" class="stat-value">0 km</span>
+            <span id="summary-miles" class="stat-sub">0 mi</span>
+          </div>
+          <div class="stat stat-points">
+            <span class="stat-label">POINTS</span>
+            <span id="summary-points" class="stat-value">0</span>
+            <span class="stat-sub">out of 5,000</span>
+          </div>
+        </div>
+        <div class="score-bar"><div id="summary-bar-fill" class="score-bar-fill"></div></div>
+        <p id="summary-note" class="summary-note"></p>
+        <div class="summary-actions">
+          <button id="btn-next" class="btn-primary">NEXT ROUND</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Game over -->
+    <section id="gameover-overlay" class="overlay hidden">
+      <div class="gameover-card glass-strong">
+        <span id="gameover-eyebrow" class="eyebrow">CLASSIC · COMPLETE</span>
+        <h2 id="gameover-title" class="gameover-title">World Tour Complete</h2>
+        <p id="gameover-sub" class="gameover-sub">You pinned 5 locations across the globe.</p>
+        <div class="gameover-score-wrap">
+          <span id="gameover-score" class="gameover-score">0</span>
+          <span id="gameover-max" class="gameover-max">/ 25,000</span>
+        </div>
+        <div id="gameover-best" class="gameover-best">Personal best: 0</div>
+        <div id="gameover-breakdown" class="breakdown"></div>
+        <div class="gameover-actions">
+          <button id="btn-again" class="btn-primary">PLAY AGAIN</button>
+          <button id="btn-change-mode" class="btn-ghost">CHANGE MODE</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Boss key: fake study sheet -->
+    <section id="boss-sheet" class="boss-sheet hidden" aria-hidden="true">
+      <div class="sheet">
+        <div class="sheet-head">
+          <div>
+            <div class="sheet-school">MAPLE GROVE HIGH SCHOOL · WORLD GEOGRAPHY</div>
+            <h1 class="sheet-title">Latitude &amp; Longitude Practice</h1>
+            <div class="sheet-sub">Unit 4 · Absolute Location · Period 3</div>
+          </div>
+          <div class="sheet-meta">
+            <div>Name: <span class="sheet-line">Jett</span></div>
+            <div>Date: <span class="sheet-line">Dec 27, 2026</span></div>
+          </div>
+        </div>
+        <div class="sheet-instructions">
+          <strong>Directions:</strong> Use the coordinates below to identify each city or landmark. Write the name on the line. Then plot each point on the world grid using a dot and label it with the question number.
+        </div>
+        <table class="sheet-table">
+          <thead>
+            <tr><th>#</th><th>Coordinates</th><th>City / Landmark</th><th>Continent</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>1</td><td>48.86° N, 2.29° E</td><td class="hand">Paris, France</td><td class="hand">Europe</td></tr>
+            <tr><td>2</td><td>35.68° N, 139.69° E</td><td class="hand">Tokyo, Japan</td><td class="hand">Asia</td></tr>
+            <tr><td>3</td><td>40.76° N, 73.99° W</td><td class="hand">New York City, USA</td><td class="hand">North America</td></tr>
+            <tr><td>4</td><td>33.86° S, 151.21° E</td><td class="hand">Sydney, Australia</td><td class="hand">Oceania</td></tr>
+            <tr><td>5</td><td>30.04° N, 31.24° E</td><td class="hand">Cairo, Egypt</td><td class="hand">Africa</td></tr>
+            <tr><td>6</td><td>22.95° S, 43.21° W</td><td class="hand">Rio de Janeiro, Brazil</td><td class="hand">South America</td></tr>
+            <tr><td>7</td><td>51.51° N, 0.13° W</td><td class="blank">London, UK</td><td class="blank">Europe</td></tr>
+            <tr><td>8</td><td>55.75° N, 37.62° E</td><td class="blank">Moscow, Russia</td><td class="blank">Europe</td></tr>
+            <tr><td>9</td><td>1.35° N, 103.82° E</td><td class="blank">Singapore</td><td class="blank">Asia</td></tr>
+            <tr><td>10</td><td>34.05° S, 18.42° E</td><td class="blank">Cape Town, South Africa</td><td class="blank">Africa</td></tr>
+          </tbody>
+        </table>
+        <div class="sheet-grid-wrap">
+          <div class="sheet-grid-title">World Grid — plot each point</div>
+          <svg class="sheet-grid" viewBox="0 0 720 300" role="img" aria-label="World grid for plotting coordinates">
+            <rect x="0" y="0" width="720" height="300" fill="#fffef9"/>
+            <g stroke="#d8d2c0" stroke-width="1">
+              <line x1="60" y1="0" x2="60" y2="300"/><line x1="120" y1="0" x2="120" y2="300"/><line x1="180" y1="0" x2="180" y2="300"/>
+              <line x1="240" y1="0" x2="240" y2="300"/><line x1="300" y1="0" x2="300" y2="300"/><line x1="360" y1="0" x2="360" y2="300"/>
+              <line x1="420" y1="0" x2="420" y2="300"/><line x1="480" y1="0" x2="480" y2="300"/><line x1="540" y1="0" x2="540" y2="300"/>
+              <line x1="600" y1="0" x2="600" y2="300"/><line x1="660" y1="0" x2="660" y2="300"/>
+              <line x1="0" y1="30" x2="720" y2="30"/><line x1="0" y1="80" x2="720" y2="80"/><line x1="0" y1="130" x2="720" y2="130"/>
+              <line x1="0" y1="180" x2="720" y2="180"/><line x1="0" y1="230" x2="720" y2="230"/><line x1="0" y1="280" x2="720" y2="280"/>
+            </g>
+            <g stroke="#2a3040" stroke-width="2">
+              <line x1="0" y1="150" x2="720" y2="150"/>
+              <line x1="360" y1="0" x2="360" y2="300"/>
+            </g>
+            <g font-family="Arial, sans-serif" font-size="10" fill="#5a6274">
+              <text x="6" y="146">60°N</text><text x="6" y="96">30°N</text><text x="6" y="196">30°S</text><text x="6" y="246">60°S</text>
+              <text x="366" y="12">0°</text><text x="606" y="12">120°E</text><text x="66" y="12">120°W</text><text x="186" y="12">60°W</text><text x="486" y="12">60°E</text>
+              <text x="10" y="294">90°W</text><text x="690" y="294">90°E</text>
+            </g>
+            <g fill="#1f3f8a" font-family="Arial, sans-serif" font-size="11" font-weight="bold">
+              <circle cx="366" cy="102" r="4"/><text x="374" y="100">1</text>
+              <circle cx="640" cy="91" r="4"/><text x="648" y="89">2</text>
+              <circle cx="212" cy="82" r="4"/><text x="220" y="80">3</text>
+              <circle cx="662" cy="218" r="4"/><text x="670" y="216">4</text>
+              <circle cx="422" cy="100" r="4"/><text x="430" y="98">5</text>
+              <circle cx="274" cy="196" r="4"/><text x="282" y="194">6</text>
+            </g>
+          </svg>
+        </div>
+        <div class="sheet-foot">Page 1 of 2 · Latitude &amp; Longitude Practice · Mr. Hendricks</div>
+      </div>
+      <div class="boss-hint">~</div>
+    </section>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <input type="file" id="custom-file" accept="image/*" multiple hidden>
+  </div>
+
+  <script src="js/worlddata.js"></script>
+  <script src="js/locations.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/panorama.js"></script>
+  <script src="js/minimap.js"></script>
+  <script src="custom_locations/custom.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

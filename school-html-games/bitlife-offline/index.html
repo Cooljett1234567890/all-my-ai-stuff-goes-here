@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>BitLife Offline</title>
+<meta name="description" content="A tiny offline life simulator. No internet, no install, no mercy.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext y='52' font-size='52'%3E%F0%9F%8D%BC%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+<script>
+  window.BitSim = window.BitSim || {};
+  // Never fail silently on a Chromebook: any load/runtime error paints a visible banner.
+  window.addEventListener('error', function (e) {
+    try {
+      var b = document.getElementById('error-banner');
+      if (!b) return;
+      b.hidden = false;
+      b.textContent = 'Script error: ' + (e.message || e.type) + ' \u2014 ' + ((e.filename || '').split('/').pop() || '') + ':' + (e.lineno || '?');
+    } catch (_) {}
+  });
+  window.addEventListener('unhandledrejection', function (e) {
+    try {
+      var b = document.getElementById('error-banner');
+      if (!b) return;
+      b.hidden = false;
+      b.textContent = 'Unhandled error: ' + ((e.reason && e.reason.message) || e.reason);
+    } catch (_) {}
+  });
+</script>
+</head>
+<body>
+<div id="app">
+  <div id="device" role="application" aria-label="BitLife Offline life simulator">
+
+    <!-- ░░ HEADER ░░ -->
+    <header id="header">
+      <button id="header-avatar" class="avatar" type="button" title="Your life" aria-label="Character">🧑</button>
+      <div class="header-id">
+        <div class="header-line">
+          <button id="header-name" class="header-name" type="button">No one yet</button>
+          <button id="header-edit" class="icon-btn pencil" type="button" title="New life / character creator" aria-label="Character settings">✎</button>
+        </div>
+        <div id="header-status" class="header-status">Unborn</div>
+      </div>
+      <div class="header-money">
+        <div id="header-money" class="money">$0</div>
+        <div id="header-money-label" class="money-label">Bank Balance</div>
+      </div>
+      <div class="header-tools">
+        <button id="theme-toggle" class="icon-btn" type="button" title="Toggle dark mode" aria-label="Toggle dark mode">🌙</button>
+        <button id="mute-toggle" class="icon-btn" type="button" title="Mute sounds" aria-label="Mute sounds">🔊</button>
+      </div>
+    </header>
+
+    <!-- ░░ PANEL TITLE STRIP (Occupation / Assets / ...) ░░ -->
+    <div id="tab-strip" class="tab-strip" hidden>
+      <button id="tab-strip-close" class="strip-close" type="button" aria-label="Close panel">✕</button>
+      <span id="tab-strip-label">OCCUPATION</span>
+      <span class="strip-spacer" aria-hidden="true"></span>
+    </div>
+
+    <!-- ░░ LIFE LOG ░░ -->
+    <main id="feed" tabindex="0" aria-live="polite" aria-label="Life log"></main>
+    <div id="error-banner" class="error-banner" hidden></div>
+
+    <!-- ░░ DOCK ░░ -->
+    <footer id="dock">
+      <nav class="dock-row" aria-label="Life actions">
+        <button id="dock-tab-occupation" class="dock-tab" data-tab="occupation" type="button">
+          <span class="dock-icon" style="--fill:#f0771d">🏢</span><span class="dock-label">Occupation</span>
+        </button>
+        <button id="dock-tab-assets" class="dock-tab" data-tab="assets" type="button">
+          <span class="dock-icon" style="--fill:#1f8ad6">🏠</span><span class="dock-label">Assets</span>
+        </button>
+        <button id="btn-age" class="age-btn" type="button" aria-label="Age up one year">+<span>Age</span></button>
+        <button id="dock-tab-relationships" class="dock-tab" data-tab="relationships" type="button">
+          <span class="dock-icon" style="--fill:#22b3c4">💙</span><span class="dock-label">Relationships</span>
+        </button>
+        <button id="dock-tab-activities" class="dock-tab" data-tab="activities" type="button">
+          <span class="dock-icon" style="--fill:#1aa06a">🟢</span><span class="dock-label">Activities</span>
+        </button>
+      </nav>
+      <div id="stats" class="stats" aria-label="Stats">
+        <div class="stat" id="stat-row-happiness">
+          <span class="stat-name">Happiness <span class="stat-emoji">🙂</span></span>
+          <div class="stat-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-label="Happiness">
+            <div class="stat-fill" id="stat-happiness"></div><span class="stat-val" id="stat-happiness-val">75%</span>
+          </div>
+        </div>
+        <div class="stat" id="stat-row-health">
+          <span class="stat-name">Health <span class="stat-emoji">❤️</span></span>
+          <div class="stat-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-label="Health">
+            <div class="stat-fill" id="stat-health"></div><span class="stat-val" id="stat-health-val">90%</span>
+          </div>
+        </div>
+        <div class="stat" id="stat-row-smarts">
+          <span class="stat-name">Smarts <span class="stat-emoji">🧠</span></span>
+          <div class="stat-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-label="Smarts">
+            <div class="stat-fill" id="stat-smarts"></div><span class="stat-val" id="stat-smarts-val">60%</span>
+          </div>
+        </div>
+        <div class="stat" id="stat-row-looks">
+          <span class="stat-name">Looks <span class="stat-emoji">😎</span></span>
+          <div class="stat-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-label="Looks">
+            <div class="stat-fill" id="stat-looks"></div><span class="stat-val" id="stat-looks-val">55%</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ░░ CREATOR ░░ -->
+  <section id="creator" class="overlay creator" hidden aria-label="Create your character">
+    <div class="creator-card">
+      <div class="creator-brand"><span class="brand-mark">🍼</span> BitLife <span class="brand-offline">OFFLINE</span></div>
+      <p class="creator-blurb">One life. One button. No internet required. Choose wisely — or don't.</p>
+      <div id="creator-preview" class="creator-preview">
+        <div class="preview-avatar">👶</div>
+        <div class="preview-name">Random Baby</div>
+        <div class="preview-meta">Born somewhere, probably</div>
+      </div>
+      <form id="creator-form" autocomplete="off">
+        <label class="field">
+          <span class="field-label">Name</span>
+          <input id="creator-name" type="text" maxlength="24" placeholder="Type a name…" spellcheck="false">
+        </label>
+        <div class="field-row">
+          <label class="field">
+            <span class="field-label">Gender</span>
+            <select id="creator-gender">
+              <option value="male">Male</option>
+              <option value="female">Female</option>
+              <option value="nonbinary">Non-binary</option>
+              <option value="random">Surprise me</option>
+            </select>
+          </label>
+          <label class="field">
+            <span class="field-label">Birthplace</span>
+            <select id="creator-country"><option value="random">Anywhere</option></select>
+          </label>
+        </div>
+        <div class="creator-actions">
+          <button id="creator-random" class="btn btn-ghost" type="button">🎲 Randomize</button>
+          <button id="creator-start" class="btn btn-primary" type="submit">Start Life</button>
+        </div>
+      </form>
+      <div class="creator-foot">
+        <button id="creator-graveyard" class="link-btn" type="button">View Graveyard</button>
+        <button id="creator-continue" class="link-btn" type="button" hidden>Resume saved life</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ░░ HOSTS ░░ -->
+  <div id="modal-layer" class="modal-layer" hidden></div>
+  <div id="tombstone-layer" class="overlay tombstone-layer" hidden></div>
+  <div id="graveyard-layer" class="overlay graveyard-layer" hidden></div>
+  <div id="toast-layer" class="toast-layer" aria-live="polite"></div>
+
+  <!-- ░░ BOSS KEY ░░ -->
+  <div id="boss-layer" class="boss-layer" hidden aria-label="Study notes">
+    <div class="boss-doc">
+      <div class="boss-toolbar"><span class="boss-dot"></span><span class="boss-dot"></span><span class="boss-dot"></span><span class="boss-file">Unit 4 Study Guide — Biology.docx</span></div>
+      <h1 class="boss-title">Unit 4: Cell Division &amp; Heredity</h1>
+      <p class="boss-meta">Notes • Period 2 • Mrs. Halvorsen</p>
+      <ul class="boss-notes">
+        <li><b>Mitosis</b> — one cell becomes two identical cells (PMAT: Prophase, Metaphase, Anaphase, Telophase).</li>
+        <li><b>Meiosis</b> — produces four gametes with half the chromosomes (haploid, n = 23 in humans).</li>
+        <li><b>DNA</b> — adenine↔thymine, guanine↔cytosine. Replication is semi-conservative.</li>
+        <li><b>Genotype vs. phenotype</b> — alleles vs. what you can actually see.</li>
+        <li><b>Punnett squares</b> — ratios: 3:1 dominant, 1:2:1 genotypic for monohybrid crosses.</li>
+        <li><b>Homework:</b> questions 1–12, page 218. Quiz Friday.</li>
+      </ul>
+      <p class="boss-hint">Press <kbd>~</kbd> to keep working.</p>
+    </div>
+  </div>
+</div>
+
+<script src="js/data-content.js"></script>
+<script src="js/data-events.js"></script>
+<script src="js/data-world.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
