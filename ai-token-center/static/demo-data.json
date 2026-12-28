@@ -1,0 +1,1123 @@
+{
+  "generated_at": "2026-12-26 14:00:00",
+  "summary": {
+    "total_bots": 296,
+    "active_bots": 4,
+    "recent_bots": 20,
+    "total_tokens": 1283000000,
+    "input_tokens": 95000000,
+    "cache_read_tokens": 1174900000,
+    "output_tokens": 13100000,
+    "today_tokens": 117000000,
+    "cache_hit_pct": 92.5,
+    "api_cost_usd": 122.34,
+    "uncached_api_cost_usd": 694.25,
+    "cache_saved_usd": 571.91,
+    "actual_spend_usd": 20.0,
+    "actual_plan_usd": 20.0,
+    "roi_multiple": 6.12,
+    "projected_monthly_usd": 262.16,
+    "projected_annual_savings_usd": 2905.89,
+    "days_active": 14,
+    "tokens_per_day_avg": 91642857,
+    "capy_last_sync": "2026-12-26 14:00:00",
+    "capy_source": "demo-synthetic-stream"
+  },
+  "platforms": [
+    {
+      "id": "antigravity",
+      "name": "Antigravity",
+      "plan": "Google AI Pro ($20/mo)",
+      "logo": "./static/logos/antigravity.svg",
+      "color": "#22d3ee",
+      "bots": 28,
+      "active": 2,
+      "recent": 4,
+      "tokens": 186400000,
+      "input": 12400000,
+      "cache": 172600000,
+      "output": 1400000,
+      "share_pct": 14.5,
+      "cache_hit_pct": 93.3,
+      "api_cost_usd": 84.2,
+      "uncached_cost_usd": 483.5,
+      "saved_usd": 399.3,
+      "actual_usd": 20.0
+    },
+    {
+      "id": "capy",
+      "name": "Capy",
+      "plan": "Free Unlimited Cloud",
+      "logo": "./static/logos/capy.svg",
+      "color": "#fb923c",
+      "bots": 34,
+      "active": 1,
+      "recent": 5,
+      "tokens": 462800000,
+      "input": 10200000,
+      "cache": 449800000,
+      "output": 2800000,
+      "share_pct": 36.1,
+      "cache_hit_pct": 97.8,
+      "api_cost_usd": 12.84,
+      "uncached_cost_usd": 114.2,
+      "saved_usd": 101.36,
+      "actual_usd": 0.0
+    },
+    {
+      "id": "codex",
+      "name": "Codex",
+      "plan": "ChatGPT Free Plan",
+      "logo": "./static/logos/codex.svg",
+      "color": "#34d399",
+      "bots": 84,
+      "active": 0,
+      "recent": 3,
+      "tokens": 48600000,
+      "input": 9800000,
+      "cache": 38200000,
+      "output": 600000,
+      "share_pct": 3.8,
+      "cache_hit_pct": 79.6,
+      "api_cost_usd": 4.92,
+      "uncached_cost_usd": 12.6,
+      "saved_usd": 7.68,
+      "actual_usd": 0.0
+    },
+    {
+      "id": "pi",
+      "name": "Pi",
+      "plan": "Free NIM / Router Pools",
+      "logo": "./static/logos/pi.svg",
+      "color": "#a78bfa",
+      "bots": 118,
+      "active": 1,
+      "recent": 6,
+      "tokens": 524900000,
+      "input": 58400000,
+      "cache": 459200000,
+      "output": 7300000,
+      "share_pct": 40.9,
+      "cache_hit_pct": 88.7,
+      "api_cost_usd": 18.9,
+      "uncached_cost_usd": 74.1,
+      "saved_usd": 55.2,
+      "actual_usd": 0.0
+    },
+    {
+      "id": "opencode",
+      "name": "OpenCode",
+      "plan": "Free OpenCode Plan",
+      "logo": "./static/logos/opencode.svg",
+      "color": "#60a5fa",
+      "bots": 32,
+      "active": 0,
+      "recent": 2,
+      "tokens": 60300000,
+      "input": 4200000,
+      "cache": 55100000,
+      "output": 1000000,
+      "share_pct": 4.7,
+      "cache_hit_pct": 92.9,
+      "api_cost_usd": 1.48,
+      "uncached_cost_usd": 9.85,
+      "saved_usd": 8.37,
+      "actual_usd": 0.0
+    }
+  ],
+  "models": [
+    {
+      "name": "DeepSeek V4.1 Flash 1214 (TokenRouter)",
+      "base_model": "DeepSeek V4.1 Flash 1214",
+      "provider": "TokenRouter",
+      "logo": "./static/logos/deepseek.svg",
+      "provider_logo": "./static/logos/tokenrouter.svg",
+      "tier": "deepseek",
+      "platforms": [
+        "Pi"
+      ],
+      "total": 368400000,
+      "input": 41200000,
+      "cache": 322400000,
+      "output": 4800000,
+      "cache_hit_pct": 88.7,
+      "cost_usd": 12.14,
+      "uncached_cost_usd": 58.6,
+      "saved_usd": 46.46,
+      "effective_per_1m_usd": 0.033,
+      "share_pct": 28.7
+    },
+    {
+      "name": "Particle 1 (Capy Free)",
+      "base_model": "Particle 1",
+      "provider": "Capy Free",
+      "logo": "./static/logos/particle.svg",
+      "provider_logo": "./static/logos/capy.svg",
+      "tier": "particle",
+      "platforms": [
+        "Capy"
+      ],
+      "total": 248600000,
+      "input": 5200000,
+      "cache": 242100000,
+      "output": 1300000,
+      "cache_hit_pct": 97.9,
+      "cost_usd": 8.82,
+      "uncached_cost_usd": 74.19,
+      "saved_usd": 65.37,
+      "effective_per_1m_usd": 0.035,
+      "share_pct": 19.4
+    },
+    {
+      "name": "DeepSeek V4.1 Flash 1214 (Capy Free)",
+      "base_model": "DeepSeek V4.1 Flash 1214",
+      "provider": "Capy Free",
+      "logo": "./static/logos/deepseek.svg",
+      "provider_logo": "./static/logos/capy.svg",
+      "tier": "deepseek",
+      "platforms": [
+        "Capy"
+      ],
+      "total": 146200000,
+      "input": 3400000,
+      "cache": 141600000,
+      "output": 1200000,
+      "cache_hit_pct": 97.7,
+      "cost_usd": 2.94,
+      "uncached_cost_usd": 22.8,
+      "saved_usd": 19.86,
+      "effective_per_1m_usd": 0.02,
+      "share_pct": 11.4
+    },
+    {
+      "name": "Gemini Neon Medium (Antigravity)",
+      "base_model": "Gemini Neon Medium",
+      "provider": "Antigravity",
+      "logo": "./static/logos/gemini.svg",
+      "provider_logo": "./static/logos/antigravity.svg",
+      "tier": "neon",
+      "platforms": [
+        "Antigravity"
+      ],
+      "total": 108200000,
+      "input": 7400000,
+      "cache": 100100000,
+      "output": 700000,
+      "cache_hit_pct": 93.1,
+      "cost_usd": 51.4,
+      "uncached_cost_usd": 279.25,
+      "saved_usd": 227.85,
+      "effective_per_1m_usd": 0.475,
+      "share_pct": 8.4
+    },
+    {
+      "name": "deepseek-v4.1-flash (Pi)",
+      "base_model": "deepseek-v4.1-flash",
+      "provider": "Pi",
+      "logo": "./static/logos/deepseek.svg",
+      "provider_logo": "./static/logos/pi.svg",
+      "tier": "deepseek",
+      "platforms": [
+        "Pi"
+      ],
+      "total": 104500000,
+      "input": 10800000,
+      "cache": 92100000,
+      "output": 1600000,
+      "cache_hit_pct": 89.5,
+      "cost_usd": 4.2,
+      "uncached_cost_usd": 10.1,
+      "saved_usd": 5.9,
+      "effective_per_1m_usd": 0.04,
+      "share_pct": 8.1
+    },
+    {
+      "name": "DeepSeek V4.1 Flash 1017 (Capy Free)",
+      "base_model": "DeepSeek V4.1 Flash 1017",
+      "provider": "Capy Free",
+      "logo": "./static/logos/deepseek.svg",
+      "provider_logo": "./static/logos/capy.svg",
+      "tier": "deepseek",
+      "platforms": [
+        "Capy"
+      ],
+      "total": 68000000,
+      "input": 1600000,
+      "cache": 66100000,
+      "output": 300000,
+      "cache_hit_pct": 97.6,
+      "cost_usd": 1.08,
+      "uncached_cost_usd": 17.21,
+      "saved_usd": 16.13,
+      "effective_per_1m_usd": 0.016,
+      "share_pct": 5.3
+    },
+    {
+      "name": "DeepSeek V4.1 Flash Free (OpenCode Free)",
+      "base_model": "DeepSeek V4.1 Flash Free",
+      "provider": "OpenCode Free",
+      "logo": "./static/logos/deepseek.svg",
+      "provider_logo": "./static/logos/opencode.svg",
+      "tier": "deepseek",
+      "platforms": [
+        "OpenCode"
+      ],
+      "total": 60300000,
+      "input": 4200000,
+      "cache": 55100000,
+      "output": 1000000,
+      "cache_hit_pct": 92.9,
+      "cost_usd": 1.48,
+      "uncached_cost_usd": 9.85,
+      "saved_usd": 8.37,
+      "effective_per_1m_usd": 0.025,
+      "share_pct": 4.7
+    },
+    {
+      "name": "Gemini Neon Extra (Antigravity)",
+      "base_model": "Gemini Neon Extra",
+      "provider": "Antigravity",
+      "logo": "./static/logos/gemini.svg",
+      "provider_logo": "./static/logos/antigravity.svg",
+      "tier": "neon",
+      "platforms": [
+        "Antigravity"
+      ],
+      "total": 54600000,
+      "input": 3200000,
+      "cache": 50900000,
+      "output": 500000,
+      "cache_hit_pct": 94.1,
+      "cost_usd": 28.22,
+      "uncached_cost_usd": 142.75,
+      "saved_usd": 114.53,
+      "effective_per_1m_usd": 0.517,
+      "share_pct": 4.3
+    },
+    {
+      "name": "gpt-6-luna (Codex Free)",
+      "base_model": "gpt-6-luna",
+      "provider": "Codex Free",
+      "logo": "./static/logos/openai.svg",
+      "provider_logo": "./static/logos/codex.svg",
+      "tier": "luna",
+      "platforms": [
+        "Codex"
+      ],
+      "total": 48600000,
+      "input": 9800000,
+      "cache": 38200000,
+      "output": 600000,
+      "cache_hit_pct": 79.6,
+      "cost_usd": 4.92,
+      "uncached_cost_usd": 12.6,
+      "saved_usd": 7.68,
+      "effective_per_1m_usd": 0.101,
+      "share_pct": 3.8
+    },
+    {
+      "name": "glm-5.3-flash (NVIDIA NIM)",
+      "base_model": "glm-5.3-flash",
+      "provider": "NVIDIA NIM",
+      "logo": "./static/logos/glm.svg",
+      "provider_logo": "./static/logos/nvidia.svg",
+      "tier": "glm",
+      "platforms": [
+        "Pi"
+      ],
+      "total": 34200000,
+      "input": 4100000,
+      "cache": 29500000,
+      "output": 600000,
+      "cache_hit_pct": 87.8,
+      "cost_usd": 1.62,
+      "uncached_cost_usd": 3.55,
+      "saved_usd": 1.93,
+      "effective_per_1m_usd": 0.047,
+      "share_pct": 2.7
+    },
+    {
+      "name": "Gemini Helium High (Antigravity)",
+      "base_model": "Gemini Helium High",
+      "provider": "Antigravity",
+      "logo": "./static/logos/gemini.svg",
+      "provider_logo": "./static/logos/antigravity.svg",
+      "tier": "helium",
+      "platforms": [
+        "Antigravity"
+      ],
+      "total": 16800000,
+      "input": 1100000,
+      "cache": 15550000,
+      "output": 150000,
+      "cache_hit_pct": 93.4,
+      "cost_usd": 1.78,
+      "uncached_cost_usd": 8.77,
+      "saved_usd": 6.99,
+      "effective_per_1m_usd": 0.106,
+      "share_pct": 1.3
+    },
+    {
+      "name": "nemotron-3.5-super (NVIDIA NIM)",
+      "base_model": "nemotron-3.5-super",
+      "provider": "NVIDIA NIM",
+      "logo": "./static/logos/nvidia.svg",
+      "provider_logo": "./static/logos/nvidia.svg",
+      "tier": "nemotron",
+      "platforms": [
+        "Pi"
+      ],
+      "total": 17800000,
+      "input": 2300000,
+      "cache": 15200000,
+      "output": 300000,
+      "cache_hit_pct": 86.9,
+      "cost_usd": 0.94,
+      "uncached_cost_usd": 1.85,
+      "saved_usd": 0.91,
+      "effective_per_1m_usd": 0.053,
+      "share_pct": 1.4
+    },
+    {
+      "name": "Claude Opus 5.5 (Antigravity)",
+      "base_model": "Claude Opus 5.5",
+      "provider": "Antigravity",
+      "logo": "./static/logos/claude.svg",
+      "provider_logo": "./static/logos/antigravity.svg",
+      "tier": "opus",
+      "platforms": [
+        "Antigravity"
+      ],
+      "total": 6800000,
+      "input": 700000,
+      "cache": 6050000,
+      "output": 50000,
+      "cache_hit_pct": 89.6,
+      "cost_usd": 2.8,
+      "uncached_cost_usd": 52.73,
+      "saved_usd": 49.93,
+      "effective_per_1m_usd": 0.412,
+      "share_pct": 0.5
+    }
+  ],
+  "daily": [
+    {
+      "date": "2026-12-13",
+      "tokens": 89000000,
+      "by_platform": {
+        "antigravity": 12000000,
+        "capy": 48000000,
+        "codex": 3000000,
+        "pi": 22000000,
+        "opencode": 4000000
+      }
+    },
+    {
+      "date": "2026-12-14",
+      "tokens": 53000000,
+      "by_platform": {
+        "antigravity": 8000000,
+        "capy": 22000000,
+        "codex": 2000000,
+        "pi": 18000000,
+        "opencode": 3000000
+      }
+    },
+    {
+      "date": "2026-12-15",
+      "tokens": 96000000,
+      "by_platform": {
+        "antigravity": 14000000,
+        "capy": 31000000,
+        "codex": 4000000,
+        "pi": 42000000,
+        "opencode": 5000000
+      }
+    },
+    {
+      "date": "2026-12-16",
+      "tokens": 100000000,
+      "by_platform": {
+        "antigravity": 11000000,
+        "capy": 18000000,
+        "codex": 2000000,
+        "pi": 65000000,
+        "opencode": 4000000
+      }
+    },
+    {
+      "date": "2026-12-17",
+      "tokens": 194000000,
+      "by_platform": {
+        "antigravity": 19000000,
+        "capy": 44000000,
+        "codex": 5000000,
+        "pi": 118000000,
+        "opencode": 8000000
+      }
+    },
+    {
+      "date": "2026-12-18",
+      "tokens": 148000000,
+      "by_platform": {
+        "antigravity": 16000000,
+        "capy": 38000000,
+        "codex": 4000000,
+        "pi": 84000000,
+        "opencode": 6000000
+      }
+    },
+    {
+      "date": "2026-12-19",
+      "tokens": 99000000,
+      "by_platform": {
+        "antigravity": 10000000,
+        "capy": 29000000,
+        "codex": 3000000,
+        "pi": 52000000,
+        "opencode": 5000000
+      }
+    },
+    {
+      "date": "2026-12-20",
+      "tokens": 99000000,
+      "by_platform": {
+        "antigravity": 13000000,
+        "capy": 35000000,
+        "codex": 4000000,
+        "pi": 41000000,
+        "opencode": 6000000
+      }
+    },
+    {
+      "date": "2026-12-21",
+      "tokens": 61000000,
+      "by_platform": {
+        "antigravity": 9000000,
+        "capy": 19000000,
+        "codex": 2000000,
+        "pi": 28000000,
+        "opencode": 3000000
+      }
+    },
+    {
+      "date": "2026-12-22",
+      "tokens": 65000000,
+      "by_platform": {
+        "antigravity": 15000000,
+        "capy": 24000000,
+        "codex": 3000000,
+        "pi": 19000000,
+        "opencode": 4000000
+      }
+    },
+    {
+      "date": "2026-12-23",
+      "tokens": 53000000,
+      "by_platform": {
+        "antigravity": 12000000,
+        "capy": 21000000,
+        "codex": 3000000,
+        "pi": 14000000,
+        "opencode": 3000000
+      }
+    },
+    {
+      "date": "2026-12-24",
+      "tokens": 79000000,
+      "by_platform": {
+        "antigravity": 17000000,
+        "capy": 36000000,
+        "codex": 4000000,
+        "pi": 18000000,
+        "opencode": 4000000
+      }
+    },
+    {
+      "date": "2026-12-25",
+      "tokens": 80000000,
+      "by_platform": {
+        "antigravity": 14000000,
+        "capy": 42000000,
+        "codex": 5000000,
+        "pi": 16000000,
+        "opencode": 3000000
+      }
+    },
+    {
+      "date": "2026-12-26",
+      "tokens": 117000000,
+      "by_platform": {
+        "antigravity": 22000000,
+        "capy": 56000000,
+        "codex": 6000000,
+        "pi": 28000000,
+        "opencode": 5000000
+      }
+    }
+  ],
+  "bots": [
+    {
+      "id": "agy:demo-constellation",
+      "raw_id": "demo-constellation",
+      "platform": "antigravity",
+      "platform_name": "Antigravity",
+      "platform_logo": "./static/logos/antigravity.svg",
+      "model_logo": "./static/logos/gemini.svg",
+      "title": "WebGL 3D Token Constellation Engine",
+      "state": "active",
+      "what_doing": "Tuning GLSL Fresnel core shader and Bezier plasma stream velocity across 5 orbital platform nodes.",
+      "model": "Gemini Neon Extra (Antigravity)",
+      "provider": "Antigravity",
+      "tier": "neon",
+      "is_subagent": false,
+      "step_count": 142,
+      "last_ts": 1798322392.0,
+      "age_sec": 8,
+      "tokens": {
+        "total": 24800000,
+        "input": 1420000,
+        "cache": 23190000,
+        "output": 190000
+      },
+      "api_cost_usd": 12.2,
+      "actual_cost_usd": 0.0
+    },
+    {
+      "id": "agy:demo-finops-sub",
+      "raw_id": "demo-finops-sub",
+      "platform": "antigravity",
+      "platform_name": "Antigravity",
+      "platform_logo": "./static/logos/antigravity.svg",
+      "model_logo": "./static/logos/claude.svg",
+      "title": "FinOps Dashboard Visual Polish",
+      "state": "active",
+      "what_doing": "Refining tabular alignment, obsidian glass borders, and radial prompt-cache arc gauge.",
+      "model": "Claude Opus 5.5 (Antigravity)",
+      "provider": "Antigravity",
+      "tier": "opus",
+      "is_subagent": true,
+      "step_count": 64,
+      "last_ts": 1798322381.0,
+      "age_sec": 19,
+      "tokens": {
+        "total": 6800000,
+        "input": 700000,
+        "cache": 6050000,
+        "output": 50000
+      },
+      "api_cost_usd": 2.8,
+      "actual_cost_usd": 0.0
+    },
+    {
+      "id": "capy:demo-orchestrator",
+      "raw_id": "demo-orchestrator",
+      "platform": "capy",
+      "platform_name": "Capy",
+      "platform_logo": "./static/logos/capy.svg",
+      "model_logo": "./static/logos/deepseek.svg",
+      "title": "Captain Multi-Agent Orchestrator",
+      "state": "active",
+      "what_doing": "Routing incoming code-review and build tasks via deterministic scoring pipeline.",
+      "model": "DeepSeek V4.1 Flash 1214 (Capy Free)",
+      "provider": "Capy Free",
+      "tier": "deepseek",
+      "is_subagent": false,
+      "step_count": 318,
+      "last_ts": 1798322376.0,
+      "age_sec": 24,
+      "tokens": {
+        "total": 84200000,
+        "input": 1900000,
+        "cache": 81600000,
+        "output": 700000
+      },
+      "api_cost_usd": 1.64,
+      "actual_cost_usd": 0.0
+    },
+    {
+      "id": "pi:demo-council-runner",
+      "raw_id": "demo-council-runner",
+      "platform": "pi",
+      "platform_name": "Pi",
+      "platform_logo": "./static/logos/pi.svg",
+      "model_logo": "./static/logos/deepseek.svg",
+      "title": "Parallel Free-Model Council Audit",
+      "state": "active",
+      "what_doing": "Cross-checking API schema contracts and benchmark regressions across 4 read-only reviewers.",
+      "model": "DeepSeek V4.1 Flash 1214 (TokenRouter)",
+      "provider": "TokenRouter",
+      "tier": "deepseek",
+      "is_subagent": true,
+      "step_count": 96,
+      "last_ts": 1798322369.0,
+      "age_sec": 31,
+      "tokens": {
+        "total": 42100000,
+        "input": 4800000,
+        "cache": 36700000,
+        "output": 600000
+      },
+      "api_cost_usd": 1.38,
+      "actual_cost_usd": 0.0
+    },
+    {
+      "id": "codex:demo-rust-worker",
+      "raw_id": "demo-rust-worker",
+      "platform": "codex",
+      "platform_name": "Codex",
+      "platform_logo": "./static/logos/codex.svg",
+      "model_logo": "./static/logos/openai.svg",
+      "title": "Async Rust Telemetry Parser",
+      "state": "recent",
+      "what_doing": "Benchmarked zero-copy JSONL parser: 550 session files indexed in 18ms cold.",
+      "model": "gpt-6-luna (Codex Free)",
+      "provider": "Codex Free",
+      "tier": "luna",
+      "is_subagent": false,
+      "step_count": 52,
+      "last_ts": 1798321980.0,
+      "age_sec": 420,
+      "tokens": {
+        "total": 14600000,
+        "input": 2900000,
+        "cache": 11500000,
+        "output": 200000
+      },
+      "api_cost_usd": 1.48,
+      "actual_cost_usd": 0.0
+    },
+    {
+      "id": "oc:demo-shader-lab",
+      "raw_id": "demo-shader-lab",
+      "platform": "opencode",
+      "platform_name": "OpenCode",
+      "platform_logo": "./static/logos/opencode.svg",
+      "model_logo": "./static/logos/deepseek.svg",
+      "title": "Interactive Raymarching Sandbox",
+      "state": "recent",
+      "what_doing": "Compiled WGSL fragment shaders and validated 60fps frame pacing on integrated GPU.",
+      "model": "DeepSeek V4.1 Flash Free (OpenCode Free)",
+      "provider": "OpenCode Free",
+      "tier": "deepseek",
+      "is_subagent": false,
+      "step_count": 41,
+      "last_ts": 1798321500.0,
+      "age_sec": 900,
+      "tokens": {
+        "total": 19400000,
+        "input": 1350000,
+        "cache": 17750000,
+        "output": 300000
+      },
+      "api_cost_usd": 0.48,
+      "actual_cost_usd": 0.0
+    },
+    {
+      "id": "capy:demo-particle-swarm",
+      "raw_id": "demo-particle-swarm",
+      "platform": "capy",
+      "platform_name": "Capy",
+      "platform_logo": "./static/logos/capy.svg",
+      "model_logo": "./static/logos/particle.svg",
+      "title": "Documentation & Test Coverage Sweep",
+      "state": "recent",
+      "what_doing": "Generated integration specs for all REST and SSE endpoints with 100% pass rate.",
+      "model": "Particle 1 (Capy Free)",
+      "provider": "Capy Free",
+      "tier": "particle",
+      "is_subagent": true,
+      "step_count": 78,
+      "last_ts": 1798320800.0,
+      "age_sec": 1600,
+      "tokens": {
+        "total": 62400000,
+        "input": 1300000,
+        "cache": 60700000,
+        "output": 400000
+      },
+      "api_cost_usd": 2.21,
+      "actual_cost_usd": 0.0
+    },
+    {
+      "id": "pi:demo-nim-vision",
+      "raw_id": "demo-nim-vision",
+      "platform": "pi",
+      "platform_name": "Pi",
+      "platform_logo": "./static/logos/pi.svg",
+      "model_logo": "./static/logos/nvidia.svg",
+      "title": "Screenshot Layout Regression Auditor",
+      "state": "idle",
+      "what_doing": "Verified zero clipped text, zero broken SVGs, and clean responsive breakpoints across 1440px and 1920px.",
+      "model": "nemotron-3.5-super (NVIDIA NIM)",
+      "provider": "NVIDIA NIM",
+      "tier": "nemotron",
+      "is_subagent": true,
+      "step_count": 29,
+      "last_ts": 1798317000.0,
+      "age_sec": 5400,
+      "tokens": {
+        "total": 9800000,
+        "input": 1200000,
+        "cache": 8450000,
+        "output": 150000
+      },
+      "api_cost_usd": 0.51,
+      "actual_cost_usd": 0.0
+    },
+    {
+      "id": "agy:demo-cloud-offload",
+      "raw_id": "demo-cloud-offload",
+      "platform": "antigravity",
+      "platform_name": "Antigravity",
+      "platform_logo": "./static/logos/antigravity.svg",
+      "model_logo": "./static/logos/gemini.svg",
+      "title": "Cloud Sandbox Offload Pipeline",
+      "state": "idle",
+      "what_doing": "Configured headless GPU render dispatch and GitHub Actions matrix sharding.",
+      "model": "Gemini Neon Medium (Antigravity)",
+      "provider": "Antigravity",
+      "tier": "neon",
+      "is_subagent": false,
+      "step_count": 88,
+      "last_ts": 1798311200.0,
+      "age_sec": 11200,
+      "tokens": {
+        "total": 38900000,
+        "input": 2600000,
+        "cache": 36000000,
+        "output": 300000
+      },
+      "api_cost_usd": 19.95,
+      "actual_cost_usd": 0.0
+    },
+    {
+      "id": "pi:demo-jester-log",
+      "raw_id": "demo-jester-log",
+      "platform": "pi",
+      "platform_name": "Pi",
+      "platform_logo": "./static/logos/pi.svg",
+      "model_logo": "./static/logos/glm.svg",
+      "title": "Non-Scoring Jester Review Pass",
+      "state": "idle",
+      "what_doing": "Completed humorous sanity-check pass (archived to jester log, excluded from scoring).",
+      "model": "glm-5.3-flash (NVIDIA NIM)",
+      "provider": "NVIDIA NIM",
+      "tier": "glm",
+      "is_subagent": true,
+      "step_count": 18,
+      "last_ts": 1798304000.0,
+      "age_sec": 18400,
+      "tokens": {
+        "total": 11200000,
+        "input": 1400000,
+        "cache": 9600000,
+        "output": 200000
+      },
+      "api_cost_usd": 0.52,
+      "actual_cost_usd": 0.0
+    }
+  ],
+  "topology": {
+    "core": {
+      "total_tokens": 1283000000,
+      "active_bots": 4,
+      "api_cost_usd": 122.34,
+      "cache_hit_pct": 92.5
+    },
+    "nodes": [
+      {
+        "id": "antigravity",
+        "name": "Antigravity",
+        "color": "#22d3ee",
+        "logo": "./static/logos/antigravity.svg",
+        "tokens": 186400000,
+        "share_pct": 14.5,
+        "active": 2,
+        "bots": 28,
+        "api_cost_usd": 84.2
+      },
+      {
+        "id": "capy",
+        "name": "Capy",
+        "color": "#fb923c",
+        "logo": "./static/logos/capy.svg",
+        "tokens": 462800000,
+        "share_pct": 36.1,
+        "active": 1,
+        "bots": 34,
+        "api_cost_usd": 12.84
+      },
+      {
+        "id": "codex",
+        "name": "Codex",
+        "color": "#34d399",
+        "logo": "./static/logos/codex.svg",
+        "tokens": 48600000,
+        "share_pct": 3.8,
+        "active": 0,
+        "bots": 84,
+        "api_cost_usd": 4.92
+      },
+      {
+        "id": "pi",
+        "name": "Pi",
+        "color": "#a78bfa",
+        "logo": "./static/logos/pi.svg",
+        "tokens": 524900000,
+        "share_pct": 40.9,
+        "active": 1,
+        "bots": 118,
+        "api_cost_usd": 18.9
+      },
+      {
+        "id": "opencode",
+        "name": "OpenCode",
+        "color": "#60a5fa",
+        "logo": "./static/logos/opencode.svg",
+        "tokens": 60300000,
+        "share_pct": 4.7,
+        "active": 0,
+        "bots": 32,
+        "api_cost_usd": 1.48
+      }
+    ],
+    "satellites": [
+      {
+        "name": "DeepSeek V4.1 Flash 1214 (TokenRouter)",
+        "base_model": "DeepSeek V4.1 Flash 1214",
+        "provider": "TokenRouter",
+        "platform_id": "pi",
+        "tokens": 368400000,
+        "share_pct": 28.7,
+        "logo": "./static/logos/deepseek.svg",
+        "color": "#a78bfa"
+      },
+      {
+        "name": "Particle 1 (Capy Free)",
+        "base_model": "Particle 1",
+        "provider": "Capy Free",
+        "platform_id": "capy",
+        "tokens": 248600000,
+        "share_pct": 19.4,
+        "logo": "./static/logos/particle.svg",
+        "color": "#fb923c"
+      },
+      {
+        "name": "DeepSeek V4.1 Flash 1214 (Capy Free)",
+        "base_model": "DeepSeek V4.1 Flash 1214",
+        "provider": "Capy Free",
+        "platform_id": "capy",
+        "tokens": 146200000,
+        "share_pct": 11.4,
+        "logo": "./static/logos/deepseek.svg",
+        "color": "#fb923c"
+      },
+      {
+        "name": "Gemini Neon Medium (Antigravity)",
+        "base_model": "Gemini Neon Medium",
+        "provider": "Antigravity",
+        "platform_id": "antigravity",
+        "tokens": 108200000,
+        "share_pct": 8.4,
+        "logo": "./static/logos/gemini.svg",
+        "color": "#22d3ee"
+      },
+      {
+        "name": "deepseek-v4.1-flash (Pi)",
+        "base_model": "deepseek-v4.1-flash",
+        "provider": "Pi",
+        "platform_id": "pi",
+        "tokens": 104500000,
+        "share_pct": 8.1,
+        "logo": "./static/logos/deepseek.svg",
+        "color": "#a78bfa"
+      },
+      {
+        "name": "DeepSeek V4.1 Flash 1017 (Capy Free)",
+        "base_model": "DeepSeek V4.1 Flash 1017",
+        "provider": "Capy Free",
+        "platform_id": "capy",
+        "tokens": 68000000,
+        "share_pct": 5.3,
+        "logo": "./static/logos/deepseek.svg",
+        "color": "#fb923c"
+      },
+      {
+        "name": "DeepSeek V4.1 Flash Free (OpenCode Free)",
+        "base_model": "DeepSeek V4.1 Flash Free",
+        "provider": "OpenCode Free",
+        "platform_id": "opencode",
+        "tokens": 60300000,
+        "share_pct": 4.7,
+        "logo": "./static/logos/deepseek.svg",
+        "color": "#60a5fa"
+      },
+      {
+        "name": "Gemini Neon Extra (Antigravity)",
+        "base_model": "Gemini Neon Extra",
+        "provider": "Antigravity",
+        "platform_id": "antigravity",
+        "tokens": 54600000,
+        "share_pct": 4.3,
+        "logo": "./static/logos/gemini.svg",
+        "color": "#22d3ee"
+      }
+    ]
+  },
+  "rate_card": [
+    {
+      "model": "Gemini Neon Medium",
+      "input_per_1m": 2.5,
+      "cache_per_1m": 0.25,
+      "output_per_1m": 15.0,
+      "tokens": 108200000,
+      "cost_usd": 51.4,
+      "platforms": [
+        "Antigravity"
+      ],
+      "logo": "./static/logos/gemini.svg",
+      "tier": "neon",
+      "source": "Reference"
+    },
+    {
+      "model": "Gemini Neon Extra",
+      "input_per_1m": 2.5,
+      "cache_per_1m": 0.25,
+      "output_per_1m": 15.0,
+      "tokens": 54600000,
+      "cost_usd": 28.22,
+      "platforms": [
+        "Antigravity"
+      ],
+      "logo": "./static/logos/gemini.svg",
+      "tier": "neon",
+      "source": "Reference"
+    },
+    {
+      "model": "Claude Opus 5.5",
+      "input_per_1m": 5.0,
+      "cache_per_1m": 0.5,
+      "output_per_1m": 25.0,
+      "tokens": 6800000,
+      "cost_usd": 2.8,
+      "platforms": [
+        "Antigravity"
+      ],
+      "logo": "./static/logos/claude.svg",
+      "tier": "opus",
+      "source": "LiteLLM"
+    },
+    {
+      "model": "DeepSeek V4.1 Flash 1214",
+      "input_per_1m": 0.15,
+      "cache_per_1m": 0.003,
+      "output_per_1m": 0.6,
+      "tokens": 514600000,
+      "cost_usd": 15.08,
+      "platforms": [
+        "Pi",
+        "Capy"
+      ],
+      "logo": "./static/logos/deepseek.svg",
+      "tier": "deepseek",
+      "source": "LiteLLM"
+    },
+    {
+      "model": "Particle 1",
+      "input_per_1m": 0.3,
+      "cache_per_1m": 0.03,
+      "output_per_1m": 1.0,
+      "tokens": 248600000,
+      "cost_usd": 8.82,
+      "platforms": [
+        "Capy"
+      ],
+      "logo": "./static/logos/particle.svg",
+      "tier": "particle",
+      "source": "Reference"
+    },
+    {
+      "model": "gpt-6-luna",
+      "input_per_1m": 2.0,
+      "cache_per_1m": 0.2,
+      "output_per_1m": 12.0,
+      "tokens": 48600000,
+      "cost_usd": 4.92,
+      "platforms": [
+        "Codex"
+      ],
+      "logo": "./static/logos/openai.svg",
+      "tier": "luna",
+      "source": "Reference"
+    },
+    {
+      "model": "glm-5.3-flash",
+      "input_per_1m": 0.15,
+      "cache_per_1m": 0.03,
+      "output_per_1m": 0.5,
+      "tokens": 34200000,
+      "cost_usd": 1.62,
+      "platforms": [
+        "Pi"
+      ],
+      "logo": "./static/logos/glm.svg",
+      "tier": "glm",
+      "source": "LiteLLM"
+    },
+    {
+      "model": "nemotron-3.5-super",
+      "input_per_1m": 0.2,
+      "cache_per_1m": 0.02,
+      "output_per_1m": 0.6,
+      "tokens": 17800000,
+      "cost_usd": 0.94,
+      "platforms": [
+        "Pi"
+      ],
+      "logo": "./static/logos/nvidia.svg",
+      "tier": "nemotron",
+      "source": "Reference"
+    }
+  ],
+  "demo_steps": {
+    "agy:demo-constellation": [
+      {
+        "step": 142,
+        "type": "PLANNER_RESPONSE",
+        "model": "Gemini Neon Extra",
+        "tokens": 248100,
+        "cost_usd": 0.11,
+        "created_at": "2026-12-26T21:59:52Z",
+        "summary": "Tuned GLSL Fresnel rim shader intensity and verified 60fps damped spherical camera orbit."
+      },
+      {
+        "step": 141,
+        "type": "TOOL_CALL",
+        "model": "Gemini Neon Extra",
+        "tokens": 192400,
+        "cost_usd": 0.08,
+        "created_at": "2026-12-26T21:58:10Z",
+        "summary": "Ran headless Chromium WebGL audit across Orbital, Core, Top, and Cinematic presets: 0 errors."
+      },
+      {
+        "step": 140,
+        "type": "PLANNER_RESPONSE",
+        "model": "Gemini Neon Extra",
+        "tokens": 164900,
+        "cost_usd": 0.07,
+        "created_at": "2026-12-26T21:55:44Z",
+        "summary": "Added 880-packet additive Bezier token stream system with live surge shockwaves."
+      },
+      {
+        "step": 139,
+        "type": "USER_INPUT",
+        "model": "",
+        "tokens": 0,
+        "cost_usd": 0.0,
+        "created_at": "2026-12-26T21:50:00Z",
+        "summary": "Build an interactive 3D WebGL Token Constellation for AI Token Center."
+      }
+    ]
+  }
+}

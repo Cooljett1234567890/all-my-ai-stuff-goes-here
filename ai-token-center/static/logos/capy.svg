@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none">
+  <title>Capy</title>
+  <defs>
+    <linearGradient id="capy-body" x1="10" y1="16" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FDBA74"/>
+      <stop offset="50%" stop-color="#FB923C"/>
+      <stop offset="100%" stop-color="#EA580C"/>
+    </linearGradient>
+    <linearGradient id="capy-snout" x1="35" y1="24" x2="59" y2="50" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFEDD5"/>
+      <stop offset="100%" stop-color="#FB923C"/>
+    </linearGradient>
+    <linearGradient id="capy-yuzu" x1="25" y1="6" x2="37" y2="18" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FDE047"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+  </defs>
+  <!-- Perched Golden Yuzu Citrus + Leaf -->
+  <circle cx="31" cy="12.5" r="6.2" fill="url(#capy-yuzu)"/>
+  <path d="M31.6 7C32.7 4.2 36 3.1 38.8 4.2C37.7 6.8 34.7 8.1 31.6 7Z" fill="#34D399"/>
+  <!-- Cute Rounded Ear -->
+  <circle cx="15.8" cy="22" r="7" fill="#F97316"/>
+  <circle cx="15.8" cy="22" r="3.4" fill="#FED7AA"/>
+  <!-- Refined Geometric Cloud-Capybara Head & Snout Silhouette -->
+  <path d="M10 39.5C10 26.2 18.6 17.8 31.5 17.8H40.5C51.4 17.8 58.5 24 58.5 34.5C58.5 42.6 53.8 48 45.4 49C42.4 54.4 36.6 58 29 58C17.8 58 10 50.2 10 39.5Z" fill="url(#capy-body)"/>
+  <!-- Soft Highlighted Snout Plane -->
+  <path d="M38.5 22H42C50.6 22 55.5 26.8 55.5 34.5C55.5 41.2 51.3 45.6 43.8 45.6H39C35.5 45.6 33.2 42.7 33.2 38.8V27.4C33.2 24.4 35.5 22 38.5 22Z" fill="url(#capy-snout)" opacity="0.5"/>
+  <!-- Soft Cloud Cheek Arc -->
+  <path d="M14.8 43C17 48.6 22.6 52.4 29.4 52.4C34.2 52.4 38.2 50.6 41 47.5" stroke="#FFEDD5" stroke-width="2.4" stroke-linecap="round" opacity="0.58"/>
+  <!-- Iconic Serene Half-Closed Eye -->
+  <path d="M26.5 30.8H35.5" stroke="#431407" stroke-width="3.4" stroke-linecap="round"/>
+  <!-- Minimalist Nostril & Calm Smile -->
+  <ellipse cx="50.8" cy="31.5" rx="2.2" ry="2.8" fill="#431407"/>
+  <path d="M47.6 41.2C50.1 41.2 52.2 39.8 53.3 37.8" stroke="#431407" stroke-width="2.8" stroke-linecap="round"/>
+</svg>

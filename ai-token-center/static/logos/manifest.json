@@ -1,0 +1,18 @@
+{
+  "gemini": "/static/logos/gemini.svg",
+  "claude": "/static/logos/claude.svg",
+  "openai": "/static/logos/openai.svg",
+  "deepseek": "/static/logos/deepseek.svg",
+  "nvidia": "/static/logos/nvidia.svg",
+  "glm": "/static/logos/glm.svg",
+  "kimi": "/static/logos/kimi.svg",
+  "openrouter": "/static/logos/openrouter.svg",
+  "antigravity": "/static/logos/antigravity.svg",
+  "capy": "/static/logos/capy.svg",
+  "codex": "/static/logos/codex.svg",
+  "pi": "/static/logos/pi.svg",
+  "opencode": "/static/logos/opencode.svg",
+  "particle": "/static/logos/particle.svg",
+  "tokenrouter": "/static/logos/tokenrouter.svg",
+  "default": "/static/logos/default.svg"
+}

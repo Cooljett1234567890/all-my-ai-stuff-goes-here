@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none">
+  <title>Neural Node</title>
+  <defs>
+    <linearGradient id="def-mesh" x1="10" y1="10" x2="54" y2="54" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E2E8F0"/>
+      <stop offset="50%" stop-color="#93C5FD"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
+    </linearGradient>
+    <radialGradient id="def-core" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="60%" stop-color="#BAE6FD"/>
+      <stop offset="100%" stop-color="#60A5FA"/>
+    </radialGradient>
+  </defs>
+  <!-- Minimalist Hexagonal Neural Perimeter -->
+  <polygon points="32,11 50.2,21.5 50.2,42.5 32,53 13.8,42.5 13.8,21.5" stroke="url(#def-mesh)" stroke-width="2.6" stroke-linejoin="round" opacity="0.55"/>
+  <!-- Neural Synapses to Central Core -->
+  <g stroke="url(#def-mesh)" stroke-width="2.6" stroke-linecap="round">
+    <line x1="32" y1="32" x2="32" y2="11"/>
+    <line x1="32" y1="32" x2="50.2" y2="21.5"/>
+    <line x1="32" y1="32" x2="50.2" y2="42.5"/>
+    <line x1="32" y1="32" x2="32" y2="53"/>
+    <line x1="32" y1="32" x2="13.8" y2="42.5"/>
+    <line x1="32" y1="32" x2="13.8" y2="21.5"/>
+  </g>
+  <!-- 6 Satellite Neural Nodes -->
+  <circle cx="32" cy="11" r="4" fill="#E0F2FE"/>
+  <circle cx="50.2" cy="21.5" r="3.6" fill="#93C5FD"/>
+  <circle cx="50.2" cy="42.5" r="4" fill="#38BDF8"/>
+  <circle cx="32" cy="53" r="3.6" fill="#93C5FD"/>
+  <circle cx="13.8" cy="42.5" r="4" fill="#E0F2FE"/>
+  <circle cx="13.8" cy="21.5" r="3.6" fill="#38BDF8"/>
+  <!-- Glowing Central Core -->
+  <circle cx="32" cy="32" r="9.5" fill="#60A5FA" opacity="0.22"/>
+  <circle cx="32" cy="32" r="6" fill="url(#def-core)"/>
+</svg>

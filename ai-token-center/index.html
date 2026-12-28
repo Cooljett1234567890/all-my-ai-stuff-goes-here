@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark" />
+  <title>AI TOKEN CENTER — Enterprise Multi-Provider Telemetry</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2322d3ee'/%3E%3Cstop offset='55%25' stop-color='%23a78bfa'/%3E%3Cstop offset='100%25' stop-color='%2334d399'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='36' height='36' rx='9' fill='%23050811'/%3E%3Cpolygon points='18,4 30,11 30,25 18,32 6,25 6,11' fill='none' stroke='url(%23g)' stroke-width='2.2'/%3E%3Cpolygon points='18,10 25,14 25,22 18,26 11,22 11,14' fill='url(%23g)' fill-opacity='0.22' stroke='%2322d3ee' stroke-width='1.4'/%3E%3Ccircle cx='18' cy='18' r='3' fill='%2322d3ee'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./static/vendor/three.module.min.js"
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="./static/styles.css" />
+</head>
+<body class="is-loading">
+  <!-- Ambient Obsidian Backdrop -->
+  <div class="ambient-canvas" aria-hidden="true">
+    <div class="ambient-grid"></div>
+    <div class="ambient-glow ambient-glow-cyan"></div>
+    <div class="ambient-glow ambient-glow-violet"></div>
+    <div class="ambient-noise"></div>
+  </div>
+
+  <!-- Mobile Sidebar Backdrop -->
+  <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <!-- ==================== LEFT NAVIGATION RAIL ==================== -->
+    <aside id="sidebar" class="sidebar" aria-label="Primary Navigation">
+      <div class="sidebar-top">
+        <div class="brand-lockup">
+          <div class="brand-emblem" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="brandPrismGrad" x1="4" y1="4" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#22d3ee" />
+                  <stop offset="52%" stop-color="#a78bfa" />
+                  <stop offset="100%" stop-color="#34d399" />
+                </linearGradient>
+                <radialGradient id="brandCoreGlow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.95" />
+                  <stop offset="100%" stop-color="#22d3ee" stop-opacity="0" />
+                </radialGradient>
+              </defs>
+              <polygon points="20,3 35,11.5 35,28.5 20,37 5,28.5 5,11.5" stroke="url(#brandPrismGrad)" stroke-width="1.6" fill="rgba(34,211,238,0.05)" />
+              <polygon points="20,9.5 29,14.7 29,25.3 20,30.5 11,25.3 11,14.7" stroke="rgba(255,255,255,0.28)" stroke-width="1.1" fill="url(#brandPrismGrad)" fill-opacity="0.14" />
+              <path d="M20 3V9.5M35 11.5L29 14.7M35 28.5L29 25.3M20 37V30.5M5 28.5L11 25.3M5 11.5L11 14.7" stroke="rgba(34,211,238,0.42)" stroke-width="1" />
+              <circle cx="20" cy="20" r="6" fill="url(#brandCoreGlow)" />
+              <circle cx="20" cy="20" r="2.6" fill="#eefbff" />
+              <circle cx="20" cy="3" r="1.6" fill="#22d3ee" />
+              <circle cx="35" cy="28.5" r="1.6" fill="#34d399" />
+              <circle cx="5" cy="28.5" r="1.6" fill="#a78bfa" />
+            </svg>
+          </div>
+          <div class="brand-copy">
+            <div class="brand-name">AI TOKEN CENTER</div>
+            <div class="brand-tier">
+              <span class="tier-badge">v2.0 ENTERPRISE</span>
+            </div>
+          </div>
+          <button id="sidebar-close-btn" class="icon-btn sidebar-close-btn" type="button" aria-label="Close navigation">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 5l10 10M15 5L5 15"/></svg>
+          </button>
+        </div>
+
+        <div class="nav-section-label">MISSION CONTROL</div>
+        <nav class="nav-list">
+          <button class="nav-item active" type="button" data-view="overview">
+            <span class="nav-icon" aria-hidden="true">
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="10" cy="10" r="2.2"/>
+                <ellipse cx="10" cy="10" rx="8" ry="3.4" transform="rotate(-24 10 10)"/>
+                <ellipse cx="10" cy="10" rx="8" ry="3.4" transform="rotate(34 10 10)"/>
+              </svg>
+            </span>
+            <span class="nav-label">Command Deck</span>
+            <span class="nav-kbd">1</span>
+          </button>
+
+          <button class="nav-item" type="button" data-view="fleet">
+            <span class="nav-icon" aria-hidden="true">
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3.5" width="6" height="5.5" rx="1.5"/>
+                <rect x="11" y="3.5" width="6" height="5.5" rx="1.5"/>
+                <rect x="3" y="11" width="6" height="5.5" rx="1.5"/>
+                <path d="M11.5 13.75h5M14 11.25v5"/>
+              </svg>
+            </span>
+            <span class="nav-label">Live Fleet</span>
+            <span id="nav-badge-fleet" class="nav-badge">--</span>
+          </button>
+
+          <button class="nav-item" type="button" data-view="finops">
+            <span class="nav-icon" aria-hidden="true">
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3.5 15.5l4.2-4.6 3.1 2.7 5.7-7.1"/>
+                <path d="M13 6.5h3.5V10"/>
+                <path d="M3 17.5h14"/>
+              </svg>
+            </span>
+            <span class="nav-label">FinOps &amp; ROI</span>
+            <span id="nav-badge-finops" class="nav-badge nav-badge-emerald">--</span>
+          </button>
+
+          <button class="nav-item" type="button" data-view="models">
+            <span class="nav-icon" aria-hidden="true">
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M10 2.75l6.5 3.75-6.5 3.75L3.5 6.5 10 2.75z"/>
+                <path d="M3.5 10.25L10 14l6.5-3.75"/>
+                <path d="M3.5 14L10 17.75 16.5 14"/>
+              </svg>
+            </span>
+            <span class="nav-label">Model Matrix</span>
+            <span id="nav-badge-models" class="nav-badge">--</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-shortcuts">
+          <div class="shortcut-row">
+            <span>Command Palette</span>
+            <kbd>⌘K</kbd>
+          </div>
+          <div class="shortcut-row">
+            <span>Switch Views</span>
+            <kbd>1–4</kbd>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sidebar Footer: Live Connection Card -->
+      <div class="sidebar-footer">
+        <div class="conn-card">
+          <div class="conn-head">
+            <span id="sb-conn-dot" class="status-dot dot-emerald"></span>
+            <span class="conn-host">127.0.0.1:4747</span>
+            <span class="conn-lock" title="Localhost Only — Private Loopback">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3.5" y="7.5" width="9" height="6" rx="1.5"/>
+                <path d="M5.5 7.5V5.5a2.5 2.5 0 0 1 5 0v2"/>
+              </svg>
+            </span>
+          </div>
+          <div class="conn-sub">Localhost Private Loopback</div>
+          <div class="conn-metrics">
+            <div class="conn-row">
+              <span>SSE Stream</span>
+              <strong id="sb-sse-state" class="text-emerald">Connecting</strong>
+            </div>
+            <div class="conn-row">
+              <span>Capy Sync</span>
+              <strong id="sb-capy-sync" class="mono-sm">Auto 60s</strong>
+            </div>
+            <div class="conn-row">
+              <span>Active Fleet</span>
+              <strong><span id="sb-active-bots" class="text-emerald">--</span> <span class="muted">/</span> <span id="sb-total-bots">--</span></strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ==================== MAIN WORKSPACE COLUMN ==================== -->
+    <div class="main-column">
+      <!-- Sticky Glass Top Command Bar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="mobile-menu-btn" class="icon-btn mobile-menu-btn" type="button" aria-label="Open navigation">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3.5 6h13M3.5 10h13M3.5 14h13"/></svg>
+          </button>
+
+          <div class="breadcrumb">
+            <span class="crumb-root">TELEMETRY</span>
+            <span class="crumb-sep">/</span>
+            <span id="breadcrumb-view" class="crumb-active">Command Deck</span>
+          </div>
+
+          <div class="burn-ticker" title="Real-time cumulative tokens burned across all providers">
+            <span class="ticker-bar" aria-hidden="true"></span>
+            <span id="ticker-total-tokens" class="ticker-num tabular-nums">
+              <span class="skeleton-inline" style="width:118px;height:14px"></span>
+            </span>
+            <span class="ticker-unit">TOKENS</span>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <button id="cmdk-trigger" class="cmdk-trigger" type="button">
+            <svg class="cmdk-search-icon" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+              <circle cx="8" cy="8" r="5.25"/>
+              <path d="M12.1 12.1L15.5 15.5"/>
+            </svg>
+            <span class="cmdk-placeholder">Search bots, models, views…</span>
+            <kbd class="cmdk-kbd">⌘K</kbd>
+          </button>
+
+          <div id="capy-sync-pill" class="sync-pill" title="Capy cloud billing syncs automatically in the background every 60 seconds">
+            <span class="sync-dot"></span>
+            <span id="capy-sync-pill-text">Capy Sync: Auto 60s</span>
+          </div>
+
+          <div id="sse-status-pill" class="live-status-pill">
+            <span id="sse-dot" class="status-dot dot-emerald"></span>
+            <span id="sse-label" class="live-status-label">CONNECTING</span>
+            <span class="live-sep">·</span>
+            <span id="sse-clock" class="live-clock tabular-nums">--:--:--</span>
+          </div>
+
+          <div class="topbar-actions">
+            <button id="btn-pause" class="glass-btn" type="button" title="Pause or resume live SSE updates">
+              <span id="btn-pause-icon" aria-hidden="true">
+                <svg viewBox="0 0 16 16" fill="currentColor"><rect x="4" y="3" width="2.8" height="10" rx="0.8"/><rect x="9.2" y="3" width="2.8" height="10" rx="0.8"/></svg>
+              </span>
+              <span id="btn-pause-text">Pause</span>
+            </button>
+
+            <button id="btn-refresh" class="icon-btn" type="button" title="Refresh telemetry now" aria-label="Refresh telemetry">
+              <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14.7 6.8A6 6 0 1 0 15 10"/>
+                <path d="M15 3.5v3.3h-3.3"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- ==================== VIEWPORT CONTAINER ==================== -->
+      <main class="content-viewport">
+
+        <!-- ========================================================== -->
+        <!-- VIEW 1: COMMAND DECK (OVERVIEW + 3D CONSTELLATION)         -->
+        <!-- ========================================================== -->
+        <section id="view-overview" class="view-section active" aria-label="Command Deck">
+
+          <!-- Hero 3D Constellation Stage -->
+          <div id="stage-3d" class="hero-stage glass-surface">
+            <div class="stage-reticle reticle-tl" aria-hidden="true"></div>
+            <div class="stage-reticle reticle-tr" aria-hidden="true"></div>
+            <div class="stage-reticle reticle-bl" aria-hidden="true"></div>
+            <div class="stage-reticle reticle-br" aria-hidden="true"></div>
+
+            <!-- WebGL Mount (never recreated on SSE ticks) -->
+            <div id="scene3d-mount" class="scene3d-mount"></div>
+            <div id="scene3d-fallback" class="scene3d-fallback hidden">
+              <div class="fallback-orb"></div>
+              <div class="fallback-text">3D Neural Constellation Standby</div>
+            </div>
+
+            <!-- Floating 3D Hover Tooltip -->
+            <div id="scene3d-tooltip" class="scene3d-tooltip" role="tooltip" aria-hidden="true"></div>
+
+            <!-- Floating Top-Left Hero HUD -->
+            <div class="hero-hud-tl">
+              <div class="hero-eyebrow">
+                <span class="eyebrow-pulse"></span>
+                <span>LIVE MULTI-PROVIDER NEURAL TELEMETRY</span>
+              </div>
+              <div class="hero-counter-row">
+                <span id="hero-total-tokens" class="hero-giant-num tabular-nums">
+                  <span class="skeleton-inline" style="width:180px;height:52px"></span>
+                </span>
+                <span class="hero-unit-stack">
+                  <span class="hero-unit-main">TOKENS</span>
+                  <span class="hero-unit-sub">BURNED</span>
+                </span>
+              </div>
+              <div class="hero-econ-line tabular-nums">
+                <span class="econ-item"><strong id="hero-sub-api" class="text-amber">--</strong> API Value</span>
+                <span class="econ-dot">•</span>
+                <span class="econ-item"><strong id="hero-sub-paid" class="text-primary">--</strong> Paid</span>
+                <span class="econ-dot">•</span>
+                <span class="econ-item"><strong id="hero-sub-roi" class="text-emerald">--</strong> ROI</span>
+              </div>
+              <div id="hero-focus-chip" class="hero-focus-chip hidden">
+                <span class="focus-dot"></span>
+                <span id="hero-focus-label">Focused: --</span>
+                <button id="hero-focus-clear" class="focus-clear-btn" type="button" title="Reset 3D focus" aria-label="Clear focus">×</button>
+              </div>
+            </div>
+
+            <!-- Floating Top-Right Camera Controls HUD -->
+            <div class="hero-hud-tr">
+              <div class="cam-preset-group" role="group" aria-label="3D Camera Presets">
+                <button class="cam-preset-btn active" type="button" data-preset="orbital">Orbital</button>
+                <button class="cam-preset-btn" type="button" data-preset="core">Core</button>
+                <button class="cam-preset-btn" type="button" data-preset="top">Top</button>
+                <button class="cam-preset-btn" type="button" data-preset="cinematic">Cinematic</button>
+              </div>
+              <button id="btn-auto-orbit" class="hud-pill-btn active" type="button" title="Toggle automatic orbital rotation">
+                <span class="orbit-dot"></span>
+                <span>Auto-Orbit</span>
+              </button>
+              <button id="btn-reset-cam" class="hud-pill-btn" type="button" title="Reset camera & focus">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 8a5.5 5.5 0 1 0 1.4-3.7"/><path d="M2.5 2.5v2.8h2.8"/></svg>
+                <span>Reset View</span>
+              </button>
+            </div>
+
+            <!-- Floating Bottom Platform Quick-Focus Bar -->
+            <div class="hero-hud-bottom">
+              <div id="stage-platform-dock" class="platform-dock" role="group" aria-label="Focus platform in 3D">
+                <div class="skeleton-pill"></div>
+                <div class="skeleton-pill"></div>
+                <div class="skeleton-pill"></div>
+                <div class="skeleton-pill"></div>
+                <div class="skeleton-pill"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4 Executive KPI Glass Cards -->
+          <div class="kpi-grid">
+            <!-- KPI 1: Total Tokens Burned -->
+            <article class="kpi-card glass-surface" style="--kpi-accent: var(--cyan);">
+              <div class="kpi-head">
+                <span class="kpi-label">Total Tokens Burned</span>
+                <div id="kpi-tokens-spark" class="kpi-spark"></div>
+              </div>
+              <div id="kpi-tokens-val" class="kpi-value tabular-nums">
+                <span class="skeleton-inline" style="width:130px;height:32px"></span>
+              </div>
+              <div class="kpi-meta-row tabular-nums">
+                <span>Today: <strong id="kpi-tokens-today" class="text-cyan">--</strong></span>
+                <span class="meta-sep">·</span>
+                <span><strong id="kpi-tokens-days">--</strong>d active</span>
+              </div>
+              <div class="comp-bar-wrap">
+                <div class="comp-bar-track">
+                  <div id="kpi-comp-in" class="comp-seg comp-in" style="width:0%"></div>
+                  <div id="kpi-comp-cache" class="comp-seg comp-cache" style="width:0%"></div>
+                  <div id="kpi-comp-out" class="comp-seg comp-out" style="width:0%"></div>
+                </div>
+                <div id="kpi-comp-legend" class="comp-legend tabular-nums">
+                  <span>In --</span><span>Cache --</span><span>Out --</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- KPI 2: Est. API Market Value -->
+            <article class="kpi-card glass-surface" style="--kpi-accent: var(--amber);">
+              <div class="kpi-head">
+                <span class="kpi-label">Est. API Market Value</span>
+                <div id="kpi-api-spark" class="kpi-spark"></div>
+              </div>
+              <div id="kpi-api-val" class="kpi-value text-amber tabular-nums">
+                <span class="skeleton-inline" style="width:120px;height:32px"></span>
+              </div>
+              <div class="kpi-meta-row tabular-nums">
+                <span>Uncached Raw: <strong id="kpi-api-uncached">--</strong></span>
+              </div>
+              <div class="kpi-callout callout-emerald tabular-nums">
+                <span class="callout-icon">✦</span>
+                <span>Cache Saved <strong id="kpi-api-saved">--</strong></span>
+              </div>
+            </article>
+
+            <!-- KPI 3: Actual Spend & ROI -->
+            <article class="kpi-card glass-surface" style="--kpi-accent: var(--emerald);">
+              <div class="kpi-head">
+                <span class="kpi-label">Actual Spend &amp; ROI</span>
+                <div id="kpi-spend-spark" class="kpi-spark"></div>
+              </div>
+              <div class="kpi-value-split tabular-nums">
+                <span id="kpi-spend-val" class="kpi-value">
+                  <span class="skeleton-inline" style="width:100px;height:32px"></span>
+                </span>
+                <span id="kpi-roi-badge" class="roi-hero-badge">--x ROI</span>
+              </div>
+              <div class="kpi-meta-row tabular-nums">
+                <span>Projected/mo: <strong id="kpi-spend-projected" class="text-emerald">--</strong></span>
+              </div>
+              <div class="kpi-callout callout-cyan tabular-nums">
+                <span>Est. Annual Savings: <strong id="kpi-spend-annual">--</strong></span>
+              </div>
+            </article>
+
+            <!-- KPI 4: Active Fleet & Efficiency -->
+            <article class="kpi-card glass-surface" style="--kpi-accent: var(--violet);">
+              <div class="kpi-head">
+                <span class="kpi-label">Active Fleet &amp; Efficiency</span>
+                <div id="kpi-fleet-spark" class="kpi-spark"></div>
+              </div>
+              <div class="kpi-fleet-val tabular-nums">
+                <span id="kpi-fleet-dot" class="status-dot dot-muted"></span>
+                <span id="kpi-fleet-active" class="kpi-value">--</span>
+                <span class="kpi-fleet-denom">/ <span id="kpi-fleet-total">--</span> bots</span>
+              </div>
+              <div class="kpi-meta-row tabular-nums">
+                <span>Cache Hit: <strong id="kpi-fleet-cache" class="text-violet">--%</strong></span>
+                <span class="meta-sep">·</span>
+                <span>Recent: <strong id="kpi-fleet-recent">--</strong></span>
+              </div>
+              <div class="kpi-callout callout-violet tabular-nums">
+                <span>Daily Avg: <strong id="kpi-fleet-avg">--</strong> tok/day</span>
+              </div>
+            </article>
+          </div>
+
+          <!-- 5-Column Platform Fleet Strip -->
+          <div class="section-block">
+            <div class="section-header">
+              <div class="section-title-group">
+                <h2 class="section-title">CONNECTED AI PLATFORMS</h2>
+                <span class="section-sub">Click any provider card to inspect its live fleet</span>
+              </div>
+            </div>
+            <div id="platform-strip" class="platform-strip">
+              <div class="platform-card glass-surface skeleton-card"></div>
+              <div class="platform-card glass-surface skeleton-card"></div>
+              <div class="platform-card glass-surface skeleton-card"></div>
+              <div class="platform-card glass-surface skeleton-card"></div>
+              <div class="platform-card glass-surface skeleton-card"></div>
+            </div>
+          </div>
+
+          <!-- 3-Panel Enterprise Analytics Grid -->
+          <div class="analytics-grid">
+            <!-- Panel 1: Stacked Multi-Platform Daily Burn -->
+            <article class="panel glass-surface analytics-wide">
+              <div class="panel-header">
+                <div>
+                  <h3 class="panel-title">STACKED MULTI-PLATFORM DAILY BURN</h3>
+                  <div id="burn-date-range" class="panel-sub">Loading daily telemetry…</div>
+                </div>
+                <div id="burn-legend" class="inline-legend"></div>
+              </div>
+              <div id="chart-stacked-burn" class="chart-mount chart-mount-tall">
+                <div class="chart-skeleton"></div>
+              </div>
+            </article>
+
+            <!-- Panel 2: Token Share Distribution -->
+            <article class="panel glass-surface">
+              <div class="panel-header">
+                <div>
+                  <h3 class="panel-title">PROVIDER SHARE</h3>
+                  <div class="panel-sub">Distribution breakdown</div>
+                </div>
+                <div class="segmented-control" role="group" aria-label="Donut metric mode">
+                  <button class="seg-btn donut-mode-btn active" type="button" data-mode="tokens">Tokens</button>
+                  <button class="seg-btn donut-mode-btn" type="button" data-mode="cost">API Value</button>
+                </div>
+              </div>
+              <div id="chart-donut" class="chart-mount chart-mount-tall">
+                <div class="chart-skeleton"></div>
+              </div>
+            </article>
+
+            <!-- Panel 3: Prompt Cache Efficiency -->
+            <article class="panel glass-surface">
+              <div class="panel-header">
+                <div>
+                  <h3 class="panel-title">PROMPT CACHE EFFICIENCY</h3>
+                  <div class="panel-sub">Cost avoidance engine</div>
+                </div>
+                <span id="cache-hit-pill" class="pill-emerald tabular-nums">--% HIT</span>
+              </div>
+              <div id="chart-cache-gauge" class="chart-mount chart-mount-tall">
+                <div class="chart-skeleton"></div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Top Models Leaderboard (Top 10) -->
+          <article class="panel glass-surface">
+            <div class="panel-header">
+              <div>
+                <h3 class="panel-title">TOP MODELS LEADERBOARD</h3>
+                <div class="panel-sub">Top 10 Model (Provider) lanes by cumulative token volume • Input / Cache / Output split</div>
+              </div>
+              <div class="leaderboard-head-right">
+                <div class="inline-legend compact-legend">
+                  <span class="leg-item"><i class="leg-dot" style="background:var(--cyan)"></i>Input</span>
+                  <span class="leg-item"><i class="leg-dot" style="background:var(--violet)"></i>Cache</span>
+                  <span class="leg-item"><i class="leg-dot" style="background:var(--emerald)"></i>Output</span>
+                </div>
+                <button id="btn-goto-matrix" class="glass-btn glass-btn-accent" type="button">
+                  View All in Model Matrix →
+                </button>
+              </div>
+            </div>
+            <div id="top-models-list" class="models-leaderboard">
+              <div class="skeleton-row"></div>
+              <div class="skeleton-row"></div>
+              <div class="skeleton-row"></div>
+              <div class="skeleton-row"></div>
+            </div>
+          </article>
+        </section>
+
+        <!-- ========================================================== -->
+        <!-- VIEW 2: LIVE FLEET (ALL BOTS & CLOUD THREADS)              -->
+        <!-- ========================================================== -->
+        <section id="view-fleet" class="view-section" aria-label="Live Fleet">
+          <div class="view-hero-bar">
+            <div>
+              <h1 class="view-title">Live Agent Fleet</h1>
+              <p class="view-subtitle">Real-time sessions, cloud threads, and autonomous subagents across all 5 AI platforms.</p>
+            </div>
+            <div id="fleet-count-meta" class="meta-pill tabular-nums">Loading fleet…</div>
+          </div>
+
+          <!-- Persistent Fleet Filter Toolbar (inputs stay mounted across SSE ticks) -->
+          <div class="toolbar-panel glass-surface">
+            <div class="toolbar-row">
+              <div id="fleet-platform-pills" class="filter-pills" role="group" aria-label="Filter by platform"></div>
+              <div id="fleet-status-pills" class="filter-pills" role="group" aria-label="Filter by status"></div>
+            </div>
+            <div class="toolbar-row toolbar-row-controls">
+              <div class="search-field">
+                <svg class="field-icon" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+                  <circle cx="8" cy="8" r="5.25"/><path d="M12.1 12.1L15.5 15.5"/>
+                </svg>
+                <input id="fleet-search" type="text" placeholder="Filter by title, model, provider, live activity, or ID…" autocomplete="off" spellcheck="false" />
+                <button id="fleet-search-clear" class="field-clear hidden" type="button" aria-label="Clear search">×</button>
+              </div>
+
+              <div class="toolbar-right-group">
+                <label class="select-wrap" for="fleet-sort">
+                  <span class="select-label">Sort</span>
+                  <select id="fleet-sort">
+                    <option value="recent">Most Recent</option>
+                    <option value="active">Active First</option>
+                    <option value="tokens">Most Tokens</option>
+                    <option value="cost">Highest Value</option>
+                  </select>
+                </label>
+
+                <div class="segmented-control" role="group" aria-label="Fleet display layout">
+                  <button class="seg-btn fleet-view-btn active" type="button" data-mode="grid" title="Card Grid View">
+                    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="5" height="5" rx="1"/><rect x="9" y="2" width="5" height="5" rx="1"/><rect x="2" y="9" width="5" height="5" rx="1"/><rect x="9" y="9" width="5" height="5" rx="1"/></svg>
+                    <span>Grid</span>
+                  </button>
+                  <button class="seg-btn fleet-view-btn" type="button" data-mode="table" title="Dense Table View">
+                    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M2.5 4h11M2.5 8h11M2.5 12h11"/></svg>
+                    <span>Table</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div id="fleet-active-filters" class="active-filter-strip hidden"></div>
+          </div>
+
+          <div id="fleet-content" class="fleet-content"></div>
+          <div id="fleet-pagination" class="fleet-pagination hidden"></div>
+        </section>
+
+        <!-- ========================================================== -->
+        <!-- VIEW 3: FINOPS & ROI ECONOMICS                             -->
+        <!-- ========================================================== -->
+        <section id="view-finops" class="view-section" aria-label="FinOps and ROI Economics">
+          <div class="view-hero-bar">
+            <div>
+              <h1 class="view-title">FinOps &amp; ROI Economics</h1>
+              <p class="view-subtitle">Out-of-pocket spend vs. commercial API market valuation, prompt cache arbitrage, and live LiteLLM rate cards.</p>
+            </div>
+          </div>
+
+          <!-- Executive Savings Hero Banner -->
+          <div class="finops-hero glass-surface">
+            <div class="finops-hero-top">
+              <div class="finops-equation">
+                <div class="eq-node">
+                  <span class="eq-eyebrow">ACTUAL OUT-OF-POCKET</span>
+                  <div id="finops-hero-paid" class="eq-val tabular-nums">--</div>
+                  <span class="eq-sub">Fixed monthly subscription</span>
+                </div>
+                <div class="eq-arrow" aria-hidden="true">→</div>
+                <div class="eq-node">
+                  <span class="eq-eyebrow">PROJECTED MONTHLY VALUE</span>
+                  <div id="finops-hero-projected" class="eq-val text-cyan tabular-nums">--</div>
+                  <span class="eq-sub">30-day API market run rate</span>
+                </div>
+                <div class="eq-arrow" aria-hidden="true">→</div>
+                <div class="eq-node">
+                  <span class="eq-eyebrow">PROJECTED ANNUAL SAVINGS</span>
+                  <div id="finops-hero-annual" class="eq-val text-emerald tabular-nums">--</div>
+                  <span class="eq-sub">Net value over subscription cost</span>
+                </div>
+              </div>
+
+              <div class="finops-roi-orb">
+                <span class="roi-orb-label">BLENDED ROI</span>
+                <div id="finops-hero-roi" class="roi-orb-val tabular-nums">--x</div>
+                <span class="roi-orb-sub">Return on Plan</span>
+              </div>
+            </div>
+
+            <div id="finops-compare-bars" class="finops-compare-bars"></div>
+            <div id="finops-hero-metrics" class="finops-hero-metrics tabular-nums"></div>
+          </div>
+
+          <!-- Platform Economics Breakdown Table -->
+          <article class="panel glass-surface">
+            <div class="panel-header">
+              <div>
+                <h3 class="panel-title">PLATFORM ECONOMICS BREAKDOWN</h3>
+                <div class="panel-sub">Commercial API equivalent vs. actual spend &amp; prompt cache savings per platform</div>
+              </div>
+            </div>
+            <div class="table-scroll">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Platform</th>
+                    <th>Plan</th>
+                    <th class="num">Total Tokens</th>
+                    <th class="num">Cache Hit</th>
+                    <th class="num">Uncached Cost</th>
+                    <th class="num">Cache Saved</th>
+                    <th class="num">Net API Value</th>
+                    <th class="num">Actual Paid</th>
+                    <th class="num">Net Savings</th>
+                  </tr>
+                </thead>
+                <tbody id="finops-platform-tbody"></tbody>
+                <tfoot id="finops-platform-tfoot"></tfoot>
+              </table>
+            </div>
+          </article>
+
+          <!-- Rate Card + Capy Cloud Sync Grid -->
+          <div class="finops-bottom-grid">
+            <article class="panel glass-surface">
+              <div class="panel-header">
+                <div>
+                  <h3 class="panel-title">LIVE LITELLM RATE CARD</h3>
+                  <div class="panel-sub">Reference pricing per 1M tokens used for market valuation</div>
+                </div>
+                <div class="rate-head-controls">
+                  <span id="rate-card-count" class="meta-pill tabular-nums">-- models</span>
+                  <div class="search-field search-field-sm">
+                    <input id="rate-card-search" type="text" placeholder="Filter rate card…" autocomplete="off" spellcheck="false" />
+                  </div>
+                </div>
+              </div>
+              <div class="table-scroll table-scroll-tall">
+                <table class="data-table data-table-compact">
+                  <thead>
+                    <tr>
+                      <th>Model Identifier</th>
+                      <th class="num">Input / 1M</th>
+                      <th class="num">Cache Read / 1M</th>
+                      <th class="num">Output / 1M</th>
+                      <th>Source</th>
+                    </tr>
+                  </thead>
+                  <tbody id="finops-ratecard-tbody"></tbody>
+                </table>
+              </div>
+            </article>
+
+            <aside class="finops-side-stack">
+              <article id="capy-sync-status-card" class="panel glass-surface capy-sync-card"></article>
+
+              <article class="panel glass-surface methodology-card">
+                <h3 class="panel-title">VALUATION METHODOLOGY</h3>
+                <ul class="method-list">
+                  <li><strong>Cached API Value</strong> prices uncached input, discounted cache-read, and output tokens separately using LiteLLM reference rates.</li>
+                  <li><strong>Uncached Raw Value</strong> computes what the exact same workload would have cost without prompt caching.</li>
+                  <li><strong>Free Pools</strong> (Capy Cloud, OpenCode Free, Codex Free, Pi TokenRouter / NIM) track <code>$0.00</code> actual spend while preserving true API value.</li>
+                </ul>
+              </article>
+            </aside>
+          </div>
+        </section>
+
+        <!-- ========================================================== -->
+        <!-- VIEW 4: MODEL INTELLIGENCE MATRIX                          -->
+        <!-- ========================================================== -->
+        <section id="view-models" class="view-section" aria-label="Model Intelligence Matrix">
+          <div class="view-hero-bar">
+            <div>
+              <h1 class="view-title">Model Intelligence Matrix</h1>
+              <p class="view-subtitle">Complete Model (Provider) telemetry, token composition, prompt cache efficiency, and blended $/1M economics.</p>
+            </div>
+            <div id="matrix-count-meta" class="meta-pill tabular-nums">-- models</div>
+          </div>
+
+          <div id="matrix-summary-strip" class="matrix-summary-strip"></div>
+
+          <!-- Persistent Matrix Filter Bar -->
+          <div class="toolbar-panel glass-surface">
+            <div class="toolbar-row toolbar-row-controls">
+              <div class="search-field">
+                <svg class="field-icon" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+                  <circle cx="8" cy="8" r="5.25"/><path d="M12.1 12.1L15.5 15.5"/>
+                </svg>
+                <input id="matrix-search" type="text" placeholder="Filter by model name, provider, or platform…" autocomplete="off" spellcheck="false" />
+                <button id="matrix-search-clear" class="field-clear hidden" type="button" aria-label="Clear filter">×</button>
+              </div>
+
+              <label class="select-wrap" for="matrix-platform-filter">
+                <span class="select-label">Platform</span>
+                <select id="matrix-platform-filter">
+                  <option value="all">All Platforms</option>
+                </select>
+              </label>
+            </div>
+            <div id="matrix-provider-pills" class="filter-pills" role="group" aria-label="Filter by provider"></div>
+          </div>
+
+          <article class="panel glass-surface">
+            <div class="table-scroll">
+              <table id="matrix-table" class="data-table sortable-table">
+                <thead id="matrix-thead">
+                  <tr>
+                    <th class="sortable" data-sort="name">Model &amp; Provider <span class="sort-ind"></span></th>
+                    <th>Platforms</th>
+                    <th class="num sortable" data-sort="input">Input <span class="sort-ind"></span></th>
+                    <th class="num sortable" data-sort="cache">Cache Read <span class="sort-ind"></span></th>
+                    <th class="num sortable" data-sort="output">Output <span class="sort-ind"></span></th>
+                    <th class="num sortable" data-sort="cache_hit_pct">Cache Hit % <span class="sort-ind"></span></th>
+                    <th class="num sortable active-sort" data-sort="total">Total Tokens <span class="sort-ind">▼</span></th>
+                    <th class="num sortable" data-sort="effective_per_1m_usd">Eff. $/1M <span class="sort-ind"></span></th>
+                    <th class="num sortable" data-sort="cost_usd">Est. API Value <span class="sort-ind"></span></th>
+                  </tr>
+                </thead>
+                <tbody id="matrix-tbody"></tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- ==================== SLIDE-OVER BOT TELEMETRY INSPECTOR ==================== -->
+  <div id="drawer-backdrop" class="drawer-backdrop" aria-hidden="true"></div>
+  <aside id="bot-drawer" class="bot-drawer" aria-label="Bot Telemetry Inspector" aria-hidden="true">
+    <div class="drawer-header">
+      <div class="drawer-title-wrap">
+        <div id="drawer-logos" class="drawer-logos"></div>
+        <div class="drawer-heading">
+          <h2 id="drawer-title" class="drawer-title">Agent Telemetry</h2>
+          <div id="drawer-badges" class="drawer-badges"></div>
+        </div>
+      </div>
+      <button id="drawer-close" class="icon-btn" type="button" aria-label="Close inspector">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 5l10 10M15 5L5 15"/></svg>
+      </button>
+    </div>
+
+    <div class="drawer-body">
+      <div class="drawer-id-row">
+        <span class="id-prefix">SESSION ID</span>
+        <code id="drawer-id-text" class="id-code">--</code>
+        <button id="drawer-copy-id" class="copy-id-btn" type="button">Copy</button>
+      </div>
+
+      <div class="drawer-section">
+        <div class="drawer-section-label">CURRENT TELEMETRY</div>
+        <div id="drawer-activity-box" class="drawer-activity-box">--</div>
+        <div id="drawer-meta-row" class="drawer-meta-row tabular-nums"></div>
+      </div>
+
+      <div class="drawer-section">
+        <div class="drawer-section-label">TOKEN WATERFALL &amp; VALUATION</div>
+        <div id="drawer-waterfall" class="waterfall-grid tabular-nums"></div>
+        <div id="drawer-cost-bar" class="drawer-cost-bar tabular-nums"></div>
+      </div>
+
+      <div class="drawer-section drawer-timeline-section">
+        <div class="drawer-section-head">
+          <div class="drawer-section-label">RECENT ACTIVITY TIMELINE</div>
+          <div class="drawer-timeline-actions">
+            <span id="drawer-steps-status" class="steps-live-tag">Live</span>
+            <button id="drawer-steps-refresh" class="icon-btn icon-btn-sm" type="button" title="Refresh steps" aria-label="Refresh steps">
+              <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14.7 6.8A6 6 0 1 0 15 10"/><path d="M15 3.5v3.3h-3.3"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+        <div id="drawer-timeline" class="timeline-list"></div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ==================== ⌘K COMMAND PALETTE MODAL ==================== -->
+  <div id="cmdk-backdrop" class="cmdk-backdrop" aria-hidden="true">
+    <div id="cmdk-modal" class="cmdk-modal glass-surface" role="dialog" aria-modal="true" aria-label="Command Palette">
+      <div class="cmdk-input-wrap">
+        <svg class="cmdk-modal-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+          <circle cx="9" cy="9" r="5.75"/><path d="M13.5 13.5L17.5 17.5"/>
+        </svg>
+        <input id="cmdk-input" type="text" placeholder="Jump to any view, platform, model, bot, or action…" autocomplete="off" spellcheck="false" />
+        <button id="cmdk-clear" class="field-clear hidden" type="button" aria-label="Clear query">×</button>
+        <kbd class="cmdk-esc">ESC</kbd>
+      </div>
+      <div id="cmdk-results" class="cmdk-results" role="listbox"></div>
+      <div class="cmdk-footer">
+        <div class="cmdk-hints">
+          <span><kbd>↑</kbd><kbd>↓</kbd> Navigate</span>
+          <span><kbd>↵</kbd> Open</span>
+          <span><kbd>ESC</kbd> Close</span>
+        </div>
+        <span id="cmdk-count" class="cmdk-count tabular-nums">0 results</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Stack -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script type="module" src="./static/app.js"></script>
+</body>
+</html>

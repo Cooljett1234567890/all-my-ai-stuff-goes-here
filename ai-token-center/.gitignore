@@ -1,0 +1,7 @@
+*.env
+.env
+capy_auth.env
+capy_usage.json
+__pycache__/
+*.pyc
+.DS_Store
