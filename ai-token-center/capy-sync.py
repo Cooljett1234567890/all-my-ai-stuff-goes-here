@@ -6,6 +6,7 @@ Polled automatically every 60s by capy-sync.timer -> ~/.config/agy-monitor/capy_
 import argparse
 import json
 import os
+import tempfile
 import urllib.request
 from datetime import datetime
 from pathlib import Path
@@ -48,6 +49,44 @@ def load_existing() -> dict:
     return {"charged_usd": 0.0, "models": [], "daily": {}, "threads": []}
 
 
+def compute_daily(items) -> dict[str, int]:
+    """Sum per-day token totals with the same cache accounting as live_totals."""
+    daily: dict[str, int] = {}
+    for item in items or []:
+        if not isinstance(item, dict):
+            continue
+        day = str(item.get("start") or "")[:10]
+        if not day:
+            continue
+        t = item.get("tokens")
+        if not isinstance(t, dict):
+            t = item
+        d_in = int(t.get("inputTokens") or 0)
+        d_cr = int(t.get("cacheReadTokens") or 0)
+        d_cw = int(t.get("cacheWriteTokens") or 0)
+        d_out = int(t.get("outputTokens") or 0)
+        uncached_in = max(0, d_in - d_cr) + d_cw
+        daily[day] = daily.get(day, 0) + uncached_in + d_cr + d_out
+    return daily
+
+
+def write_ledger_atomic(path: Path, ledger: dict) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fd, tmp_name = tempfile.mkstemp(prefix=f".{path.name}.", suffix=".tmp", dir=str(path.parent))
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as f:
+            json.dump(ledger, f, indent=2)
+            f.flush()
+            os.fsync(f.fileno())
+        os.replace(tmp_name, path)
+    except BaseException:
+        try:
+            os.unlink(tmp_name)
+        except OSError:
+            pass
+        raise
+
+
 def sync_once(debug: bool = False) -> None:
     auth = load_auth_header()
     if not auth:
@@ -69,14 +108,7 @@ def sync_once(debug: bool = False) -> None:
     charged_usd = float((usage.get("totals") or {}).get("billedDollars") or 0.0)
 
     # Daily series
-    daily = {}
-    for item in series.get("items") or []:
-        day = (item.get("start") or "")[:10]
-        t = item.get("tokens") or {}
-        if day:
-            d_in = int(t.get("inputTokens") or 0)
-            d_out = int(t.get("outputTokens") or 0)
-            daily[day] = daily.get(day, 0) + d_in + d_out
+    daily = compute_daily(series.get("items") or [])
 
     # Threads
     threads = []
@@ -113,10 +145,11 @@ def sync_once(debug: bool = False) -> None:
                 continue
             m_in = int(m.get("inputTokens") or 0)
             m_cr = int(m.get("cacheReadTokens") or 0)
+            m_cw = int(m.get("cacheWriteTokens") or 0)
             m_out = int(m.get("outputTokens") or 0)
             models.append({
                 "model": m.get("model") or m.get("modelId") or "DeepSeek V4.1 Flash 1214",
-                "input": max(0, m_in - m_cr),
+                "input": max(0, m_in - m_cr) + m_cw,
                 "cache": m_cr,
                 "output": m_out,
                 "charged_usd": float(m.get("billedDollars") or 0.0),
@@ -168,8 +201,7 @@ def sync_once(debug: bool = False) -> None:
         "daily": daily,
         "threads": threads,
     }
-    CONFIG_DIR.mkdir(parents=True, exist_ok=True)
-    LEDGER_FILE.write_text(json.dumps(ledger, indent=2))
+    write_ledger_atomic(LEDGER_FILE, ledger)
     if debug:
         print(f"Synced Capy live: {live_total:,} tokens ({len(daily)} days, {len(threads)} threads, billed=${charged_usd:.2f})")
 

@@ -5,7 +5,12 @@ Strictly bound to 127.0.0.1 (localhost only, zero port forwarding).
 
 import argparse
 import json
+import math
+import os
+import re
 import sqlite3
+import tempfile
+import threading
 import time
 from collections import defaultdict, deque
 from datetime import datetime
@@ -18,8 +23,7 @@ STATIC_DIR = Path(__file__).resolve().parent
 
 # Source paths
 AGY_DIR = HOME / ".gemini" / "antigravity-cli"
-AGY_DB = AGY_DIR / "conversation_summaries.db"
-AGY_BRAIN = AGY_DIR / "brain"
+T3_AGY_PROVIDERS = HOME / ".t3" / "userdata" / "providers" / "antigravity"
 
 OPENCODE_DB = HOME / ".local" / "share" / "opencode" / "opencode.db"
 PI_SESSIONS = HOME / ".pi" / "agent" / "sessions"
@@ -512,51 +516,104 @@ def _parse_agy_transcript(tpath: Path) -> dict:
     return info
 
 
-def collect_antigravity(now: float) -> tuple[list[dict], dict]:
-    db_rows = {}
-    if AGY_DB.exists():
-        try:
-            conn = sqlite3.connect(f"file:{AGY_DB}?mode=ro", uri=True, timeout=2.0)
-            conn.row_factory = sqlite3.Row
-            for r in conn.execute(
-                """SELECT conversation_id, title, preview, step_count, last_modified_time,
-                          workspace_uris, parent_conversation_id, not_fully_idle, killed
-                   FROM conversation_summaries"""
-            ):
-                ws = ""
-                try:
-                    uris = json.loads(r["workspace_uris"] or "[]")
-                    if uris:
-                        ws = uris[0].replace("file://", "")
-                except Exception:
-                    pass
-                db_rows[r["conversation_id"]] = {
-                    "title": r["title"] or "",
-                    "preview": r["preview"] or "",
-                    "step_count": int(r["step_count"] or 0),
-                    "last_ts": parse_iso(r["last_modified_time"]),
-                    "workspace": ws,
-                    "parent_id": r["parent_conversation_id"] or "",
-                    "not_fully_idle": bool(r["not_fully_idle"]),
-                    "killed": bool(r["killed"]),
-                }
-            conn.close()
-        except Exception:
-            pass
+def antigravity_roots() -> list[Path]:
+    """Return every Antigravity CLI data root: native ~/.gemini plus T3-managed provider installs."""
+    roots: list[Path] = []
+    seen: set[Path] = set()
 
-    all_ids = set(db_rows.keys())
-    if AGY_BRAIN.exists():
-        for p in AGY_BRAIN.iterdir():
-            if p.is_dir() and not p.name.startswith("."):
-                all_ids.add(p.name)
+    def add(path: Path) -> None:
+        if not path.is_dir():
+            return
+        try:
+            resolved = path.resolve()
+        except OSError:
+            return
+        if resolved not in seen:
+            seen.add(resolved)
+            roots.append(path)
+
+    add(AGY_DIR)
+    if T3_AGY_PROVIDERS.is_dir():
+        try:
+            for entry in sorted(T3_AGY_PROVIDERS.iterdir()):
+                add(entry / "antigravity-acp")
+        except OSError:
+            pass
+    return roots
+
+
+def _load_agy_db(db_path: Path) -> dict[str, dict]:
+    rows: dict[str, dict] = {}
+    if not db_path.exists():
+        return rows
+    try:
+        conn = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True, timeout=2.0)
+        conn.row_factory = sqlite3.Row
+        for r in conn.execute(
+            """SELECT conversation_id, title, preview, step_count, last_modified_time,
+                      workspace_uris, parent_conversation_id, not_fully_idle, killed
+               FROM conversation_summaries"""
+        ):
+            ws = ""
+            try:
+                uris = json.loads(r["workspace_uris"] or "[]")
+                if uris:
+                    ws = uris[0].replace("file://", "")
+            except Exception:
+                pass
+            rows[r["conversation_id"]] = {
+                "title": r["title"] or "",
+                "preview": r["preview"] or "",
+                "step_count": int(r["step_count"] or 0),
+                "last_ts": parse_iso(r["last_modified_time"]),
+                "workspace": ws,
+                "parent_id": r["parent_conversation_id"] or "",
+                "not_fully_idle": bool(r["not_fully_idle"]),
+                "killed": bool(r["killed"]),
+            }
+        conn.close()
+    except Exception:
+        pass
+    return rows
+
+
+def collect_antigravity(now: float) -> tuple[list[dict], dict]:
+    candidates: dict[str, list[tuple[dict, Path | None]]] = {}
+    for root in antigravity_roots():
+        db_rows = _load_agy_db(root / "conversation_summaries.db")
+        brain = root / "brain"
+        ids = set(db_rows.keys())
+        if brain.is_dir():
+            try:
+                for p in brain.iterdir():
+                    if p.is_dir() and not p.name.startswith("."):
+                        ids.add(p.name)
+            except OSError:
+                pass
+        for cid in ids:
+            tpath = brain / cid / ".system_generated" / "logs" / "transcript.jsonl"
+            candidates.setdefault(cid, []).append((db_rows.get(cid, {}), tpath if tpath.is_file() else None))
 
     bots = []
     agg = _new_platform_agg(actual_usd=PLAN_MONTHLY_USD)
 
-    for cid in all_ids:
-        meta = db_rows.get(cid, {})
-        tpath = AGY_BRAIN / cid / ".system_generated" / "logs" / "transcript.jsonl"
-        tr = cached_parse(tpath, _parse_agy_transcript) if tpath.exists() else None
+    for cid, entries in candidates.items():
+        meta: dict = {}
+        tpath: Path | None = None
+        best_mtime = -1.0
+        for cand_meta, cand_tpath in entries:
+            if cand_meta and cand_meta.get("last_ts", 0.0) >= meta.get("last_ts", 0.0):
+                meta = cand_meta
+            if cand_tpath is not None:
+                try:
+                    mt = cand_tpath.stat().st_mtime
+                except OSError:
+                    mt = 0.0
+                if mt > best_mtime:
+                    best_mtime = mt
+                    tpath = cand_tpath
+
+        tr = cached_parse(tpath, _parse_agy_transcript) if tpath is not None else None
         if not meta and (not tr or tr["turns"] == 0):
             continue
         tr = tr or {
@@ -1320,67 +1377,87 @@ def _read_agy_steps(cid: str, limit: int) -> list[dict]:
     safe = Path(cid).name
     if not safe or safe in (".", ".."):
         return []
+    roots = antigravity_roots()
     steps = []
-    if AGY_BRAIN.exists():
-        tpath = (AGY_BRAIN / safe / ".system_generated" / "logs" / "transcript.jsonl")
+    transcript: Path | None = None
+    best_mtime = -1.0
+    for root in roots:
+        brain = root / "brain"
+        if not brain.is_dir():
+            continue
+        tpath = brain / safe / ".system_generated" / "logs" / "transcript.jsonl"
         try:
             resolved = tpath.resolve()
-            if resolved.is_relative_to(AGY_BRAIN.resolve()) and resolved.is_file():
-                buf: deque[dict] = deque(maxlen=limit)
-                with resolved.open("r", errors="ignore") as f:
-                    for idx, line in enumerate(f, start=1):
-                        if not line.strip():
-                            continue
-                        try:
-                            obj = json.loads(line)
-                        except Exception:
-                            continue
-                        inp = int(obj.get("input_tokens") or 0)
-                        cache = int(obj.get("cache_read_tokens") or 0)
-                        out = int(obj.get("output_tokens") or 0)
-                        model = obj.get("model") or ""
-                        cost, _ = calc_cost(model, inp, cache, out) if (inp or cache or out) else (0.0, 0.0)
-                        c = obj.get("content")
-                        if isinstance(c, str) and c.strip():
-                            summary = summarize_text(c, 220)
-                        elif isinstance(c, list):
-                            summary = summarize_text(" ".join(str(x) for x in c), 220)
-                        else:
-                            summary = str(obj.get("type") or "step").replace("_", " ").title()
-                        buf.append({
-                            "step": obj.get("step_index") if obj.get("step_index") is not None else idx,
-                            "type": str(obj.get("type") or "STEP").upper(),
-                            "model": pretty_model(model) if model else "",
-                            "tokens": inp + cache + out,
-                            "cost_usd": round(cost, 4),
-                            "summary": summary,
-                            "time": fmt_time_short(obj.get("created_at")),
-                        })
-                steps = list(reversed(buf))
+            if resolved.is_relative_to(brain.resolve()) and resolved.is_file():
+                mt = resolved.stat().st_mtime
+                if mt > best_mtime:
+                    best_mtime = mt
+                    transcript = resolved
+        except Exception:
+            continue
+
+    if transcript is not None:
+        try:
+            buf: deque[dict] = deque(maxlen=limit)
+            with transcript.open("r", errors="ignore") as f:
+                for idx, line in enumerate(f, start=1):
+                    if not line.strip():
+                        continue
+                    try:
+                        obj = json.loads(line)
+                    except Exception:
+                        continue
+                    inp = int(obj.get("input_tokens") or 0)
+                    cache = int(obj.get("cache_read_tokens") or 0)
+                    out = int(obj.get("output_tokens") or 0)
+                    model = obj.get("model") or ""
+                    cost, _ = calc_cost(model, inp, cache, out) if (inp or cache or out) else (0.0, 0.0)
+                    c = obj.get("content")
+                    if isinstance(c, str) and c.strip():
+                        summary = summarize_text(c, 220)
+                    elif isinstance(c, list):
+                        summary = summarize_text(" ".join(str(x) for x in c), 220)
+                    else:
+                        summary = str(obj.get("type") or "step").replace("_", " ").title()
+                    buf.append({
+                        "step": obj.get("step_index") if obj.get("step_index") is not None else idx,
+                        "type": str(obj.get("type") or "STEP").upper(),
+                        "model": pretty_model(model) if model else "",
+                        "tokens": inp + cache + out,
+                        "cost_usd": round(cost, 4),
+                        "summary": summary,
+                        "time": fmt_time_short(obj.get("created_at")),
+                    })
+            steps = list(reversed(buf))
         except Exception:
             pass
 
-    if not steps and AGY_DB.exists():
-        try:
-            conn = sqlite3.connect(f"file:{AGY_DB}?mode=ro", uri=True, timeout=2.0)
-            conn.row_factory = sqlite3.Row
-            row = conn.execute(
-                "SELECT title, preview, step_count, last_modified_time FROM conversation_summaries WHERE conversation_id=?",
-                (safe,),
-            ).fetchone()
-            conn.close()
-            if row:
-                steps.append({
-                    "step": int(row["step_count"] or 0),
-                    "type": "SUMMARY",
-                    "model": "",
-                    "tokens": 0,
-                    "cost_usd": 0.0,
-                    "summary": summarize_text(row["preview"] or row["title"] or "Antigravity conversation", 220),
-                    "time": fmt_time_short(row["last_modified_time"]),
-                })
-        except Exception:
-            pass
+    if not steps:
+        for root in roots:
+            db_path = root / "conversation_summaries.db"
+            if not db_path.exists():
+                continue
+            try:
+                conn = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True, timeout=2.0)
+                conn.row_factory = sqlite3.Row
+                row = conn.execute(
+                    "SELECT title, preview, step_count, last_modified_time FROM conversation_summaries WHERE conversation_id=?",
+                    (safe,),
+                ).fetchone()
+                conn.close()
+                if row:
+                    steps.append({
+                        "step": int(row["step_count"] or 0),
+                        "type": "SUMMARY",
+                        "model": "",
+                        "tokens": 0,
+                        "cost_usd": 0.0,
+                        "summary": summarize_text(row["preview"] or row["title"] or "Antigravity conversation", 220),
+                        "time": fmt_time_short(row["last_modified_time"]),
+                    })
+                    break
+            except Exception:
+                continue
     return steps
 
 
@@ -2162,6 +2239,163 @@ def build_dashboard_payload() -> dict:
     }
 
 
+LEDGER_MAX_BODY = 1_048_576
+LEDGER_ALLOWED_KEYS = frozenset({
+    "updated_at", "source", "charged_usd", "live_totals", "models", "daily", "hourly", "threads",
+})
+_LEDGER_WRITE_LOCK = threading.Lock()
+
+
+def _is_nonneg_number(v) -> bool:
+    return isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v) and v >= 0
+
+
+def _reject_json_constant(value: str):
+    raise ValueError(f"invalid JSON constant: {value}")
+
+
+def _ledger_origin_allowed(origin: str | None, host: str | None) -> bool:
+    if not origin:
+        return True
+    if origin == "null":
+        return False
+    try:
+        parsed = urlparse(origin)
+    except ValueError:
+        return False
+    if parsed.scheme != "http":
+        return False
+    if (parsed.hostname or "").lower() not in ("127.0.0.1", "localhost", "::1"):
+        return False
+    if host and parsed.netloc.lower() != host.strip().lower():
+        return False
+    return True
+
+
+def _validate_capy_ledger(data) -> dict:
+    if not isinstance(data, dict):
+        raise ValueError("payload must be a JSON object")
+    unknown = sorted(set(data.keys()) - LEDGER_ALLOWED_KEYS)
+    if unknown:
+        raise ValueError("unknown field(s): " + ", ".join(unknown))
+
+    out: dict = {}
+    if "source" in data:
+        source = data["source"]
+        if not isinstance(source, str) or len(source) > 200:
+            raise ValueError("source must be a string of at most 200 characters")
+        out["source"] = source
+
+    if "charged_usd" in data:
+        charged = data["charged_usd"]
+        if not _is_nonneg_number(charged):
+            raise ValueError("charged_usd must be a non-negative number")
+        out["charged_usd"] = round(float(charged), 4)
+
+    if "live_totals" in data:
+        lt = data["live_totals"]
+        if not isinstance(lt, dict):
+            raise ValueError("live_totals must be an object")
+        clean_lt: dict[str, int] = {}
+        for key in ("input", "cache", "output", "total"):
+            if key in lt:
+                if not _is_nonneg_number(lt[key]):
+                    raise ValueError(f"live_totals.{key} must be a non-negative number")
+                clean_lt[key] = int(lt[key])
+        out["live_totals"] = clean_lt
+
+    if "models" in data:
+        models = data["models"]
+        if not isinstance(models, list) or len(models) > 200:
+            raise ValueError("models must be a list of at most 200 entries")
+        clean_models = []
+        for i, item in enumerate(models):
+            if not isinstance(item, dict):
+                raise ValueError(f"models[{i}] must be an object")
+            entry: dict = {}
+            if "model" in item:
+                if not isinstance(item["model"], str) or len(item["model"]) > 200:
+                    raise ValueError(f"models[{i}].model must be a string of at most 200 characters")
+                entry["model"] = item["model"]
+            for key in ("input", "cache", "output"):
+                if key in item:
+                    if not _is_nonneg_number(item[key]):
+                        raise ValueError(f"models[{i}].{key} must be a non-negative number")
+                    entry[key] = int(item[key])
+            if "charged_usd" in item:
+                if not _is_nonneg_number(item["charged_usd"]):
+                    raise ValueError(f"models[{i}].charged_usd must be a non-negative number")
+                entry["charged_usd"] = float(item["charged_usd"])
+            clean_models.append(entry)
+        out["models"] = clean_models
+
+    if "daily" in data:
+        daily = data["daily"]
+        if not isinstance(daily, dict) or len(daily) > 5000:
+            raise ValueError("daily must be an object with at most 5000 entries")
+        clean_daily: dict[str, int] = {}
+        for day, value in daily.items():
+            if not isinstance(day, str) or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", day):
+                raise ValueError("daily keys must be YYYY-MM-DD strings")
+            if not _is_nonneg_number(value):
+                raise ValueError(f"daily[{day}] must be a non-negative number")
+            clean_daily[day] = int(value)
+        out["daily"] = clean_daily
+
+    if "hourly" in data:
+        hourly = data["hourly"]
+        if not isinstance(hourly, dict) or len(hourly) > 5000:
+            raise ValueError("hourly must be an object with at most 5000 entries")
+        clean_hourly: dict[str, int] = {}
+        for key, value in hourly.items():
+            if not isinstance(key, str) or len(key) > 40:
+                raise ValueError("hourly keys must be short strings")
+            if not _is_nonneg_number(value):
+                raise ValueError(f"hourly[{key}] must be a non-negative number")
+            clean_hourly[key] = int(value)
+        out["hourly"] = clean_hourly
+
+    if "threads" in data:
+        threads = data["threads"]
+        if not isinstance(threads, list) or len(threads) > 500:
+            raise ValueError("threads must be a list of at most 500 entries")
+        clean_threads = []
+        for i, item in enumerate(threads):
+            if not isinstance(item, dict):
+                raise ValueError(f"threads[{i}] must be an object")
+            entry = {}
+            for key in ("id", "title", "status", "model", "updated_at"):
+                if key in item:
+                    if not isinstance(item[key], str) or len(item[key]) > 300:
+                        raise ValueError(f"threads[{i}].{key} must be a string of at most 300 characters")
+                    entry[key] = item[key]
+            if "needs_you" in item:
+                if not isinstance(item["needs_you"], bool):
+                    raise ValueError(f"threads[{i}].needs_you must be a boolean")
+                entry["needs_you"] = item["needs_you"]
+            clean_threads.append(entry)
+        out["threads"] = clean_threads
+
+    return out
+
+
+def _write_json_atomic(path: Path, data: dict) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fd, tmp_name = tempfile.mkstemp(prefix=f".{path.name}.", suffix=".tmp", dir=str(path.parent))
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as f:
+            json.dump(data, f, indent=2)
+            f.flush()
+            os.fsync(f.fileno())
+        os.replace(tmp_name, path)
+    except BaseException:
+        try:
+            os.unlink(tmp_name)
+        except OSError:
+            pass
+        raise
+
+
 class DashboardHandler(BaseHTTPRequestHandler):
     def log_message(self, format, *args):
         pass
@@ -2279,22 +2513,48 @@ class DashboardHandler(BaseHTTPRequestHandler):
 
     def do_POST(self):
         parsed = urlparse(self.path)
-        if parsed.path == "/api/capy-ledger":
-            length = int(self.headers.get("Content-Length") or 0)
-            body = self.rfile.read(length)
-            try:
-                data = json.loads(body.decode("utf-8"))
-                data["updated_at"] = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
-                CAPY_LEDGER_PATH.parent.mkdir(parents=True, exist_ok=True)
-                CAPY_LEDGER_PATH.write_text(json.dumps(data, indent=2))
-                self._send_json({"ok": True, "capy_ledger": data})
-            except Exception as e:
-                self._send_json({"ok": False, "error": str(e)}, status=400)
-        else:
+        if parsed.path != "/api/capy-ledger":
             self._send_json({"error": "Not found"}, status=404)
+            return
 
+        if not _ledger_origin_allowed(self.headers.get("Origin"), self.headers.get("Host")):
+            self._send_json({"ok": False, "error": "Forbidden origin"}, status=403)
+            return
+        fetch_site = (self.headers.get("Sec-Fetch-Site") or "").strip().lower()
+        if fetch_site and fetch_site not in ("same-origin", "none"):
+            self._send_json({"ok": False, "error": "Forbidden origin"}, status=403)
+            return
 
-import threading
+        raw_length = self.headers.get("Content-Length")
+        if raw_length is None:
+            self._send_json({"ok": False, "error": "Content-Length required"}, status=411)
+            return
+        try:
+            length = int(raw_length)
+        except (TypeError, ValueError):
+            self._send_json({"ok": False, "error": "Invalid Content-Length"}, status=400)
+            return
+        if length < 0:
+            self._send_json({"ok": False, "error": "Invalid Content-Length"}, status=400)
+            return
+        if length > LEDGER_MAX_BODY:
+            self.close_connection = True
+            self._send_json({"ok": False, "error": "Payload too large"}, status=413)
+            return
+
+        body = self.rfile.read(length)
+        try:
+            data = json.loads(body.decode("utf-8"), parse_constant=_reject_json_constant)
+            clean = _validate_capy_ledger(data)
+            clean["updated_at"] = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+            with _LEDGER_WRITE_LOCK:
+                _write_json_atomic(CAPY_LEDGER_PATH, clean)
+            self._send_json({"ok": True, "capy_ledger": clean})
+        except (ValueError, UnicodeDecodeError) as e:
+            self._send_json({"ok": False, "error": str(e)}, status=400)
+        except Exception as e:
+            self._send_json({"ok": False, "error": str(e)}, status=500)
+
 
 _PAYLOAD_LOCK = threading.Lock()
 _PAYLOAD_CACHE: tuple[float, dict | None] = (0.0, None)

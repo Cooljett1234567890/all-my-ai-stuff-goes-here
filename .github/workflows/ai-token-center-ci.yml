@@ -1,0 +1,88 @@
+name: AI Token Center CI
+
+on:
+  push:
+    paths:
+      - 'ai-token-center/**'
+      - '.github/workflows/ai-token-center-ci.yml'
+  pull_request:
+    paths:
+      - 'ai-token-center/**'
+      - '.github/workflows/ai-token-center-ci.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: ai-token-center
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Syntax check
+        run: python3 -m py_compile server.py capy-sync.py
+
+      - name: Unit and API smoke tests
+        run: python3 -m unittest discover -s tests -v
+
+      - name: Boot server and curl endpoints
+        run: |
+          set -euo pipefail
+          python3 server.py --port 4747 > server.log 2>&1 &
+          SERVER_PID=$!
+          trap 'kill "$SERVER_PID" 2>/dev/null || true' EXIT
+
+          for _ in $(seq 1 40); do
+            if curl -fsS http://127.0.0.1:4747/api/dashboard -o /tmp/dashboard.json; then
+              break
+            fi
+            sleep 0.5
+          done
+          kill -0 "$SERVER_PID"
+
+          python3 - <<'PY'
+          import json
+
+          with open("/tmp/dashboard.json") as f:
+              payload = json.load(f)
+          for key in ("generated_at", "summary", "platforms", "models", "daily", "bots", "topology", "rate_card", "capy_ledger"):
+              assert key in payload, f"missing dashboard key: {key}"
+          assert len(payload["platforms"]) == 5, payload["platforms"]
+          print("dashboard ok:", payload["summary"]["total_bots"], "bots,", len(payload["platforms"]), "platforms")
+          PY
+
+          curl -fsS http://127.0.0.1:4747/ -o /tmp/index.html
+          grep -q 'AI TOKEN CENTER' /tmp/index.html
+          if grep -Eq 'fonts\.(googleapis|gstatic)\.com' /tmp/index.html; then
+            echo "external font request found in index.html" >&2
+            exit 1
+          fi
+          curl -fsS http://127.0.0.1:4747/static/styles.css -o /dev/null
+          curl -fsS http://127.0.0.1:4747/static/logos/antigravity.svg -o /dev/null
+
+          curl -sS -N --max-time 3 http://127.0.0.1:4747/api/stream -o /tmp/sse.txt || true
+          grep -Eq '^(data:|event: ping)' /tmp/sse.txt
+
+          code=$(curl -s -o /dev/null -w '%{http_code}' --path-as-is 'http://127.0.0.1:4747/static/..%2fserver.py')
+          test "$code" = "403"
+
+          code=$(curl -s -o /dev/null -w '%{http_code}' -X POST \
+            -H 'Origin: https://evil.example' \
+            -H 'Content-Type: application/json' \
+            --data '{}' http://127.0.0.1:4747/api/capy-ledger)
+          test "$code" = "403"
+
+          kill "$SERVER_PID"
+          wait "$SERVER_PID" 2>/dev/null || true
+          cat server.log
