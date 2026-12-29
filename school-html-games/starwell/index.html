@@ -1,14 +1,10 @@
 <!DOCTYPE html>
-<html data-page-node-id="vFBTLyKxNgIFLZQ4Mz9oa0" lang="en">
-<head data-page-node-id="OhTtODX8m8275CDYOX8Rvi">
-<script data-page-node-id="SzprewYqvwVqfRSImEl7ML" src="/page/page_comm/inject.js"></script>
-<meta data-page-node-id="ZIrxkf4Vc7EdXaUa2KDhFt" charset="UTF-8">
-<meta data-page-node-id="C1QYYj1XVdUp3vWvuOZoco" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport">
-<title data-page-node-id="owHWpB5Skbqj0o20rai8yT" data-pnid-children="se0JEFznY4mQjXyw179xRT">STARWELL — Gravity Slingshot Roguelite</title>
-<link data-page-node-id="j5hN3CICnS77WkxDKvOEbn" href="https://fonts.googleapis.com" rel="preconnect">
-<link data-page-node-id="cqtvayaWfGkdewfO3CRbyh" crossorigin href="https://fonts.gstatic.com" rel="preconnect">
-<link data-page-node-id="1ciWppl7wM3uNEva2TU504" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style data-page-node-id="At2YoqnTfjEMpK1tfEuOpm" data-pnid-children="IYVyCrKizC2kXlYUag9oED">
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport">
+<title>STARWELL — Gravity Slingshot Roguelite</title>
+<style>
   :root {
     --bg: #040611;
     --panel: rgba(10, 16, 34, 0.72);
@@ -388,149 +384,149 @@
   body.touch #btn-dash { right: 37px; bottom: 152px; width: 74px; height: 74px; }
 </style>
 </head>
-<body data-page-node-id="2vD7W4zATVqn2ZnRJBNgQD">
-<canvas data-page-node-id="IQGQxXVxQbMpTyG2yJOaVM" id="game"></canvas>
+<body>
+<canvas id="game"></canvas>
 
-<!--pnid:vC8aLMsnhWm0fdq1F4iloR--><!-- Global corner buttons -->
-<div data-page-node-id="JG8duteDfEObRMMwrRSVPP" id="global-controls">
-  <button data-page-node-id="9GiwLbXibf7RKq1UCLD3Vn" class="icon-btn" id="btn-pause" title="Pause (P / Esc)" style="display:none">
-    <svg data-page-node-id="wXbcV1aiPjqgv6N1qN01Jo" fill="currentColor" viewBox="0 0 24 24"><rect data-page-node-id="ytX7mEfAeT8tG2zYf83O9U" height="14" rx="1" width="4" x="6" y="5"/><rect data-page-node-id="7r9i0SJSflHsPwVfDEvQdt" height="14" rx="1" width="4" x="14" y="5"/></svg>
+<!-- Global corner buttons -->
+<div id="global-controls">
+  <button class="icon-btn" id="btn-pause" title="Pause (P / Esc)" style="display:none">
+    <svg fill="currentColor" viewBox="0 0 24 24"><rect height="14" rx="1" width="4" x="6" y="5"/><rect height="14" rx="1" width="4" x="14" y="5"/></svg>
   </button>
-  <button data-page-node-id="mYV01VAsMS6RENJoQ7C9g7" class="icon-btn" id="btn-sound" title="Toggle Sound (M)">
-    <svg data-page-node-id="AwJUFPou8uMkUbjT11i5N2" fill="none" id="ico-sound-on" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24"><polygon data-page-node-id="rMj7i4HplGuXXZRTIS0H78" fill="currentColor" points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path data-page-node-id="xqhzIQjyQrzZzIlZFFE3GP" d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path data-page-node-id="AxdivKvX9QigtyKgr76C7i" d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
-    <svg data-page-node-id="QdVWxRU7XFFxobvt2rHhpQ" fill="none" id="ico-sound-off" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" style="display:none"><polygon data-page-node-id="r3KKgfnzPSpQHk2t7364L1" fill="currentColor" points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line data-page-node-id="FQ0NSD7de4xB3TNjamGi4e" x1="23" x2="17" y1="9" y2="15"/><line data-page-node-id="3Xg1m2E51Y1lsZi1TnlQAZ" x1="17" x2="23" y1="9" y2="15"/></svg>
+  <button class="icon-btn" id="btn-sound" title="Toggle Sound (M)">
+    <svg fill="none" id="ico-sound-on" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24"><polygon fill="currentColor" points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+    <svg fill="none" id="ico-sound-off" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" style="display:none"><polygon fill="currentColor" points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" x2="17" y1="9" y2="15"/><line x1="17" x2="23" y1="9" y2="15"/></svg>
   </button>
 </div>
 
-<!--pnid:6q4qBO3boN7JQ7J41pg4Bx--><!-- HUD -->
-<div data-page-node-id="M7n8Sof8e73rGhToBF3RdU" class="hidden" id="hud">
-  <div data-page-node-id="zO3ijXrfJkgIadt6RnQz0g" class="hud-topleft">
-    <div data-page-node-id="SWGePPesmhG1rXLDdn3Htj" class="hud-label"><!--pnid:0UqDAqaSKOySWDG9mtpAZM-->SCORE</div>
-    <div data-page-node-id="fSl5hYe1GKmjyk6CnJwqmq" class="score-row"><span data-page-node-id="dDkOLyiRlZpWpaxfvBIV2i" id="score-val"><!--pnid:WJj5gAzUhfwnRedOfXXZhZ-->0</span><span data-page-node-id="G156ND6HpKJdtudSPebCjV" id="best-hud"><!--pnid:9fhFwcJFlHg0R4fX9whWPZ-->BEST 0</span></div>
-    <div data-page-node-id="ZxDCAiUSibgoSiLKW3qDFi" class="combo-row">
-      <span data-page-node-id="NVIg7mJJC3hd4wiUGfVH6s" id="mult-val"><!--pnid:kct55sxX9RZWqkeFQyTeah-->x1.0</span>
-      <div data-page-node-id="Z2wN5gN54O93EDwnWi6ioc" class="combo-bar"><div data-page-node-id="Al3mLbcf69GuM1JzC49oQZ" id="combo-fill"></div></div>
+<!-- HUD -->
+<div class="hidden" id="hud">
+  <div class="hud-topleft">
+    <div class="hud-label">SCORE</div>
+    <div class="score-row"><span id="score-val">0</span><span id="best-hud">BEST 0</span></div>
+    <div class="combo-row">
+      <span id="mult-val">x1.0</span>
+      <div class="combo-bar"><div id="combo-fill"></div></div>
     </div>
-    <div data-page-node-id="oAbkKa9gDXadsbLRnmkZzU" id="hp-row"></div>
+    <div id="hp-row"></div>
   </div>
 
-  <div data-page-node-id="FgFnZiMyRZhD2mLEVvSAyV" class="hud-topcenter">
-    <div data-page-node-id="7EN91RW3nm4ZpR1xVKmiji" class="timer-box">
-      <span data-page-node-id="5T6rQRMUuItQWHLFiryG2e" id="timer-val"><!--pnid:lXf1dYtG0GcUF1XhXFV0V7-->00:00</span>
-      <span data-page-node-id="cepYhLWAOJF94ywW73KWVR" id="tier-val"><!--pnid:0nuMlwbUAkahKIwnuVXP9Q-->SECTOR 1</span>
-      <span data-page-node-id="hfkiyBccFRMT9S9PW38C8D" id="level-pill"><!--pnid:Wvnhr8pjA7WXhmDsy7TNbl-->LV 1</span>
+  <div class="hud-topcenter">
+    <div class="timer-box">
+      <span id="timer-val">00:00</span>
+      <span id="tier-val">SECTOR 1</span>
+      <span id="level-pill">LV 1</span>
     </div>
-    <div data-page-node-id="CNgfpsqZ4Otqyu87nxksmX" class="hidden" id="boss-wrap">
-      <div data-page-node-id="UvG7j5f7k4MgJT9jj9Elwq" class="boss-head">
-        <span data-page-node-id="vgUCpFxtYmY275WsOzBtkS"><!--pnid:dIkciLHPCcc2GYVRsPnMQ3-->THE DEVOURER</span>
-        <div data-page-node-id="NebLu40f9E0LBxbGKwszz1" id="boss-nodes"><span data-page-node-id="oZ1gbowKj7ljNaKBJ9m5Ct" class="node-dot"></span><span data-page-node-id="gfoiSR7a0IDARdytSOYFB5" class="node-dot"></span><span data-page-node-id="34Ghq8bgsHCdc6o42RFJol" class="node-dot"></span><span data-page-node-id="ltNYTAr6udzVGsDi2Yyg5q" class="node-dot"></span></div>
+    <div class="hidden" id="boss-wrap">
+      <div class="boss-head">
+        <span>THE DEVOURER</span>
+        <div id="boss-nodes"><span class="node-dot"></span><span class="node-dot"></span><span class="node-dot"></span><span class="node-dot"></span></div>
       </div>
-      <div data-page-node-id="zgytiAo6t9KyLjOhzIatEq" class="boss-bar"><div data-page-node-id="31jYrhdyXX21L8UWeACfns" id="boss-fill"></div></div>
+      <div class="boss-bar"><div id="boss-fill"></div></div>
     </div>
   </div>
 
-  <div data-page-node-id="VUvEqK2b8pLSr4O21PA8g7" id="moon-tray">
-    <div data-page-node-id="DzoJQJ1hWQ2R0VXYMLpsTs" id="moons-pips"></div>
-    <div data-page-node-id="dLjS9pwM9OBcIyvaFtniid" class="dash-pill">
-      <span data-page-node-id="ex5X3oPNEWmAvlqy5HLzNb" id="dash-label"><!--pnid:o2HJqyROfzJoFY26nHDelq-->DASH READY</span>
-      <div data-page-node-id="FIuaOWEorJWMfrMxmpZyTX" class="dash-bar"><div data-page-node-id="CIFGdLQUYWGQFnSj8RHEsU" id="dash-fill"></div></div>
+  <div id="moon-tray">
+    <div id="moons-pips"></div>
+    <div class="dash-pill">
+      <span id="dash-label">DASH READY</span>
+      <div class="dash-bar"><div id="dash-fill"></div></div>
     </div>
   </div>
 </div>
-<div data-page-node-id="IzajUNS025u7dxUBh7PxVD" class="hidden" id="xp-wrap"><div data-page-node-id="7moofLgs2y22tSvGEh31VH" id="xp-fill"></div></div>
+<div class="hidden" id="xp-wrap"><div id="xp-fill"></div></div>
 
-<div data-page-node-id="OlcrqsLDZkzbnZ88MU5tmS" id="banner"><div data-page-node-id="ArSYGSTUWUvAmOKLOcTz7I" id="banner-title"></div><div data-page-node-id="iWldsjgFlVlzu4xSlZi8tD" id="banner-sub"></div></div>
-<div data-page-node-id="y8PhAJXXCLF9okJ8aeG0pN" class="hidden" id="hint"></div>
+<div id="banner"><div id="banner-title"></div><div id="banner-sub"></div></div>
+<div class="hidden" id="hint"></div>
 
-<!--pnid:13vETzAsfOUCoFSjHm7sXb--><!-- Touch UI -->
-<div data-page-node-id="qQD3ttMPpTZFycW7XNPd4l" id="touch-ui">
-  <div data-page-node-id="lhBlykZAXudvO6keHjVHMl" class="touch-btn" id="btn-pull"><!--pnid:A7UnYpfPPX6ggMqd6FPh9T-->PULL<br data-page-node-id="A51sqjO9t7dDt5xvCFuV1c"><!--pnid:tMrioH1iATndv2ZMV2ffcI-->&amp; HOLD</div>
-  <div data-page-node-id="ibsm31JHJ9fNHQKMlmUaxz" class="touch-btn" id="btn-dash"><!--pnid:oakG1HFjC0x7VSnMHLm2cT-->DASH</div>
+<!-- Touch UI -->
+<div id="touch-ui">
+  <div class="touch-btn" id="btn-pull">PULL<br>&amp; HOLD</div>
+  <div class="touch-btn" id="btn-dash">DASH</div>
 </div>
 
-<!--pnid:7AKHxtXNYef1ztc2cLI4Al--><!-- Title Screen -->
-<div data-page-node-id="znwu3gq1wIJD4jxBJKjx7A" class="overlay" id="title-screen">
-  <div data-page-node-id="iah5OwixWOw6MfBaFNbOgL" class="eyebrow"><!--pnid:xh17WahzlBb2LidfkzLZbz-->Gravity Slingshot Roguelite</div>
-  <div data-page-node-id="nOMkWvp1HbW9zoOet6Bu2j" class="logo"><!--pnid:DSMAgBuLd9T3YsTdkwMcte-->STARWELL</div>
-  <div data-page-node-id="ETXilJjnmVknCxRwML4mmV" class="tagline"><!--pnid:s0bmYg9MI8dVw2yAVoKxLc-->You are a newborn star. <b data-page-node-id="sk2PJRNmHz8fScXa6p3eKC"><!--pnid:XEWfVCrzQvsymFzk6T0SBm-->Pull asteroids</b><!--pnid:mVNVnnla1c1zcgszx2sIVZ--> into orbit, <b data-page-node-id="h098xzeQ0P9aSZ48PfPIMk"><!--pnid:tcvm2KgVzF5I3P6ozysZRF-->bend enemy bullets</b><!--pnid:7fVhdggQb5Gy7HDsI9eCOg--> into plasma moons, and <b data-page-node-id="l66EeRO3byPYGHCxWZmKeO"><!--pnid:Ruo5IAH4Y2GoijHc3JVvhI-->fling it all back</b><!--pnid:KjiIRPi0838YQSancWRB0c-->.</div>
+<!-- Title Screen -->
+<div class="overlay" id="title-screen">
+  <div class="eyebrow">Gravity Slingshot Roguelite</div>
+  <div class="logo">STARWELL</div>
+  <div class="tagline">You are a newborn star. <b>Pull asteroids</b> into orbit, <b>bend enemy bullets</b> into plasma moons, and <b>fling it all back</b>.</div>
 
-  <div data-page-node-id="fTHsXLGf7xKHJOXVMCudL2" class="controls-grid">
-    <div data-page-node-id="jC2B4Ts30ezzvXI8ME27RB" class="ctrl-card">
-      <div data-page-node-id="SRZp4GknpNMXD0KuI1Hnry" class="ctrl-key"><!--pnid:OKcuVVJ1TDxILht7doHBfi-->WASD / ARROWS</div>
-      <div data-page-node-id="A0HZEWD6dxjtkbTwQ67JpH" class="ctrl-title"><!--pnid:Mdjph9i4tUb8s4c7paqGmr-->Drift &amp; Steer</div>
-      <div data-page-node-id="DWRMobMGd21gVs9Yt9kyeK" class="ctrl-desc"><!--pnid:dMV5oWTT80JsSyxKBQ3KKW-->Glide around the sector. Collect cyan XP shards to ascend.</div>
+  <div class="controls-grid">
+    <div class="ctrl-card">
+      <div class="ctrl-key">WASD / ARROWS</div>
+      <div class="ctrl-title">Drift &amp; Steer</div>
+      <div class="ctrl-desc">Glide around the sector. Collect cyan XP shards to ascend.</div>
     </div>
-    <div data-page-node-id="6MC7bN3D0uNm0tHuxzpvxN" class="ctrl-card">
-      <div data-page-node-id="Yvh6gM68jBH1zuIJFqN5Mi" class="ctrl-key"><!--pnid:DNkJ4hMQyXvSbTmKQcy7ZH-->HOLD CLICK / SPACE</div>
-      <div data-page-node-id="AAmziKyFNuPdTkKUv5Zvmi" class="ctrl-title"><!--pnid:4MTuPdO5zr4ZBQA836dkTJ-->Gravity Well</div>
-      <div data-page-node-id="L8g1A4NctRa1iJ8G6WXO2e" class="ctrl-desc"><!--pnid:tVbiAqoJJT0MHbXVNotNue-->Pull rocks into moons &amp; bend enemy bullets into plasma.</div>
+    <div class="ctrl-card">
+      <div class="ctrl-key">HOLD CLICK / SPACE</div>
+      <div class="ctrl-title">Gravity Well</div>
+      <div class="ctrl-desc">Pull rocks into moons &amp; bend enemy bullets into plasma.</div>
     </div>
-    <div data-page-node-id="PnW4GeKgu7Qzw7V0eWsvhG" class="ctrl-card">
-      <div data-page-node-id="gHvqWMpee2ygco9otlQnq3" class="ctrl-key"><!--pnid:AfBKh9WgPIKfobbx9vjgXW-->RELEASE</div>
-      <div data-page-node-id="UUQsWQAXqVj6JEosQqgWSn" class="ctrl-title"><!--pnid:a7eNKkwG3yeCZklcmhmzSc-->Slingshot Fling</div>
-      <div data-page-node-id="OSJtiTJN1sd5pl57ZOP15S" class="ctrl-desc"><!--pnid:ILx6i9s3X3ppt7XuTdyjui-->Launch every moon toward your cursor. Spent rocks can be caught again.</div>
+    <div class="ctrl-card">
+      <div class="ctrl-key">RELEASE</div>
+      <div class="ctrl-title">Slingshot Fling</div>
+      <div class="ctrl-desc">Launch every moon toward your cursor. Spent rocks can be caught again.</div>
     </div>
-    <div data-page-node-id="jIM205B2lcTeVziiLe8Daf" class="ctrl-card">
-      <div data-page-node-id="X64RbyuTdzl3e2QMaAcudy" class="ctrl-key"><!--pnid:8FZP0xzmsKdzrfAVAkgUDR-->SHIFT / RIGHT CLICK</div>
-      <div data-page-node-id="Oe8RWEY8YaAA3wDaEObQ8H" class="ctrl-title"><!--pnid:mXJgysctlhsV9RikzEt8ii-->Phase Dash</div>
-      <div data-page-node-id="kaIfdtHj8h9OrFPbInX7VM" class="ctrl-desc"><!--pnid:LIoMF6bHzRrBui18EtiUWK-->Brief invulnerability. Vaporizes bullets you pass through.</div>
+    <div class="ctrl-card">
+      <div class="ctrl-key">SHIFT / RIGHT CLICK</div>
+      <div class="ctrl-title">Phase Dash</div>
+      <div class="ctrl-desc">Brief invulnerability. Vaporizes bullets you pass through.</div>
     </div>
   </div>
 
-  <button data-page-node-id="XbGQcEbtVVxnAyfQLsrqsL" class="btn-primary" id="btn-start"><!--pnid:tc64buKpqNA7LVJITu9lYU-->IGNITE STAR</button>
-  <div data-page-node-id="7ArCzTe4V5fwlyzVwZxuyP" class="best-strip">
-    <span data-page-node-id="6g41ZjrEiMqWjK0eg47AG5"><!--pnid:o7UFbSu6ZYdW65cg1TAnpf-->HIGH SCORE <b data-page-node-id="yrz00y72cEWYEXAmJHi5qO" id="title-best"><!--pnid:8dFzRgDA5AgHdcoZXXE6BF-->0</b></span>
-    <span data-page-node-id="gcXXlj0polmTv4NgrD91U7"><!--pnid:gN9SyKALcf2UuRaaao8jg6-->RUNS <b data-page-node-id="5eSmsK3SBmRRpcGeqEh3iT" id="title-runs"><!--pnid:0dJMwR2zbBa2oTZ7MkwnIP-->0</b></span>
+  <button class="btn-primary" id="btn-start">IGNITE STAR</button>
+  <div class="best-strip">
+    <span>HIGH SCORE <b id="title-best">0</b></span>
+    <span>RUNS <b id="title-runs">0</b></span>
   </div>
-  <div data-page-node-id="I4e0luKZeULfcSlJYeRM2G" class="tip-line"><!--pnid:BOxhKG1BrDgKsOlL2zYgQN-->Pro tip: <em data-page-node-id="dVgRaHpeqi1l3dPhvCYIh4"><!--pnid:CX9PRkigEM28i1QHRDQYoX-->Black holes</em><!--pnid:dGfaYPgeKEzQIGMnaVUv5c--> pull in asteroids. Fling extra rocks into one to overload it into a <em data-page-node-id="pUSMbgJuJctfcKATzMJav2"><!--pnid:Cvk43Ga9xLCnk2t1URATso-->supernova</em><!--pnid:S9TM6bcsvxqojZ739E5Jmi-->. Press <b data-page-node-id="e7XXExNVTym2WOnuWsejZF"><!--pnid:2I3YwrtgPSV0ErkR6MvE9E-->E</b><!--pnid:jJWWyphO3AgujpCNHaDEaN--> to fling without releasing pull.</div>
+  <div class="tip-line">Pro tip: <em>Black holes</em> pull in asteroids. Fling extra rocks into one to overload it into a <em>supernova</em>. Press <b>E</b> to fling without releasing pull.</div>
 </div>
 
-<!--pnid:TKysVX21QUFG9e9HUa7hfD--><!-- Upgrade Screen -->
-<div data-page-node-id="FMAbzY6DtzkAmGj9ye1C1O" class="overlay hidden" id="upgrade-screen">
-  <div data-page-node-id="HJf54qELrZHjLuPPGxVyjK" id="upgrade-title"><!--pnid:Vl1BMQ2sTAnytMiyi5kFZQ-->STELLAR ASCENSION</div>
-  <div data-page-node-id="Aaw95DqVKjAn1yLYIZeaRQ" id="upgrade-sub"><!--pnid:vym2yMF9yQIAmuJEAXaHjq-->CHOOSE ONE EVOLUTION &nbsp;·&nbsp; PRESS 1, 2 OR 3</div>
-  <div data-page-node-id="qnZG5zw28qrMP9Bnp7YxzA" id="cards"></div>
+<!-- Upgrade Screen -->
+<div class="overlay hidden" id="upgrade-screen">
+  <div id="upgrade-title">STELLAR ASCENSION</div>
+  <div id="upgrade-sub">CHOOSE ONE EVOLUTION &nbsp;·&nbsp; PRESS 1, 2 OR 3</div>
+  <div id="cards"></div>
 </div>
 
-<!--pnid:mbbHpQgiKl9XgFXmcl6VP1--><!-- Pause Screen -->
-<div data-page-node-id="QeHsT3dUAK2Co6W2jy6p33" class="overlay hidden" id="pause-screen">
-  <div data-page-node-id="R7gXcLtkEOjmoTQCVdzEqy" class="modal glass">
-    <h2 data-page-node-id="aAzD9X6jNwI4UDieMm1jJl"><!--pnid:lkhcZsfMQBcBAseKtS0uIt-->PAUSED</h2>
-    <div data-page-node-id="LURNloFuyHcTMUfxmItYYw" class="sub"><!--pnid:pvIr5qyou0Cdn6Yb0QkjhZ-->The star holds its breath.</div>
-    <div data-page-node-id="tsCFu7WXJmbM34mdoc2TxO" class="stats-grid" id="pause-stats"></div>
-    <div data-page-node-id="eaB5iJ068fk16pTCsG9Pkv" class="modal-btns">
-      <button data-page-node-id="59Qy0vePHb2CcB2gtH6sTd" class="btn-primary" id="btn-resume"><!--pnid:UIjJuommyBM4nlQPTY2mPo-->RESUME</button>
-      <button data-page-node-id="bfB8RjkrGHfipdgbwi9LPD" class="btn-secondary" id="btn-restart-pause"><!--pnid:m9KLGexm6YcBUtCNumszd8-->RESTART</button>
-      <button data-page-node-id="NRWDBU7Dv92KOSscOMfm8H" class="btn-secondary" id="btn-menu-pause"><!--pnid:uoZuhs3qEoRPfCsRSkdUIf-->MENU</button>
+<!-- Pause Screen -->
+<div class="overlay hidden" id="pause-screen">
+  <div class="modal glass">
+    <h2>PAUSED</h2>
+    <div class="sub">The star holds its breath.</div>
+    <div class="stats-grid" id="pause-stats"></div>
+    <div class="modal-btns">
+      <button class="btn-primary" id="btn-resume">RESUME</button>
+      <button class="btn-secondary" id="btn-restart-pause">RESTART</button>
+      <button class="btn-secondary" id="btn-menu-pause">MENU</button>
     </div>
-    <div data-page-node-id="rQ4MMwevTQkLDoyQT1D97g" class="tip-line"><!--pnid:qidH4MjkbKtJnMux8mJI2D-->Move: <b data-page-node-id="hmY4grcVTjwtnqtYOlhykS"><!--pnid:3TBQlAMEpEL7OguZZ6ll3E-->WASD</b><!--pnid:PutKHrekYKuLNg9Wyjfkw9--> · Pull: <b data-page-node-id="AMq9kWaQg5xBpCJ4kBYiZO"><!--pnid:qrWEgdlB598XgqvP8HZ6My-->Hold Click / Space</b><!--pnid:TynS9PzcOC1morz2sOqFwq--> · Fling: <b data-page-node-id="ZAeK5vMuEohjlbKVQAMzW5"><!--pnid:8qVnikOewCIRz3CrEJQL5f-->Release / E</b><!--pnid:Uqslc08QOdFntKWzaf6Lye--> · Dash: <b data-page-node-id="ncHITNCpn7UVkO1DsdUjBd"><!--pnid:obek3oxt7VCSvfU78Sq4JF-->Shift / Right Click</b><!--pnid:V51qXwieRw7eYJLCSVXmcJ--> · Mute: <b data-page-node-id="dr2tGp35By0N2r0HtHGOi2"><!--pnid:PK3apM8mXZxiuqq3mO89Np-->M</b></div>
-  </div>
-</div>
-
-<!--pnid:T6ACk39tqAqp3NMkwF8mWp--><!-- Game Over Screen -->
-<div data-page-node-id="AhNUZ10ewuEvdgGcEhTvVj" class="overlay hidden" id="gameover-screen">
-  <div data-page-node-id="8CzQfTfTA3AWokuuD3jdmn" class="modal glass">
-    <div data-page-node-id="Ez3SyG83LaQCFZwPFgZrGn" class="go-rank" id="go-rank"><!--pnid:NM5MmqQIfAIbNXo50E2DlJ-->DWARF STAR</div>
-    <div data-page-node-id="wykznzqfnPV5p3OQJDFc5u" class="hud-label" style="margin-bottom:4px"><!--pnid:J4jjK4TAQ68hwIbWVIMqTU-->FINAL SCORE</div>
-    <div data-page-node-id="i9nNp1PN8YNwSgs7IKOyif" id="go-score"><!--pnid:Bmo8BQf1DEUcd1HODQW7Z5-->0</div>
-    <div data-page-node-id="6yPSfRhS6ZsQ3P9E8Hx0Gu" id="go-newbest" style="display:none"><!--pnid:jRY7vK0jOqIXphiruZygFi-->NEW HIGH SCORE</div>
-    <div data-page-node-id="POTHJF1eAYjUzkTKhIEKc3" class="stats-grid">
-      <div data-page-node-id="nXQm89QJyD6QtpeCEd1hm4" class="stat-cell"><div data-page-node-id="xbWoWIAVf6CTCqzr0z3Bss" class="stat-val" id="go-best"><!--pnid:UxO62dWuRv2yUUj4rJt88f-->0</div><div data-page-node-id="zplBzBWoDiLtpkPlFp8HCO" class="stat-lbl"><!--pnid:tPBXQRLFRrzFEH1ehsAsAx-->BEST</div></div>
-      <div data-page-node-id="XY0sIQ6NSd9ZzfDMVAZhrB" class="stat-cell"><div data-page-node-id="qwWXi9BQWyYjeRiQXmOyKZ" class="stat-val" id="go-time"><!--pnid:2TLRi2n4LRQD84CmmmEGoS-->0:00</div><div data-page-node-id="fNb0RwoqZJagHoC7GcEYl9" class="stat-lbl"><!--pnid:69rWBPNFJ667ldqYq80NGU-->SURVIVED</div></div>
-      <div data-page-node-id="OYSj3dyn1ANxeCU08XKiBY" class="stat-cell"><div data-page-node-id="r6WaJ0qKG2oA4YToJZxpyF" class="stat-val" id="go-level"><!--pnid:1R5QuwexkMGzweZbBmg7yA-->1</div><div data-page-node-id="tpZVKZpGkCWI0FygWV9OVr" class="stat-lbl"><!--pnid:lR6Uh1zabwfNLToYy3u4hh-->LEVEL</div></div>
-      <div data-page-node-id="p3e7nPWKh8mszEJdkQpreP" class="stat-cell"><div data-page-node-id="ux02j7WACZyMJ5261F9yjB" class="stat-val" id="go-kills"><!--pnid:iBahjhtxVvsOA3XnJ3sAi6-->0</div><div data-page-node-id="TfnlHMQruBC4gLnqHpdXJE" class="stat-lbl"><!--pnid:2DatZF9A0XC550BCd18WHT-->KILLS</div></div>
-      <div data-page-node-id="XkVWJJKXXUkJ79HCu7iXDR" class="stat-cell"><div data-page-node-id="s6UZ0MUvyFoti64MrN9sXU" class="stat-val" id="go-mult"><!--pnid:om0jiSPb9K3KQ0GLcFh5aA-->x1.0</div><div data-page-node-id="NdPKB7SbMBi2yFddlB4TId" class="stat-lbl"><!--pnid:MzLQBcoJDHfN215Fs9oPqS-->MAX COMBO</div></div>
-      <div data-page-node-id="Er0sce0tL1eDlZliZyM0oR" class="stat-cell"><div data-page-node-id="laBSwXnrpDElbwebBWBK0h" class="stat-val" id="go-bullets"><!--pnid:F8axw2at7EcfzdWzQMEdbN-->0</div><div data-page-node-id="lhqXRBCyoNutawaFpjDQHm" class="stat-lbl"><!--pnid:4I168C35PC0FKgenAopzli-->BULLETS BENT</div></div>
-    </div>
-    <div data-page-node-id="kfTyC0hDkyYY08BClSe46i" class="modal-btns">
-      <button data-page-node-id="IOnKkN2lzuUbicGK1XliGD" class="btn-primary" id="btn-again"><!--pnid:S6S9EhJ6wubiWpdntrX4FZ-->BURN AGAIN</button>
-      <button data-page-node-id="9kDCP9cDWCLB8HBj3fbD7V" class="btn-secondary" id="btn-menu-go"><!--pnid:X06MtxnwLTYSlLHLPztUWS-->MENU</button>
-    </div>
-    <div data-page-node-id="YdHpCI9DvFLu5xgXReZzmu" class="tip-line"><!--pnid:aBqEjjAhweGpGWyXoILG5A-->Press <b data-page-node-id="cVpr2P30X4ZAhdyo8IuXXu"><!--pnid:DfO7rSMQHZndFYKskqgJhY-->Enter</b><!--pnid:0FgZRzxIe822lW6qzX0ClV--> or <b data-page-node-id="YH4vHkM0pLyHrHc7LsV0R6"><!--pnid:fQMCpZuXvVLKUm5FO2npx3-->R</b><!--pnid:t0L8plnOlpjwnxzcLhDtim--> to ignite again.</div>
+    <div class="tip-line">Move: <b>WASD</b> · Pull: <b>Hold Click / Space</b> · Fling: <b>Release / E</b> · Dash: <b>Shift / Right Click</b> · Mute: <b>M</b></div>
   </div>
 </div>
 
-<script data-page-node-id="QwV0woDKRibMYDyroTNnvM" data-pnid-children="JE0OXGE2fW75uYKFvIMejM">
+<!-- Game Over Screen -->
+<div class="overlay hidden" id="gameover-screen">
+  <div class="modal glass">
+    <div class="go-rank" id="go-rank">DWARF STAR</div>
+    <div class="hud-label" style="margin-bottom:4px">FINAL SCORE</div>
+    <div id="go-score">0</div>
+    <div id="go-newbest" style="display:none">NEW HIGH SCORE</div>
+    <div class="stats-grid">
+      <div class="stat-cell"><div class="stat-val" id="go-best">0</div><div class="stat-lbl">BEST</div></div>
+      <div class="stat-cell"><div class="stat-val" id="go-time">0:00</div><div class="stat-lbl">SURVIVED</div></div>
+      <div class="stat-cell"><div class="stat-val" id="go-level">1</div><div class="stat-lbl">LEVEL</div></div>
+      <div class="stat-cell"><div class="stat-val" id="go-kills">0</div><div class="stat-lbl">KILLS</div></div>
+      <div class="stat-cell"><div class="stat-val" id="go-mult">x1.0</div><div class="stat-lbl">MAX COMBO</div></div>
+      <div class="stat-cell"><div class="stat-val" id="go-bullets">0</div><div class="stat-lbl">BULLETS BENT</div></div>
+    </div>
+    <div class="modal-btns">
+      <button class="btn-primary" id="btn-again">BURN AGAIN</button>
+      <button class="btn-secondary" id="btn-menu-go">MENU</button>
+    </div>
+    <div class="tip-line">Press <b>Enter</b> or <b>R</b> to ignite again.</div>
+  </div>
+</div>
+
+<script>
 (() => {
   'use strict';
 

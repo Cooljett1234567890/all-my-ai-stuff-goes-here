@@ -1,0 +1,37 @@
+name: Starwell CI
+
+on:
+  push:
+    paths:
+      - 'school-html-games/starwell/**'
+      - '.github/workflows/starwell-ci.yml'
+  pull_request:
+    paths:
+      - 'school-html-games/starwell/**'
+      - '.github/workflows/starwell-ci.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: school-html-games/starwell
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install headless browser
+        run: npm install --no-save --no-package-lock puppeteer@24
+
+      - name: Headless offline smoke test
+        run: node tests/smoke.mjs
