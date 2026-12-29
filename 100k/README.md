@@ -5,6 +5,8 @@ Build a base, fend off AI raiders, grow your fake playerbase, order real PC hard
 
 Zero build step, zero external libraries, zero CDN, zero images — pure Canvas 2D shapes, emoji, and classic `<script>` tags. Double-click `index.html` to play directly from `file://`.
 
+**[Play live on GitHub Pages](https://cooljett1234567890.github.io/all-my-ai-stuff-goes-here/100k/)**
+
 ## How to Play
 - **Build (`1`–`6`, Left-click / Right-click or `X`):** Place Walls, Barrels, Traps, Turrets (CPU-capped), Bedrock Vaults, and Loot Farms within your RAM block cap.
 - **Defend:** Rushers, Tunnelers (ignore traps), and night-only Sneaks (avoid turret range) A* pathfind to your barrels, steal loot, and try to escape. Killing a raider returns its carried loot.

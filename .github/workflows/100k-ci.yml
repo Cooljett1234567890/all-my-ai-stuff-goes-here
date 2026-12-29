@@ -1,0 +1,37 @@
+name: 100K CI
+
+on:
+  push:
+    paths:
+      - '100k/**'
+      - '.github/workflows/100k-ci.yml'
+  pull_request:
+    paths:
+      - '100k/**'
+      - '.github/workflows/100k-ci.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: 100k
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install headless browser
+        run: npm install --no-save --no-package-lock puppeteer@24
+
+      - name: Headless smoke test
+        run: node tests/smoke.mjs

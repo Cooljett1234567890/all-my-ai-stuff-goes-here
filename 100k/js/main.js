@@ -172,24 +172,16 @@
       var key = e.key;
       var lower = key.length === 1 ? key.toLowerCase() : key.toLowerCase();
 
-      // Always allow Escape to close Amazon modal
+      // Always allow Escape to close Amazon modal or abort the PC install minigame
       if (key === "Escape") {
         if (typeof G.isAmazonOpen === "function" && G.isAmazonOpen()) {
           G.closeAmazonModal();
           e.preventDefault();
+        } else if (state.install && typeof G.abortInstallMinigame === "function") {
+          G.abortInstallMinigame(state);
+          e.preventDefault();
         }
         return;
-      }
-
-      // Track movement keys
-      keys[lower] = true;
-      if (
-        key === "ArrowUp" ||
-        key === "ArrowDown" ||
-        key === "ArrowLeft" ||
-        key === "ArrowRight"
-      ) {
-        e.preventDefault();
       }
 
       // Ignore hotkeys if typing in a text input
@@ -221,6 +213,17 @@
       }
 
       if (isModalOpen()) return;
+
+      // Track movement keys only when gameplay input is active
+      keys[lower] = true;
+      if (
+        key === "ArrowUp" ||
+        key === "ArrowDown" ||
+        key === "ArrowLeft" ||
+        key === "ArrowRight"
+      ) {
+        e.preventDefault();
+      }
 
       if (lower === "f") {
         state.speed = state.speed === 1 ? 2 : 1;
