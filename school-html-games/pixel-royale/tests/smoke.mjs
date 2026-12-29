@@ -57,11 +57,13 @@ async function main() {
 
     await page.goto(`${base}/index.html`, { waitUntil: "load", timeout: 20000 });
     await page.waitForFunction(() => window.PR && window.PR.G, { timeout: 15000 });
-    await page.evaluate(() => document.getElementById("btn-sound").click());
-    await new Promise((r) => setTimeout(r, 200));
     const boot = await page.evaluate(() => ({ mode: PR.G.mode, muted: Sound.muted }));
     assert(boot.mode === "menu", `expected menu mode, got ${boot.mode}`);
     assert(boot.muted === false, "muted default should be false when localStorage throws");
+    await page.evaluate(() => document.getElementById("btn-sound").click());
+    await new Promise((r) => setTimeout(r, 200));
+    const toggled = await page.evaluate(() => Sound.muted);
+    assert(toggled === true, "mute toggle failed when localStorage throws");
 
     await page.evaluate(() => { PR.start("easy"); PR.deploy(); });
     await page.waitForFunction(() => PR.G.mode === "playing" && PR.G.player && PR.G.player.state === "ground", { timeout: 15000 });

@@ -1,0 +1,39 @@
+name: FreeSum Modpacks CI
+
+on:
+  push:
+    paths:
+      - 'freesm-funny-modpacks/**'
+      - '.github/workflows/freesm-ci.yml'
+  pull_request:
+    paths:
+      - 'freesm-funny-modpacks/**'
+      - '.github/workflows/freesm-ci.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: freesm-funny-modpacks
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build modpacks from Modrinth
+        run: python3 build_modpacks.py build
+      - name: Verify built zips
+        run: python3 verify.py --zips-only
+      - name: Upload modpack zips
+        uses: actions/upload-artifact@v4
+        with:
+          name: freesm-funny-modpacks
+          path: freesm-funny-modpacks/dist/*.zip
+          if-no-files-found: error
+          retention-days: 14

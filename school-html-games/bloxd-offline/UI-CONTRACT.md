@@ -71,7 +71,7 @@ JS may create top-level layout; overlays toggle the `hidden` attribute.
   <div id="online-browser" class="overlay hidden">
     <div class="panel wide">
       <h2>Online — P2P Rooms</h2>
-      <p class="blurb">Same Wi-Fi? Rooms appear instantly. Otherwise swap a Room Code.</p>
+      <p class="blurb">Same browser? Open a second tab and rooms appear instantly. Otherwise swap invite codes.</p>
       <div class="two-col">
         <div>
           <div class="subhead">Local rooms</div>

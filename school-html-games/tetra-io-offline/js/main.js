@@ -680,7 +680,7 @@
       btn.dataset.action = a.id;
       btn.textContent = Tetra.prettyKey(input.codeFor(a.id));
       if (a.id === 'undo' || a.id === 'redo') {
-        btn.textContent = (a.id === 'undo' ? 'CTRL+' : 'CTRL+') + btn.textContent;
+        btn.textContent = 'CTRL+' + btn.textContent;
       }
 
       btn.addEventListener('click', function () {

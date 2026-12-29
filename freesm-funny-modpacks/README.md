@@ -8,14 +8,13 @@ built on **Minecraft 1.21.1 + Fabric**, with a full performance stack and a 2 GB
 | **LaughCraft Survival** | Survival | 50 | 2048 MB | Funny but still survivable: screaming revenge animals, petting everything, poop, ragdolls, lucky blocks, grappling hooks, meme splash text, cat ears, silly food, random mob sizes. |
 | **ChaosLab Creative** | Creative / messing around | 58 | 2048 MB | Maximum chaos: Chaos Mod events every 30s, nukes, orbital strikes, portal gun, guns, resize anything, TNT arrows, bedrock-breaking TNT, ragdolls, random crafting, confetti, cursed features, and a mod that runs bytecode from books. |
 
-Both are already installed in FreeSum at
-`~/.local/share/FreesmLauncher/instances/` and also exported as importable zips in `dist/`.
+Building produces importable zips in `dist/` (the CI workflow uploads them as build artifacts). `build_modpacks.py build` also copies them into `~/.local/share/FreesmLauncher/instances/` when FreeSum is installed locally.
 
 ## Install / launch
 
-1. **Already on this machine:** restart FreeSum (or Refresh the instance list) - both packs appear.
-2. **Import elsewhere:** FreeSum -> *Add Instance* -> *Import from zip* -> pick
-   `dist/LaughCraft-Survival.zip` or `dist/ChaosLab-Creative.zip`.
+1. **Import the zips:** FreeSum -> *Add Instance* -> *Import from zip* -> pick
+   `dist/LaughCraft-Survival.zip` or `dist/ChaosLab-Creative.zip` (or download them from a CI run's artifacts).
+2. **If already deployed locally:** restart FreeSum (or Refresh the instance list) and both packs appear.
 3. **Java:** Minecraft 1.21.1 needs **Java 21**. FreeSum's Automatic Java downloads it.
 4. **Account:** use an **Offline** account (any username). After the first launch downloads
    the game files, no internet is needed.

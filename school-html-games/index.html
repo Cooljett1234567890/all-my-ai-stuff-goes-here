@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>School HTML Games — Arcade Hub</title>
+<style>
+  :root {
+    --bg: #101218;
+    --panel: #181b24;
+    --panel-hover: #202433;
+    --line: #2b3040;
+    --text: #e6e9f2;
+    --muted: #9aa3b8;
+    --accent: #7aa2f7;
+    --accent-2: #9ece6a;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: radial-gradient(1100px 600px at 15% -10%, #1c2338 0%, var(--bg) 55%) fixed, var(--bg);
+    color: var(--text);
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.5;
+    min-height: 100vh;
+  }
+  main { max-width: 1040px; margin: 0 auto; padding: 40px 20px 56px; }
+  header { margin-bottom: 28px; }
+  .eyebrow { color: var(--accent-2); font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; margin: 0 0 8px; }
+  h1 { font-size: clamp(28px, 4vw, 42px); line-height: 1.15; margin: 0 0 10px; letter-spacing: -0.02em; }
+  header p { color: var(--muted); max-width: 70ch; margin: 0; font-size: 15px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; margin-top: 24px; }
+  .card {
+    display: flex; flex-direction: column; gap: 8px;
+    background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
+    padding: 16px 16px 14px; color: inherit; text-decoration: none;
+    transition: transform 0.12s ease, background 0.12s ease, border-color 0.12s ease;
+  }
+  .card:hover, .card:focus-visible { background: var(--panel-hover); border-color: var(--accent); transform: translateY(-2px); outline: none; }
+  .card-top { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+  .card h2 { margin: 0; font-size: 17px; letter-spacing: -0.01em; }
+  .tag { flex: 0 0 auto; font-size: 11px; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 2px 8px; }
+  .card p { margin: 0; color: var(--muted); font-size: 13.5px; }
+  .play { margin-top: auto; padding-top: 6px; color: var(--accent); font-size: 13px; font-weight: 600; }
+  .card:hover .play, .card:focus-visible .play { color: var(--accent-2); }
+  footer { margin-top: 30px; color: var(--muted); font-size: 12.5px; border-top: 1px solid var(--line); padding-top: 14px; }
+  footer code { color: var(--text); }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <p class="eyebrow">Arcade hub</p>
+    <h1>School HTML Games</h1>
+    <p>Ten playable originals and offline ports, all static HTML — no build step, no accounts, no external assets. Pick a game and play in the browser.</p>
+  </header>
+
+  <section class="grid" aria-label="Games">
+    <a class="card" href="../100k/">
+      <div class="card-top"><h2>100k</h2><span class="tag">Tycoon</span></div>
+      <p>PC-building tycoon with bedroom upgrades, base defense, A* raiders, and a 6-step install minigame.</p>
+      <span class="play">Play →</span>
+    </a>
+    <a class="card" href="../sunslice/">
+      <div class="card-top"><h2>Sunslice</h2><span class="tag">Roguelike</span></div>
+      <p>Wave-survival roguelike with seven relics, bosses, upgrades, and bullet-time.</p>
+      <span class="play">Play →</span>
+    </a>
+    <a class="card" href="./starwell/">
+      <div class="card-top"><h2>Starwell</h2><span class="tag">Roguelite</span></div>
+      <p>Gravity-slingshot roguelite with orbit/fling combat, bosses, upgrades, radar, and touch joystick.</p>
+      <span class="play">Play →</span>
+    </a>
+    <a class="card" href="./pixel-royale/">
+      <div class="card-top"><h2>Pixel Royale</h2><span class="tag">Battle royale</span></div>
+      <p>Single-file 2D Canvas battle royale with bots, weapons, loot, and a shrinking zone.</p>
+      <span class="play">Play →</span>
+    </a>
+    <a class="card" href="./bloxd-offline/">
+      <div class="card-top"><h2>Bloxd Offline</h2><span class="tag">3D voxel</span></div>
+      <p>Three.js voxel engine with Bedwars, BloxdHop parkour, Peaceful Sandbox, bots, and same-browser rooms.</p>
+      <span class="play">Play →</span>
+    </a>
+    <a class="card" href="./bitlife-offline/">
+      <div class="card-top"><h2>BitLife Offline</h2><span class="tag">Life sim</span></div>
+      <p>Text life simulator with careers, education, relationships, random events, and multiple endings.</p>
+      <span class="play">Play →</span>
+    </a>
+    <a class="card" href="./geoexplorer-offline/">
+      <div class="card-top"><h2>GeoExplorer Offline</h2><span class="tag">Geography</span></div>
+      <p>GeoGuessr-style game with 91 locations, three modes, panoramas, and minimap scoring.</p>
+      <span class="play">Play →</span>
+    </a>
+    <a class="card" href="./roys-pizzeria-offline/">
+      <div class="card-top"><h2>Roy's Pizzeria Offline</h2><span class="tag">Time management</span></div>
+      <p>Four-station pizzeria rush with orders, upgrades, and a 12-day progression arc.</p>
+      <span class="play">Play →</span>
+    </a>
+    <a class="card" href="./tetra-io-offline/">
+      <div class="card-top"><h2>Tetra IO Offline</h2><span class="tag">Puzzle</span></div>
+      <p>TETR.IO-style stacker with SRS kicks, T-Spin detection, 40L, Blitz, Zen, and undo/redo.</p>
+      <span class="play">Play →</span>
+    </a>
+    <a class="card" href="./tic-tac-toe/">
+      <div class="card-top"><h2>Tic-Tac-Toe</h2><span class="tag">Board game</span></div>
+      <p>3D Three.js tic-tac-toe with minimax AI, bloom effects, and score tracking.</p>
+      <span class="play">Play →</span>
+    </a>
+  </section>
+
+  <footer>
+    Every entry is self-contained and runs from GitHub Pages or straight from disk. The old <code>bad/</code> third-party dump and duplicate copies were removed; this folder is the curated entry point.
+  </footer>
+</main>
+</body>
+</html>

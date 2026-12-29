@@ -128,27 +128,30 @@ def check_zip(zip_path: Path):
 
 
 def main():
+    zips_only = "--zips-only" in sys.argv[1:]
     results = []
     for zip_path in sorted(b.DIST.glob("*.zip")):
         results.append(check_zip(zip_path))
 
-    # deployed instances must exist in FreeSum and match the build folder exactly
+    # Optional: deployed instances must exist in FreeSum and match the build folder.
+    # --zips-only decouples verification from the local launcher deployment (CI).
     inst_root = Path.home() / ".local/share/FreesmLauncher/instances"
     deployed = []
-    for name in b.PACKS:
-        d = inst_root / name
-        built = b.BUILD / name / "minecraft/mods"
-        dm = d / "minecraft/mods"
-        ok, extra = False, []
-        if d.exists() and built.exists() and dm.exists():
-            def digest(folder):
-                return {p.name: hashlib.sha1(p.read_bytes()).hexdigest()
-                        for p in folder.glob("*.jar")}
-            bd, dd = digest(built), digest(dm)
-            # every built jar must be deployed with the same hash; user extras are fine
-            ok = all(dd.get(n) == h for n, h in bd.items())
-            extra = sorted(set(dd) - set(bd))
-        deployed.append((name, d.exists() and ok, len(list(dm.glob("*.jar"))) if dm.exists() else 0, extra))
+    if not zips_only:
+        for name in b.PACKS:
+            d = inst_root / name
+            built = b.BUILD / name / "minecraft/mods"
+            dm = d / "minecraft/mods"
+            ok, extra = False, []
+            if d.exists() and built.exists() and dm.exists():
+                def digest(folder):
+                    return {p.name: hashlib.sha1(p.read_bytes()).hexdigest()
+                            for p in folder.glob("*.jar")}
+                bd, dd = digest(built), digest(dm)
+                # every built jar must be deployed with the same hash; user extras are fine
+                ok = all(dd.get(n) == h for n, h in bd.items())
+                extra = sorted(set(dd) - set(bd))
+            deployed.append((name, d.exists() and ok, len(list(dm.glob("*.jar"))) if dm.exists() else 0, extra))
 
     for r in results:
         print(f"\n{'PASS' if r['ok'] else 'FAIL'}  {r['zip']}  ({r['mods']} jars)")
@@ -156,13 +159,14 @@ def main():
             print("   ERROR:", e)
         for w in r["warnings"]:
             print("   warn:", w)
-    print("\nDeployed to FreeSum:")
-    for name, exists, n, extra in deployed:
-        print(f"  {'OK ' if exists else 'MISSING'} {name}: {n} jars in {inst_root/name}")
-        if extra:
-            print(f"       user-added extras kept: {', '.join(extra)}")
+    if not zips_only:
+        print("\nDeployed to FreeSum:")
+        for name, exists, n, extra in deployed:
+            print(f"  {'OK ' if exists else 'MISSING'} {name}: {n} jars in {inst_root/name}")
+            if extra:
+                print(f"       user-added extras kept: {', '.join(extra)}")
 
-    ok = all(r["ok"] for r in results) and all(e for _, e, _, _ in deployed)
+    ok = bool(results) and all(r["ok"] for r in results) and (zips_only or all(e for _, e, _, _ in deployed))
     print("\nOVERALL:", "PASS" if ok else "FAIL")
     return 0 if ok else 1
 

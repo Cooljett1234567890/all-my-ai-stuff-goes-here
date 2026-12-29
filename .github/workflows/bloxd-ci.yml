@@ -1,0 +1,34 @@
+name: Bloxd Offline CI
+
+on:
+  push:
+    paths:
+      - 'school-html-games/bloxd-offline/**'
+      - '.github/workflows/bloxd-ci.yml'
+  pull_request:
+    paths:
+      - 'school-html-games/bloxd-offline/**'
+      - '.github/workflows/bloxd-ci.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: school-html-games/bloxd-offline
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: npm install --no-save --no-package-lock playwright@1.49.1
+      - run: npx playwright install --with-deps chromium
+      - name: Offline Bedwars smoke
+        run: node test/run_real.js /tmp/bloxd-real.png
+      - name: Modes and two-tab room sync
+        run: node test/run_modes.js

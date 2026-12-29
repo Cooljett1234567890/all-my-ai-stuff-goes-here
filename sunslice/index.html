@@ -3062,6 +3062,15 @@
     requestAnimationFrame(loop);
   }
 
+  // Debug / test hook (not used by gameplay itself)
+  window.__SUNSLICE__ = {
+    start: resetRun,
+    relicPicker: openRelicPicker,
+    chooseRelic: chooseRelic,
+    endGame: endGame,
+    state: () => ({ mode, wave, score, kills, relics: Object.assign({}, relics), hp: player.hp }),
+  };
+
   // Initialize title state
   document.getElementById('best-val').textContent = bestScore > 0 ? bestScore.toLocaleString() : '—';
   buildPillarsForWave(1);
