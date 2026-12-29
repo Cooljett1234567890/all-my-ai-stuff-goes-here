@@ -1,0 +1,30 @@
+name: Pixel Royale CI
+
+on:
+  push:
+    paths:
+      - 'school-html-games/pixel-royale/**'
+      - '.github/workflows/pixel-royale-ci.yml'
+  pull_request:
+    paths:
+      - 'school-html-games/pixel-royale/**'
+      - '.github/workflows/pixel-royale-ci.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: school-html-games/pixel-royale
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: npm install --no-save --no-package-lock puppeteer@24
+      - run: node tests/smoke.mjs

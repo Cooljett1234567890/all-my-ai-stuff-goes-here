@@ -206,3 +206,66 @@ Accessibility: visible `:focus-visible` rings, `aria-live="polite"` on feed, rea
 - Deterministic: same seed + same choices → same life.
 - Self-test: `node tools/selftest.js` must pass after your changes (it loads the js/ files in a fake
   window and simulates 40 full lives, validating no exceptions and sane ranges).
+
+## Engine API (exported on window.BitSim.engine)
+
+- `NAMES`
+- `PLACES`
+- `MAJORS`
+- `RIBBONS`
+- `EVENTS`
+- `CAREERS`
+- `HOUSES`
+- `CARS`
+- `CRIMES`
+- `PETS`
+- `ACTIVITIES`
+- `CURRENCY`
+- `saveSlots`
+- `newGame`
+- `rng`
+- `randInt`
+- `pick`
+- `chance`
+- `log`
+- `ageUp`
+- `rollEvent`
+- `applyChoice`
+- `netWorth`
+- `annualFinances`
+- `currency`
+- `fmtMoney`
+- `careerOffers`
+- `applyForJob`
+- `workHarder`
+- `studyHarder`
+- `askRaise`
+- `slackOff`
+- `retire`
+- `gym`
+- `library`
+- `meditate`
+- `doctor`
+- `surgery`
+- `salon`
+- `walk`
+- `vacation`
+- `charity`
+- `lottery`
+- `casinoHand`
+- `crime`
+- `relationshipActions`
+- `adoptPet`
+- `propose`
+- `breakup`
+- `buyHouse`
+- `sellHouse`
+- `buyCar`
+- `sellCar`
+- `invest`
+- `withdraw`
+- `deathCheck`
+- `earnRibbons`
+- `epitaph`
+- `serialize`
+- `deserialize`

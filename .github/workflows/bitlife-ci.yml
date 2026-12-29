@@ -1,0 +1,34 @@
+name: BitLife CI
+
+on:
+  push:
+    paths:
+      - 'school-html-games/bitlife-offline/**'
+      - '.github/workflows/bitlife-ci.yml'
+  pull_request:
+    paths:
+      - 'school-html-games/bitlife-offline/**'
+      - '.github/workflows/bitlife-ci.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  selftest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: school-html-games/bitlife-offline
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Engine selftest (40 lifetimes)
+        run: node tools/selftest.js
+      - name: Install headless browser
+        run: npm install --no-save --no-package-lock puppeteer@24
+      - name: Headless click-through smoke
+        run: node tests/smoke.mjs

@@ -425,7 +425,8 @@
   function showReport(stats) {
     var s = stats || {};
     var avg = s.served ? Math.round(s.sumScore / s.served) : 0;
-    el.reportTitle.textContent = 'Day ' + S.day + ' Complete';
+    var finale = S.day >= D.MAX_DAY;
+    el.reportTitle.textContent = finale ? 'Day ' + S.day + ' Complete — Finale!' : 'Day ' + S.day + ' Complete';
     var html = '<div class="reportStats">' +
       statBox(s.served || 0, 'ORDERS SERVED') +
       statBox(D.money(s.tips || 0), 'TIPS EARNED') +
@@ -442,6 +443,7 @@
     html += '<div class="reportRank">' + rankLine + '</div>';
     var rankedUp = shiftStartRank && rank.name !== shiftStartRank.name;
     if (rankedUp) html += '<div class="rankUp">🎉 Rank Up! You are now a ' + rank.name + '!</div>';
+    if (finale) html += '<div class="rankUp finale">🏆 All 12 days complete — Roy\'s Pizzeria is a neighborhood legend!</div>';
     el.reportBody.innerHTML = html;
     el.btnReportNext.textContent = 'Open Shop ▸';
     openModal('report');

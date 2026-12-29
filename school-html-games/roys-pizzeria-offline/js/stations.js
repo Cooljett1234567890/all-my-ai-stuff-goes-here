@@ -1114,14 +1114,15 @@
     if (r > TOPPING_MAX_R) { nx *= TOPPING_MAX_R / r; ny *= TOPPING_MAX_R / r; }
     if (!force) {
       var dx = nx - state.lastX, dy = ny - state.lastY;
-      if (dx * dx + dy * dy < 0.085 * 0.085) return;
+      var minStep = E.ueffect('mitts') > 0 ? 0.055 : 0.085;
+      if (dx * dx + dy * dy < minStep * minStep) return;
     }
     state.lastX = nx; state.lastY = ny;
     t.pizza.toppings.push({ id: id, x: r3(nx), y: r3(ny) });
     var tp = D.toppingById(id);
     pulses.push({ x: nx, y: ny, t: 0, color: tp ? tp.color : '#ffffff' });
     var now = nowMs();
-    if (now - state.lastPlop > 45) {
+    if (now - state.lastPlop > (E.ueffect('mitts') > 0 ? 28 : 45)) {
       state.lastPlop = now;
       A.plop(0.9 + Math.random() * 0.3);
     }

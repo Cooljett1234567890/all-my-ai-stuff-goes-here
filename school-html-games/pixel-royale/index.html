@@ -328,7 +328,7 @@ function mulberry32(a) {
 // ---------------------------------------------------------------------------
 const Sound = {
   ctx: null,
-  muted: localStorage.getItem('pixel-royale-muted') === '1',
+  muted: (() => { try { return localStorage.getItem('pixel-royale-muted') === '1'; } catch { return false; } })(),
   init() {
     if (!this.ctx) { try { this.ctx = new (window.AudioContext || window.webkitAudioContext)(); } catch { this.ctx = null; } }
     if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume().catch(() => {});
@@ -1263,7 +1263,7 @@ function killEntity(victim, killer, weaponName) {
   victim.useTimer = 0;
   dropEntityLoot(victim);
   spawnPoof(victim.x, victim.y);
-  const liveKiller = killer && killer.alive ? killer : null;
+  const liveKiller = killer && killer !== victim ? killer : null;
   G.killfeed.push({
     t: G.time, killer: liveKiller ? liveKiller.name : null, killerIsYou: liveKiller === G.player,
     victim: victim.name, victimIsYou: victim === G.player, weapon: weaponName || 'Fists', storm: !liveKiller,
@@ -1519,7 +1519,7 @@ function startMatch(diffKey) {
   G.nearCrate = null; G.endInfo = null;
   G.camX = p.x; G.camY = p.y;
   G.camL = Math.round(G.camX - VIEW_W / 2); G.camT = Math.round(G.camY - VIEW_H / 2);
-  hudCache.feed = null; hudCache.sig = null; hudCache.promptKey = null;
+  hudCache.feed = null; hudCache.sig = null; hudCache.pk = null;
   $id('overlay-menu').classList.add('hidden');
   $id('overlay-end').classList.add('hidden');
   $id('overlay-pause').classList.add('hidden');
@@ -2524,7 +2524,7 @@ function refreshSoundBtn() {
 }
 function toggleMute() {
   Sound.muted = !Sound.muted;
-  localStorage.setItem('pixel-royale-muted', Sound.muted ? '1' : '0');
+  try { localStorage.setItem('pixel-royale-muted', Sound.muted ? '1' : '0'); } catch {}
   refreshSoundBtn();
 }
 

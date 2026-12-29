@@ -1,6 +1,6 @@
 /* ============================================================================
    GeoExplorer Offline — js/locations.js
-   90 curated real-world locations with exact coordinates + the "meta" clues that
+   91 curated real-world locations with exact coordinates + the "meta" clues that
    GeoGuessr players actually read: driving side, line colours, script, domain,
    pole style, biome, sun-side, landmark silhouettes and scene blueprints.
 
@@ -90,6 +90,7 @@ window.GeoOffline = window.GeoOffline || {};
     devanagari: { font: 'bold __PX__px "Noto Sans Devanagari", sans-serif', rows: ['राष्ट्रीय राजमार्ग', '२ किमी', '▶'] },
     thai: { font: 'bold __PX__px "Noto Sans Thai", sans-serif', rows: ['ทางหลวง ๑', 'กรุงเทพ', '▶'] },
     korean: { font: 'bold __PX__px "Noto Sans CJK KR", sans-serif', rows: ['국도 1호선', '서울', '▶'] },
+    chinese: { font: 'bold __PX__px "Noto Sans CJK SC", "Noto Sans SC", sans-serif', rows: ['国道 1号', '上海', '▶'] },
     cyrillic: { font: 'bold __PX__px "DejaVu Sans", Arial, sans-serif', rows: ['ДОРОГА', 'ЦЕНТР', '2 км'] }
   };
 
@@ -417,17 +418,17 @@ window.GeoOffline = window.GeoOffline || {};
       tags: ['city'] },
 
     { id: 'china-shanghai', title: 'The Bund, Shanghai', country: 'China', region: 'east-asia',
-      coords: [31.2397, 121.4900], tld: '.cn', lang: 'Mandarin', script: 'japanese', driving: 'right',
+      coords: [31.2397, 121.4900], tld: '.cn', lang: 'Mandarin', script: 'chinese', driving: 'right',
       scene: { sky: 'hazy', horizon: 'river', skyline: 'dense', road: 'asphalt', props: ['skyscrapers', 'poles', 'traffic'] },
       tags: ['city'] },
 
     { id: 'china-greatwall', title: 'Great Wall at Mutianyu', country: 'China', region: 'east-asia',
-      coords: [40.4319, 116.5704], tld: '.cn', lang: 'Mandarin', script: 'japanese', biome: 'hills',
+      coords: [40.4319, 116.5704], tld: '.cn', lang: 'Mandarin', script: 'chinese', biome: 'hills',
       scene: { sky: 'hazy', horizon: 'mountains', skyline: 'none', road: 'none', props: ['wall', 'pines', 'toboggans'] },
       tags: ['landmark', 'rural'] },
 
     { id: 'taiwan-taipei', title: 'Taipei 101, Taipei', country: 'Taiwan', region: 'east-asia',
-      coords: [25.0339, 121.5645], tld: '.tw', lang: 'Mandarin', script: 'japanese', driving: 'right',
+      coords: [25.0339, 121.5645], tld: '.tw', lang: 'Mandarin', script: 'chinese', driving: 'right',
       scene: { sky: 'hazy', horizon: 'mountains', skyline: 'dense', road: 'asphalt', props: ['scooters', 'poles'] },
       tags: ['city'] },
 
