@@ -19,7 +19,7 @@ import server  # noqa: E402
 
 
 AGY_SCHEMA = """
-CREATE TABLE conversation_summaries (
+CREATE TABLE IF NOT EXISTS conversation_summaries (
     conversation_id text,
     title text NOT NULL DEFAULT "",
     preview text NOT NULL DEFAULT "",
