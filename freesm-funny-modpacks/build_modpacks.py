@@ -69,7 +69,7 @@ EMI = ("emi", "1.1.24+1.21.1+fabric")
 
 SURVIVAL_FUN = [
     ("On6FEAYP", None),                       # AbsurdCraft: Laugh or Die
-    ("FIm0RIht", None),                       # What are these configs? (WTC)
+    # What are these configs? (WTC) removed: Modrinth project no longer resolves (API 404).
     ("veganism", None),                       # screaming, revenge-taking animals
     ("patpat", None),                         # pet anything
     ("carry-on", None),                       # pick up mobs and blocks
@@ -245,7 +245,10 @@ def resolve_pack(pack_name: str, spec_list, verbose=True):
             continue
         seen.add(slug)
 
-        proj = get_project(slug)
+        try:
+            proj = get_project(slug)
+        except Exception as exc:
+            raise RuntimeError(f"{pack_name}: Modrinth lookup failed for {slug!r}: {exc}") from exc
         if proj.get("project_type") != "mod":
             notes.append(f"skip {slug}: project_type={proj.get('project_type')}")
             continue

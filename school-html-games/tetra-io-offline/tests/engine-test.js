@@ -26,7 +26,8 @@ function newEngine(mode) {
 // 1. 7-bag: first 7 pieces are a permutation of all 7 types
 {
   const e = newEngine('40l');
-  const first7 = e.queue.concat(e.bag.slice(0, 2));
+  const first7 = [e.cur.type, ...e.queue, ...e.bag].slice(0, 7);
+  assert.strictEqual(first7.length, 7, 'expected 7 pieces in first cycle');
   assert.deepStrictEqual([...first7].sort(), [...Tetra.TYPES].sort(), '7-bag first cycle is not a permutation');
   assert.strictEqual(e.queue.length, 5, 'queue should hold 5 pieces');
   console.log('7-bag ok');
